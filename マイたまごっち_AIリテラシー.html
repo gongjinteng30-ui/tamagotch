@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>マイたまごっち AIリテラシー</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background: radial-gradient(circle at 25% 20%, #fef08a 0%, #fbcfe8 48%, #bae6fd 100%);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* スマホフルスクリーンフレーム */
+    #app-frame {
+      width: 100vw;
+      height: 100dvh;
+      max-width: 430px;
+      position: relative;
+      overflow: hidden;
+      background: #f4926b;
+      box-shadow: 0 24px 65px rgba(27, 24, 54, 0.35);
+    }
+
+    @media (min-width: 460px) {
+      #app-frame {
+        height: 94dvh;
+        max-height: 860px;
+        border-radius: 38px;
+        border: 6px solid #ffffff;
+      }
+    }
+
+    /* 壁紙バリエーション */
+    .wall-peach {
+      background: linear-gradient(180deg, #f4926b 0%, #e97852 100%);
+    }
+    .wall-cyber {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+    }
+    .wall-pastel {
+      background: linear-gradient(180deg, #f9a8d4 0%, #c084fc 100%);
+    }
+    .wall-night {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+    }
+
+    /* 木目フローリング */
+    .wood-floor {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(180, 83, 9, 0.16) 0px,
+          rgba(180, 83, 9, 0.16) 2px,
+          transparent 2px,
+          transparent 44px
+        ),
+        linear-gradient(180deg, #fde047 0%, #fbbf24 52%, #f59e0b 100%);
+    }
+
+    /* 本家風の白＆茶縁取りポップ文字 */
+    .text-pop-outline {
+      text-shadow:
+        -2px -2px 0 #7c2d12,
+         2px -2px 0 #7c2d12,
+        -2px  2px 0 #7c2d12,
+         2px  2px 0 #7c2d12,
+         0px  3px 0 rgba(124, 45, 18, 0.45);
+    }
+
+    .text-blue-outline {
+      text-shadow:
+        -1.5px -1.5px 0 #1e3a8a,
+         1.5px -1.5px 0 #1e3a8a,
+        -1.5px  1.5px 0 #1e3a8a,
+         1.5px  1.5px 0 #1e3a8a;
+    }
+
+    /* 下部5つの立体スクエアボタン（本家マイたまごっち準拠） */
+    .tama-dock-btn {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 3px solid #bae6fd;
+      border-radius: 18px;
+      padding: 4px;
+      box-shadow:
+        0 5px 0 #0369a1,
+        0 8px 14px rgba(3, 105, 161, 0.32),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .tama-dock-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 #0369a1,
+        0 3px 6px rgba(3, 105, 161, 0.28);
+    }
+
+    .tama-dock-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 56%, #86efac 57%, #4ade80 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* キャラクターのぷにぷにアイドル＆タッチアニメーション */
+    @keyframes idleSquish {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      45% { transform: translateY(-9px) scale(0.97, 1.03); }
+      75% { transform: translateY(1px) scale(1.03, 0.96); }
+    }
+    .char-idle {
+      animation: idleSquish 2.3s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes happyJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(4px) scale(1.12, 0.86); }
+      55% { transform: translateY(-28px) scale(0.92, 1.1); }
+      80% { transform: translateY(2px) scale(1.06, 0.94); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    .char-jump {
+      animation: happyJump 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+    }
+
+    /* 3D立体ピンクハート浮遊 */
+    @keyframes floatHeart3D {
+      0% {
+        transform: translate(-50%, 0) scale(0.35) rotate(-10deg);
+        opacity: 0;
+      }
+      22% {
+        opacity: 1;
+        transform: translate(-50%, -18px) scale(1.12) rotate(8deg);
+      }
+      100% {
+        transform: translate(var(--tx, -50%), -130px) scale(0.85) rotate(-6deg);
+        opacity: 0;
+      }
+    }
+    .floating-3d-heart {
+      position: absolute;
+      pointer-events: none;
+      z-index: 35;
+      animation: floatHeart3D 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 4px 6px rgba(190, 24, 93, 0.35));
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.76); opacity: 0; }
+      75% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-pop { animation: popIn 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .anim-shake { animation: cardShake 0.35s ease-in-out; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<div id="app-frame">
+  <!-- ===================================================================== -->
+  <!-- 1. メインお世話ルーム（マイたまごっち風コージー空間）                 -->
+  <!-- ===================================================================== -->
+  <div id="room-scene" class="w-full h-full relative flex flex-col justify-between overflow-hidden">
+
+    <!-- 壁紙レイヤー -->
+    <div id="room-wall" class="absolute inset-x-0 top-0 h-[69%] wall-peach transition-all duration-500">
+      <!-- 壁紙のキラキラ4点星パターン -->
+      <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" viewBox="0 0 400 500" preserveAspectRatio="none">
+        <path d="M52 145 Q52 157 64 157 Q52 157 52 169 Q52 157 40 157 Q52 157 52 145 Z" fill="#fff7ed"/>
+        <path d="M132 208 Q132 220 144 220 Q132 220 132 232 Q132 220 120 220 Q132 220 132 208 Z" fill="#fff7ed"/>
+        <path d="M98 302 Q98 312 108 312 Q98 312 98 322 Q98 312 88 312 Q98 312 98 302 Z" fill="#fff7ed"/>
+        <path d="M168 130 Q168 139 177 139 Q168 139 168 148 Q168 139 159 139 Q168 139 168 130 Z" fill="#fff7ed"/>
+      </svg>
+
+      <!-- 右側の大きな水色アーチ窓 -->
+      <div class="absolute right-[-16px] top-[15%] w-[56%] h-[78%] rounded-t-full bg-[#38bdf8] p-3 shadow-[inset_0_4px_10px_rgba(255,255,255,0.75),0_8px_18px_rgba(124,45,18,0.2)] border-4 border-[#7dd3fc]">
+        <div class="w-full h-full rounded-t-full overflow-hidden relative bg-gradient-to-b from-sky-300 via-sky-200 to-emerald-200">
+          <!-- 昼の街並み風景 -->
+          <svg id="window-day-scenery" viewBox="0 0 220 320" class="w-full h-full" preserveAspectRatio="xMidYMax slice">
+            <ellipse cx="64" cy="64" rx="34" ry="18" fill="#ffffff" opacity="0.9"/>
+            <ellipse cx="90" cy="68" rx="26" ry="14" fill="#ffffff" opacity="0.9"/>
+            <ellipse cx="165" cy="48" rx="28" ry="14" fill="#ffffff" opacity="0.85"/>
+            <rect x="24" y="165" width="76" height="85" rx="6" fill="#fef3c7"/>
+            <polygon points="16,168 62,126 108,168" fill="#fb923c"/>
+            <rect x="48" y="182" width="22" height="24" rx="4" fill="#7dd3fc" stroke="#f59e0b" stroke-width="3"/>
+            <rect x="122" y="152" width="84" height="98" rx="6" fill="#ffedd5"/>
+            <polygon points="114,155 164,112 214,155" fill="#f97316"/>
+            <rect x="148" y="172" width="26" height="28" rx="4" fill="#fef08a" stroke="#ea580c" stroke-width="3"/>
+            <line x1="161" y1="172" x2="161" y2="200" stroke="#ea580c" stroke-width="2.5"/>
+            <line x1="148" y1="186" x2="174" y2="186" stroke="#ea580c" stroke-width="2.5"/>
+            <circle cx="95" cy="240" r="42" fill="#4ade80"/>
+            <circle cx="52" cy="248" r="34" fill="#22c55e"/>
+            <rect x="0" y="268" width="220" height="52" fill="#86efac"/>
+            <g fill="#ffffff" opacity="0.92">
+              <rect x="124" y="242" width="10" height="36" rx="3"/>
+              <rect x="142" y="242" width="10" height="36" rx="3"/>
+              <rect x="160" y="242" width="10" height="36" rx="3"/>
+              <rect x="178" y="242" width="10" height="36" rx="3"/>
+              <rect x="118" y="252" width="80" height="6" rx="2"/>
+            </g>
+          </svg>
+
+          <!-- 消灯時の夜空 -->
+          <div id="window-night-scenery" class="hidden absolute inset-0 bg-gradient-to-b from-indigo-950 via-blue-950 to-slate-900 flex flex-col items-center pt-10">
+            <div class="text-3xl animate-pulse">🌙</div>
+            <div class="text-xs text-yellow-200 mt-3 tracking-widest">✨ ⭐ ✨</div>
+          </div>
+
+          <!-- 窓枠の十字桟 -->
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3 bg-[#38bdf8] shadow-xs pointer-events-none"></div>
+          <div class="absolute inset-x-0 top-[56%] h-3 bg-[#38bdf8] shadow-xs pointer-events-none"></div>
+        </div>
+      </div>
+
+      <!-- 白い幅木 -->
+      <div class="absolute inset-x-0 bottom-0 h-6 bg-[#fff7ed] border-t-2 border-[#fed7aa]"></div>
+
+      <!-- 左端の観葉植物 -->
+      <svg class="absolute left-[-12px] bottom-[-6px] w-24 h-44 pointer-events-none z-10" viewBox="0 0 100 180">
+        <path d="M12 135 Q45 110 72 122 Q48 138 12 145 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+        <path d="M10 120 Q52 82 82 95 Q55 116 10 130 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+        <path d="M8 105 Q44 52 72 62 Q48 92 8 115 Z" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+        <path d="M6 150 Q42 142 66 156 Q40 166 6 160 Z" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- 床（木目フローリング＋紫の丸ラグ） -->
+    <div class="absolute inset-x-0 bottom-0 h-[31%] wood-floor border-t-2 border-amber-500/40">
+      <div class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[78%] max-w-[325px] h-24 rounded-full bg-gradient-to-b from-[#d8b4fe] to-[#a855f7] p-3.5 shadow-[0_8px_0_#7e22ce,0_14px_24px_rgba(88,28,135,0.35)] border-2 border-[#f3e8ff]">
+        <div class="w-full h-full rounded-full bg-[#f3e8ff]/75 flex items-center justify-center">
+          <div class="w-[62%] h-[62%] rounded-full bg-[#c084fc]/80"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 消灯時の暗転オーバーレイ -->
+    <div id="room-dark-veil" class="hidden absolute inset-0 bg-indigo-950/55 pointer-events-none z-10 transition-opacity duration-500"></div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP HUD：赤いバナー＋円形レベルバッジ＋ずかんボタン                   -->
+    <!-- ===================================================================== -->
+    <header class="relative z-20 shrink-0">
+      <div class="bg-gradient-to-b from-[#fb7185] to-[#f43f5e] pt-2.5 pb-2 px-4 text-center shadow-md border-b-4 border-dashed border-[#fecdd3]">
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="bg-yellow-300 text-rose-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs">AIリテラシー育成</span>
+          <span class="text-[11px] font-black text-white tracking-wide" id="hud-char-title">メタぷるっち（Stage 1）</span>
+        </div>
+        <h1 class="text-white font-black text-lg tracking-wide text-pop-outline leading-tight mt-0.5">
+          たまごっちをお世話しよう！
+        </h1>
+      </div>
+
+      <div class="px-3.5 pt-2.5 flex items-start justify-between">
+        <!-- 左上：円形レベルリング＋GP・能力ステータス -->
+        <div class="flex items-center gap-2">
+          <div class="relative w-14 h-14 rounded-full bg-gradient-to-b from-[#38bdf8] to-[#0284c7] p-1 shadow-[0_4px_0_#0369a1,0_6px_12px_rgba(0,0,0,0.2)] border-2 border-white flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="19" fill="#0ea5e9" stroke="#075985" stroke-width="4" />
+              <circle id="lv-ring" cx="24" cy="24" r="19" fill="none" stroke="#a3e635" stroke-width="4" stroke-linecap="round"
+                      stroke-dasharray="119.38" stroke-dashoffset="119.38" />
+            </svg>
+            <span id="hud-level" class="absolute font-black text-white text-lg text-blue-outline">1</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="bg-white/95 backdrop-blur-xs px-2.5 py-0.5 rounded-full border-2 border-amber-300 shadow-xs flex items-center gap-1 w-fit">
+              <span class="text-xs">🪙</span>
+              <span id="hud-gp" class="text-xs font-black text-amber-900">350</span>
+              <span class="text-[9px] font-black text-amber-700">GP</span>
+            </div>
+            <div class="bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full border border-sky-200 shadow-xs flex items-center gap-1.5 text-[9px] font-black text-slate-700">
+              <span>🦉論理:<strong id="stat-logic" class="text-blue-600">1</strong></span>
+              <span>🔍真贋:<strong id="stat-discern" class="text-rose-600">1</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右上：サウンド切替＆ずかんボタン -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleSound()" id="btn-sound" class="w-9 h-9 rounded-full bg-white/90 border-2 border-sky-300 shadow-sm flex items-center justify-center text-sm active:scale-90 transition" title="サウンド切替">
+            🔊
+          </button>
+          <button onclick="openTownHub('dex')" class="relative w-14 h-14 rounded-full bg-gradient-to-b from-[#38bdf8] to-[#0284c7] p-1 shadow-[0_4px_0_#0369a1,0_6px_12px_rgba(0,0,0,0.2)] border-2 border-white flex items-center justify-center active:scale-95 transition" title="ずかん・進化ガイド">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-b from-amber-100 to-amber-200 flex items-center justify-center text-2xl shadow-inner">
+              📖
+            </div>
+            <span class="absolute -bottom-1 -right-1 bg-yellow-300 text-blue-950 text-[8px] font-black px-1.5 py-0.2 rounded-full border border-white shadow-xs">
+              ずかん
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CENTER STAGE：高精細イラストキャラクターステージ                      -->
+    <!-- ===================================================================== -->
+    <div id="stage-wrapper" class="flex-1 relative z-20 flex flex-col items-center justify-between pt-1 pb-5">
+      <!-- おしゃべり吹き出し -->
+      <div id="speech-bubble" class="bg-white/95 backdrop-blur-xs border-3 border-[#38bdf8] rounded-2xl px-3.5 py-2 shadow-lg max-w-[310px] text-center relative anim-pop z-30">
+        <p id="speech-text" class="text-xs font-extrabold text-slate-800 leading-snug">
+          ぷるぷる〜！ぼくメタぷるっち！AIのウソとホントを一緒に学ぼうね！
+        </p>
+        <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-[#38bdf8] rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+      </div>
+
+      <!-- 進化準備完了ボタン（進化EXP100%で出現） -->
+      <button id="btn-evolve-ready" onclick="triggerEvolution()" class="hidden z-30 bg-gradient-to-r from-yellow-300 via-amber-400 to-pink-500 text-slate-950 font-black text-sm px-5 py-2 rounded-full border-3 border-white shadow-[0_5px_0_#be185d,0_10px_20px_rgba(244,63,94,0.45)] animate-bounce active:translate-y-1 transition">
+        ✨ しんか！ ✨
+      </button>
+
+      <!-- キャラクター本体（紫ラグの上にしっかり接地） -->
+      <div class="relative flex flex-col items-center justify-end mb-2">
+        <div id="char-sprite-container" onclick="petCharacter()" class="w-56 h-56 sm:w-64 sm:h-64 cursor-pointer char-idle relative z-20 flex items-center justify-center">
+          <!-- 高精細キャラクターSVGがここに描画される -->
+        </div>
+        <!-- ラグ上の接地シャドウ -->
+        <div class="w-36 h-5 rounded-full bg-purple-950/25 blur-[2px] -mt-4 pointer-events-none z-10"></div>
+      </div>
+
+      <!-- 部屋に湧いたAIノイズ（おそうじ対象） -->
+      <div id="room-bugs" class="absolute bottom-5 right-5 flex gap-1.5 z-30"></div>
+
+      <!-- 睡眠中Zzz -->
+      <div id="sleep-zzz" class="hidden absolute top-16 right-14 text-2xl font-black text-indigo-100 drop-shadow animate-bounce pointer-events-none z-30">
+        Zzz...
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOTTOM DOCK：本家準拠の5つの立体スクエアボタン                         -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-30 px-2.5 pb-3 pt-1 shrink-0">
+      <div class="grid grid-cols-5 gap-2">
+        <!-- 1. ごきげん（左上に％バッジ＋緑の上向き矢印） -->
+        <button onclick="petCharacter()" class="tama-dock-btn h-[68px] relative" title="なでてごきげんアップ">
+          <div class="absolute -top-3.5 left-0.5 flex items-center gap-0.5 z-20">
+            <span id="badge-happy" class="bg-sky-600 text-white text-[11px] font-black px-1.5 py-0.2 rounded-full border-2 border-white shadow-xs">
+              90%
+            </span>
+            <span class="text-lime-400 font-black text-xs drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">▲</span>
+          </div>
+          <div class="tama-dock-inner">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-b from-white to-sky-100 border-2 border-sky-300 shadow-xs flex flex-col items-center justify-center relative">
+              <div class="flex gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+              </div>
+              <div class="w-3 h-1.5 border-b-2 border-slate-700 rounded-full mt-0.5"></div>
+              <span class="absolute -top-1 -right-1 text-[10px]">✨</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- 2. ごはん -->
+        <button onclick="openFeedModal()" class="tama-dock-btn h-[68px] relative" title="ごはんをあげる">
+          <span id="badge-hunger" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20">
+            85%
+          </span>
+          <div class="tama-dock-inner">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs">
+              <rect x="14" y="22" width="4" height="18" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+              <path d="M11 8 L11 18 Q11 23 16 23 Q21 23 21 18 L21 8" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="16" y1="8" x2="16" y2="22" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M31 8 C35 8 36 16 36 23 L33 23 L33 38 Q33 40 31 40 Q29 40 29 38 L29 8 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- 3. おそうじ -->
+        <button onclick="cleanRoom()" class="tama-dock-btn h-[68px] relative" title="おへやをおそうじ">
+          <span id="badge-clean" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20">
+            95%
+          </span>
+          <div class="tama-dock-inner">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs">
+              <rect x="16" y="8" width="16" height="13" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+              <ellipse cx="24" cy="24" rx="11" ry="4" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
+              <path d="M15 24 Q15 35 24 35 Q33 35 33 24 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+              <rect x="18" y="34" width="12" height="6" rx="2" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- 4. すいみん -->
+        <button onclick="toggleSleep()" class="tama-dock-btn h-[68px] relative" title="でんきを消してねむる">
+          <span id="badge-energy" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20">
+            90%
+          </span>
+          <div class="tama-dock-inner">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs">
+              <path d="M29 10 C20 11 14 19 15 28 C16 36 24 41 32 39 C26 37 22 31 23 24 C24 18 27 13 29 10 Z"
+                    fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="15,13 16.5,16 20,16.5 17.5,18.8 18,22 15,20.3 12,22 12.5,18.8 10,16.5 13.5,16"
+                       fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- 5. タウン（AIミニゲーム・ショップ・図鑑） -->
+        <button onclick="openTownHub('games')" class="tama-dock-btn h-[68px] relative" title="タウン・AIミニゲーム">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-rose-500 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20 animate-pulse">
+            遊ぶ!
+          </span>
+          <div class="tama-dock-inner">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs">
+              <rect x="11" y="23" width="26" height="16" rx="2" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+              <polygon points="7,24 14,12 34,12 41,24" fill="#c084fc" stroke="#6b21a8" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="20" y="28" width="8" height="11" rx="1.5" fill="#38bdf8" stroke="#475569" stroke-width="1.8"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. タウンハブ（AIミニゲーム2種 / ショップ / 図鑑・AI豆知識）          -->
+  <!-- ===================================================================== -->
+  <div id="town-hub" class="hidden absolute inset-0 bg-gradient-to-b from-sky-100 via-pink-50 to-amber-50 z-40 flex flex-col">
+    <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 text-white px-3.5 py-2.5 flex items-center justify-between shadow-md shrink-0">
+      <button onclick="closeTownHub()" class="bg-white/25 hover:bg-white/35 px-3 py-1 rounded-full text-xs font-black border border-white/60 active:scale-95">
+        🏠 おへやへ戻る
+      </button>
+      <span class="text-sm font-black tracking-wide">たまごっちタウン</span>
+      <div class="bg-amber-300 text-amber-950 px-2.5 py-0.5 rounded-full text-xs font-black border border-white">
+        🪙 <span id="town-gp">350</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-1.5 p-2 bg-white/80 border-b border-pink-200 shrink-0">
+      <button onclick="switchTownTab('games')" id="ttab-games" class="py-1.5 rounded-xl text-xs font-black bg-pink-500 text-white shadow-xs">
+        🎮 AIミニゲーム
+      </button>
+      <button onclick="switchTownTab('shop')" id="ttab-shop" class="py-1.5 rounded-xl text-xs font-black bg-slate-100 text-slate-600">
+        🛍️ ショップ
+      </button>
+      <button onclick="switchTownTab('dex')" id="ttab-dex" class="py-1.5 rounded-xl text-xs font-black bg-slate-100 text-slate-600">
+        📖 ずかん・学習
+      </button>
+    </div>
+
+    <!-- サブビュー1：AIミニゲーム選択 -->
+    <div id="tview-games" class="flex-1 overflow-y-auto p-3 space-y-3 no-scrollbar">
+      <!-- ミニゲーム1：ハルシネーションハンター -->
+      <div class="bg-white rounded-3xl p-3.5 border-3 border-blue-300 shadow-md">
+        <div class="flex items-center gap-3">
+          <div id="thumb-hh-host" class="w-16 h-16 rounded-2xl bg-sky-50 border-2 border-blue-200 shrink-0 overflow-hidden p-1"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full">嘘をみやぶれ！</span>
+              <span class="text-[10px] font-black text-blue-600">ジェミニっち</span>
+            </div>
+            <h3 class="text-sm font-black text-slate-900">ハルシネーションハンター</h3>
+            <p class="text-[10px] font-bold text-slate-600 leading-snug mt-0.5">
+              流れてくるAIニュースに紛れた「もっともらしい嘘」をタップで撃ち落とそう！
+            </p>
+          </div>
+        </div>
+        <button onclick="startHallucinationGame()" class="w-full mt-3 py-2.5 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-black text-xs shadow-[0_4px_0_#1e3a8a] active:translate-y-1 transition">
+          🎯 ゲームスタート（論理力 +1 / EXP +GP）
+        </button>
+      </div>
+
+      <!-- ミニゲーム2：フェイク・ディテクティブ -->
+      <div class="bg-white rounded-3xl p-3.5 border-3 border-pink-300 shadow-md">
+        <div class="flex items-center gap-3">
+          <div id="thumb-fd-host" class="w-16 h-16 rounded-2xl bg-amber-50 border-2 border-amber-200 shrink-0 overflow-hidden p-1"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="bg-amber-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full">左右スワイプ仕分け</span>
+              <span class="text-[10px] font-black text-pink-600">スパにゃっち</span>
+            </div>
+            <h3 class="text-sm font-black text-slate-900">フェイク・ディテクティブ</h3>
+            <p class="text-[10px] font-bold text-slate-600 leading-snug mt-0.5">
+              写真や音声が「本物」か「ディープフェイク」かヒントを見て左右スワイプで仕分け！
+            </p>
+          </div>
+        </div>
+        <button onclick="startDetectiveGame()" class="w-full mt-3 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-black text-xs shadow-[0_4px_0_#9f1239] active:translate-y-1 transition">
+          🔍 捜査スタート（真贋眼 +1 / EXP +GP）
+        </button>
+      </div>
+
+      <!-- クロウどっちのワンポイント解説 -->
+      <div class="bg-amber-50 rounded-2xl p-3 border-2 border-amber-300 flex items-center gap-2.5">
+        <div id="thumb-owl-host" class="w-14 h-14 rounded-xl bg-white border border-amber-200 shrink-0 overflow-hidden p-0.5"></div>
+        <p class="text-[10px] font-bold text-amber-950 leading-snug">
+          <strong class="text-amber-800 block">🦉 クロウどっちの進化アドバイス</strong>
+          お世話やミニゲームで進化EXPを100%にすると、おへやに「✨ しんか！」ボタンが出現するぞい！「論理力」と「真贋眼」のバランスで進化先が変わるのじゃ！
+        </p>
+      </div>
+    </div>
+
+    <!-- サブビュー2：ショップ（きせかえ＆壁紙） -->
+    <div id="tview-shop" class="hidden flex-1 overflow-y-auto p-3 space-y-3 no-scrollbar">
+      <h3 class="text-xs font-black text-slate-700">🎩 きせかえアクセサリー</h3>
+      <div id="shop-acc" class="grid grid-cols-2 gap-2"></div>
+      <h3 class="text-xs font-black text-slate-700 pt-1">🏠 おへや壁紙リフォーム</h3>
+      <div id="shop-rooms" class="space-y-2"></div>
+    </div>
+
+    <!-- サブビュー3：図鑑・AI豆知識 -->
+    <div id="tview-dex" class="hidden flex-1 overflow-y-auto p-3 space-y-3 no-scrollbar">
+      <!-- 現在のパートナー育成状況＆進化ヒント -->
+      <div id="dex-partner-status" class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-xs"></div>
+
+      <h3 class="text-xs font-black text-slate-700">🥚 AIたまごっち図鑑（進化コレクション）</h3>
+      <div id="dex-chars" class="grid grid-cols-2 gap-2.5"></div>
+
+      <!-- 次世代リセットエリア（1回以上進化済みの場合のみ表示） -->
+      <div id="dex-newgen-box" class="hidden bg-rose-50 rounded-2xl p-3 border-2 border-rose-200 text-center">
+        <p class="text-[10px] font-bold text-rose-900 mb-2">
+          新しい世代の「メタぷるっち」をタマゴから育てて、別の進化ルートを目指そう！
+        </p>
+        <button onclick="openNewGenConfirm()" class="w-full py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-700 font-black text-xs border-2 border-rose-300 shadow-xs active:scale-95 transition">
+          🥚 あたらしいタマゴから育てる
+        </button>
+      </div>
+
+      <h3 class="text-xs font-black text-slate-700 pt-1">📘 AIリテラシー学習カード</h3>
+      <div id="dex-cards" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ミニゲーム1：嘘をみやぶれ！ハルシネーションハンター                 -->
+  <!-- ===================================================================== -->
+  <div id="game-hh" class="hidden absolute inset-0 bg-gradient-to-b from-blue-950 via-indigo-900 to-slate-950 text-white z-50 flex flex-col">
+    <div class="bg-blue-950/95 border-b-2 border-sky-400 px-3 py-2 flex items-center justify-between shrink-0">
+      <button onclick="exitMiniGames()" class="bg-white/15 px-2.5 py-1 rounded-xl text-xs font-black">✕ やめる</button>
+      <div class="flex items-center gap-4">
+        <div class="text-center">
+          <div class="text-[9px] text-cyan-300 font-bold">⏱ TIME</div>
+          <div id="hh-time" class="text-base font-black text-yellow-300 leading-none">45</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[9px] text-cyan-300 font-bold">SCORE</div>
+          <div id="hh-score" class="text-base font-black text-white leading-none">0 / 5</div>
+        </div>
+      </div>
+      <div id="hh-hearts" class="text-sm">❤️❤️❤️</div>
+    </div>
+
+    <div id="hh-arena" class="flex-1 relative overflow-hidden">
+      <div id="hh-cards" class="absolute inset-0"></div>
+      <div id="hh-banner" class="hidden absolute top-3 inset-x-3 z-30 bg-white text-slate-900 rounded-2xl p-2.5 shadow-2xl border-3 border-rose-500 anim-pop">
+        <div class="flex items-center gap-2">
+          <span id="hh-banner-tag" class="bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shrink-0">それはウソ！</span>
+          <p id="hh-banner-msg" class="text-[11px] font-extrabold leading-tight"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-blue-950 border-t-2 border-sky-400/50 px-3 py-2 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <div id="hh-footer-host" class="w-12 h-12 rounded-full bg-white border-2 border-sky-400 overflow-hidden shrink-0 p-0.5"></div>
+        <div>
+          <p class="text-xs font-black text-yellow-300">ジェミニっち「ウソ記事をタップで撃破！」</p>
+          <p class="text-[10px] text-cyan-200">正しいニュースは撃たずに見送ろう</p>
+        </div>
+      </div>
+      <span class="bg-rose-600 text-white text-[10px] font-black px-2.5 py-1 rounded-xl border border-rose-300 shrink-0">
+        🎯 それはウソ！
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ミニゲーム2：フェイク・ディテクティブ                              -->
+  <!-- ===================================================================== -->
+  <div id="game-fd" class="hidden absolute inset-0 bg-gradient-to-b from-sky-200 via-blue-100 to-pink-100 z-50 flex flex-col">
+    <div class="bg-blue-700 text-white px-3 py-2 flex items-center justify-between border-b-2 border-blue-400 shrink-0">
+      <button onclick="exitMiniGames()" class="bg-white/20 px-2.5 py-1 rounded-xl text-xs font-black">✕ やめる</button>
+      <div class="flex items-center gap-4">
+        <div class="text-center">
+          <div class="text-[9px] text-blue-200 font-bold">🔍 SCORE</div>
+          <div id="fd-score" class="text-base font-black text-yellow-300 leading-none">0</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[9px] text-blue-200 font-bold">⏱ TIME</div>
+          <div id="fd-time" class="text-base font-black text-white leading-none">30</div>
+        </div>
+      </div>
+      <div id="fd-hearts" class="text-sm">❤️❤️❤️</div>
+    </div>
+
+    <div class="px-2.5 pt-2 pb-1 grid grid-cols-12 gap-2 shrink-0">
+      <div class="col-span-7 bg-white rounded-2xl p-2 border-2 border-blue-400 flex items-center gap-2 shadow-xs">
+        <div id="fd-header-host" class="w-12 h-12 rounded-full bg-amber-50 border border-amber-300 overflow-hidden shrink-0 p-0.5"></div>
+        <div class="text-[10px] font-extrabold text-slate-800 leading-tight">
+          これは<span class="text-blue-600">本物</span>？それとも<span class="text-rose-600">ディープフェイク</span>？
+          <span class="block text-[9px] text-slate-500 mt-0.5">左右スワイプかボタンで仕分け！</span>
+        </div>
+      </div>
+      <div class="col-span-5 bg-amber-100 rounded-2xl p-2 border-2 border-amber-400 shadow-xs">
+        <div class="text-[10px] font-black text-amber-900">💡 ヒント</div>
+        <ul class="text-[9px] font-bold text-amber-950 leading-tight mt-0.5 space-y-0.5">
+          <li>☑️ 指の動き・関節</li>
+          <li>☑️ 背景・文字の歪み</li>
+          <li>☑️ 音声の抑揚違和感</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex-1 px-3.5 py-2 flex flex-col items-center justify-center relative">
+      <div id="fd-card" class="w-full max-w-[330px] bg-white rounded-3xl border-4 border-white shadow-xl overflow-hidden touch-none cursor-grab relative transition-transform duration-150">
+        <div id="fd-tag-real" class="hidden absolute top-4 left-4 z-20 bg-blue-600 text-white font-black text-xs px-3 py-1 rounded-xl border-2 border-white -rotate-12">
+          ⬅️ 本物！
+        </div>
+        <div id="fd-tag-fake" class="hidden absolute top-4 right-4 z-20 bg-rose-600 text-white font-black text-xs px-3 py-1 rounded-xl border-2 border-white rotate-12">
+          ディープフェイク ➡️
+        </div>
+
+        <div class="bg-slate-800 text-white px-3 py-1.5 flex items-center justify-between text-[11px] font-extrabold">
+          <span id="fd-type-label">📷 画像検証</span>
+          <button onclick="toggleFDZoom()" class="bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-[10px] font-black">
+            🔍 拡大ルーペ
+          </button>
+        </div>
+
+        <div id="fd-visual" class="w-full h-44 bg-slate-100 flex items-center justify-center overflow-hidden transition-transform duration-300"></div>
+
+        <div class="p-2.5 bg-white text-center">
+          <p id="fd-title" class="text-xs font-black text-slate-800"></p>
+          <p id="fd-sub" class="text-[10px] font-bold text-slate-500 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="fd-popup" class="hidden absolute inset-x-4 z-30 bg-white/95 rounded-3xl p-3.5 shadow-2xl border-4 text-center anim-pop">
+        <div id="fd-popup-head" class="text-base font-black mb-1"></div>
+        <p id="fd-popup-body" class="text-xs font-bold text-slate-700 leading-snug"></p>
+      </div>
+    </div>
+
+    <div class="px-3 pb-3 pt-1 grid grid-cols-2 gap-3 shrink-0">
+      <button onclick="submitDetective(false)" class="bg-gradient-to-b from-blue-500 to-blue-700 text-white rounded-2xl py-2.5 px-3 shadow-[0_4px_0_#1e3a8a] border-2 border-blue-300 flex items-center justify-center gap-1.5 active:translate-y-1 transition">
+        <span class="text-lg">⬅️</span>
+        <div class="text-left leading-none">
+          <div class="text-xs font-black">本物</div>
+          <div class="text-[9px] text-blue-100 font-bold mt-0.5">(人間が作成)</div>
+        </div>
+      </button>
+      <button onclick="submitDetective(true)" class="bg-gradient-to-b from-rose-500 to-rose-700 text-white rounded-2xl py-2.5 px-3 shadow-[0_4px_0_#881337] border-2 border-rose-300 flex items-center justify-center gap-1.5 active:translate-y-1 transition">
+        <div class="text-right leading-none">
+          <div class="text-xs font-black">ディープフェイク</div>
+          <div class="text-[9px] text-rose-100 font-bold mt-0.5">(AI生成)</div>
+        </div>
+        <span class="text-lg">➡️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. モーダル群（ごはん / 新世代リセット / ミニゲーム結果 / 進化）       -->
+  <!-- ===================================================================== -->
+  <div id="modal-feed" class="hidden absolute inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-orange-300 shadow-2xl anim-pop">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-base font-black text-orange-950">🍙 なにをたべさせる？</h3>
+        <button onclick="closeFeedModal()" class="w-7 h-7 rounded-full bg-slate-100 font-black text-xs">✕</button>
+      </div>
+      <div class="space-y-2">
+        <button onclick="feedFood('onigiri')" class="w-full p-2.5 rounded-2xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 flex items-center gap-3 text-left">
+          <span class="text-2xl">🍙</span>
+          <div>
+            <div class="text-xs font-black text-slate-800">ファクトおにぎり（無料）</div>
+            <div class="text-[10px] font-bold text-slate-500">おなか +25% / EXP +18</div>
+          </div>
+        </button>
+        <button onclick="feedFood('apple')" class="w-full p-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 flex items-center gap-3 text-left">
+          <span class="text-2xl">🍎</span>
+          <div>
+            <div class="text-xs font-black text-slate-800">クリーンりんご（無料）</div>
+            <div class="text-[10px] font-bold text-slate-500">おなか +15% / ごきげん +15% / EXP +20</div>
+          </div>
+        </button>
+        <button onclick="feedFood('cake')" class="w-full p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 flex items-center gap-3 text-left">
+          <span class="text-2xl">🍰</span>
+          <div>
+            <div class="text-xs font-black text-slate-800">論理ケーキ（30 GP）</div>
+            <div class="text-[10px] font-bold text-amber-700">おなか +40% / ごきげん +25% / EXP +40</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新世代タマゴリセット確認モーダル -->
+  <div id="modal-newgen" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-rose-300 shadow-2xl text-center anim-pop">
+      <div class="text-3xl mb-1">🥚✨</div>
+      <h3 class="text-base font-black text-slate-900">あたらしいタマゴから育てる？</h3>
+      <p class="text-[11px] font-bold text-slate-600 mt-1.5 mb-3 leading-snug">
+        今のパートナーはお別れして、第1段階の<strong class="text-sky-600">メタぷるっち</strong>から新しく育成を始めます。（解放済みの図鑑・GP・ショップ購入品は引き継がれます）
+      </p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeNewGenConfirm()" class="py-2 rounded-2xl bg-slate-100 text-slate-700 font-black text-xs">
+          やめる
+        </button>
+        <button onclick="confirmNewGeneration()" class="py-2 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-black text-xs shadow-[0_3px_0_#9f1239]">
+          タマゴから育てる！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ミニゲーム結果モーダル -->
+  <div id="modal-result" class="hidden absolute inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-yellow-400 shadow-2xl text-center anim-pop">
+      <div class="text-4xl mb-1" id="res-emoji">🎉</div>
+      <h3 class="text-base font-black text-slate-900" id="res-title">クリア！</h3>
+      <p class="text-[11px] font-bold text-slate-500 mb-3" id="res-sub"></p>
+      <div class="bg-sky-50 rounded-2xl p-3 border-2 border-sky-200 mb-3 space-y-1 text-xs font-black">
+        <div class="flex justify-between"><span>スコア</span><span class="text-blue-600" id="res-score">0</span></div>
+        <div class="flex justify-between"><span>ごっちポイント</span><span class="text-amber-600" id="res-gp">+100 GP</span></div>
+        <div class="flex justify-between"><span>進化EXP</span><span class="text-pink-600" id="res-exp">+30 EXP</span></div>
+        <div class="pt-1.5 border-t border-sky-200 text-xs text-indigo-700" id="res-stats"></div>
+      </div>
+      <button onclick="closeResultModal()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-blue-500 text-white font-black text-xs shadow-[0_4px_0_#1e3a8a]">
+        おへやへもどる！
+      </button>
+    </div>
+  </div>
+
+  <!-- 進化モーダル -->
+  <div id="modal-evolve" class="hidden absolute inset-0 bg-indigo-950/85 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-yellow-100 via-white to-pink-100 rounded-3xl w-full max-w-[330px] p-4 border-4 border-yellow-400 shadow-2xl text-center anim-pop">
+      <span class="inline-block bg-pink-500 text-white text-[10px] font-black px-3 py-0.5 rounded-full mb-1">✨ EVOLUTION! ✨</span>
+      <h3 class="text-lg font-black text-slate-900">おめでとう！進化したよ！</h3>
+      <div id="evolve-thumb" class="w-36 h-36 mx-auto my-2"></div>
+      <div class="text-base font-black text-blue-700" id="evolve-name"></div>
+      <p class="text-[11px] font-bold text-slate-600 mt-1 mb-3" id="evolve-desc"></p>
+      <button onclick="closeEvolveModal()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-500 text-white font-black text-xs shadow-[0_4px_0_#9d174d]">
+        やったー！
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. サウンドエフェクト（Web Audio API）
+  // =========================================================================
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(freq, type = 'sine', dur = 0.09, delay = 0) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + dur);
+    } catch (e) {}
+  }
+
+  const sfxPop = () => playTone(620, 'sine', 0.07);
+  const sfxHappy = () => { playTone(660, 'sine', 0.08, 0); playTone(880, 'sine', 0.12, 0.06); };
+  const sfxShoot = () => { playTone(940, 'triangle', 0.07, 0); playTone(360, 'triangle', 0.1, 0.04); };
+  const sfxWrong = () => { playTone(210, 'sawtooth', 0.14, 0); playTone(160, 'sawtooth', 0.18, 0.09); };
+  const sfxEvolve = () => [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.14, i * 0.09));
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) sfxPop();
+  }
+
+  // =========================================================================
+  // 2. 4キャラクターデータ ＆ 元イラスト忠実・高精細ベクターアート描画
+  //    太い濃紺アウトライン(#1B1836) + 2.5D光沢ハイライト・グラデーション
+  // =========================================================================
+  const CHARACTERS = {
+    metapurutchi: {
+      id: 'metapurutchi',
+      name: 'メタぷるっち',
+      stageLabel: 'Stage 1',
+      specialty: '無限の可能性（∞）',
+      hint: 'はじまりのAIたまごっち。お世話やミニゲームで進化EXPが100%になると進化するよ！',
+      desc: '水色〜紫のぷっくり頭巾と4つの浮遊アンテナ玉が特徴！お腹の青い「∞」マークでAIリテラシーをぐんぐん吸収するよ。',
+      lines: [
+        'ぷるぷる〜！ぼくメタぷるっち！AIのウソとホントを一緒に学ぼうね！',
+        'なでてくれてありがとう！ごきげんがアップしたよ〜！',
+        'タウンのミニゲームで遊ぶと、キミの得意な能力に合わせて進化するんだって！'
+      ]
+    },
+    geminitchi: {
+      id: 'geminitchi',
+      name: 'ジェミニっち',
+      stageLabel: 'Stage 2',
+      specialty: '✨ 論理・ハルシネーションハンター',
+      hint: 'ハルシネーションハンターで「論理力」を高めると進化するかも…？',
+      desc: 'おでこの4色スターと虹色リング、青と赤のアンテナを持つAIロボ！ハルシネーションハンターで嘘ニュースを撃ち落とすよ！',
+      lines: [
+        'ピピッ！ジェミニっちだよ！おでこの4色スターで情報の真偽をスキャン中！',
+        'AIが作った架空の法律や存在しない人物を見抜くのが得意なんだ！',
+        'さらに真贋眼も鍛えて進化EXPを貯めると、マスター賢者へ進化できるよ！'
+      ]
+    },
+    spanyatchi: {
+      id: 'spanyatchi',
+      name: 'スパにゃっち',
+      stageLabel: 'Stage 2',
+      specialty: '🔍 真贋眼・フェイク探偵',
+      hint: 'フェイク・ディテクティブで「真贋眼」を高めると進化するかも…？',
+      desc: 'キラキラ4点星の瞳と星型ブローチの黄色マント、虫眼鏡を持つ黒猫名探偵！ディープフェイクの違和感も逃さないにゃ！',
+      lines: [
+        'にゃっふっふ！名探偵スパにゃっちにおまかせにゃ！',
+        'AI画像の手の指の本数や背景のゆがみ、この虫眼鏡ですべてお見通しにゃ！',
+        'さらに論理力も鍛えて進化EXPを貯めると、マスター賢者へ進化できるらしいにゃ！'
+      ]
+    },
+    kurodotchi: {
+      id: 'kurodotchi',
+      name: 'クロウどっち',
+      stageLabel: 'Master',
+      specialty: '🦉 マスター賢者（論理×真贋）',
+      hint: '「論理力」と「真贋眼」の両方を極めた先に到達する究極の知恵の賢者！',
+      desc: '黄色いタッセル付き角帽と丸メガネ、アスタリスク模様の本を持った物知りフクロウ。あらゆるAIの罠を見抜くマスター賢者！',
+      lines: [
+        'ホーホッホ！ワシはクロウどっちじゃ。AIの回答は必ず根拠を確かめるのじゃぞ！',
+        'もっともらしい文章ほど、数字や人名にハルシネーションが潜むものじゃ。',
+        '論理力と真贋眼を極めたキミとなら、どんなフェイク情報も怖くないぞい！'
+      ]
+    }
+  };
+
+  function getAccessorySVG(accId) {
+    if (accId === 'hat') {
+      return `
+        <g transform="translate(100, 32)">
+          <ellipse cx="0" cy="12" rx="34" ry="8" fill="#92400e" stroke="#1B1836" stroke-width="4"/>
+          <path d="M-20 12 L-15 -8 Q0 -14 15 -8 L20 12 Z" fill="#b45309" stroke="#1B1836" stroke-width="4"/>
+          <rect x="-18" y="3" width="36" height="6" fill="#facc15" stroke="#1B1836" stroke-width="2.5"/>
+        </g>`;
+    }
+    if (accId === 'crown') {
+      return `
+        <g transform="translate(100, 26)">
+          <polygon points="-24,14 -28,-8 -12,4 0,-14 12,4 28,-8 24,14" fill="#facc15" stroke="#1B1836" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="0" cy="5" r="3.5" fill="#f43f5e"/>
+          <circle cx="-15" cy="7" r="2.5" fill="#38bdf8"/>
+          <circle cx="15" cy="7" r="2.5" fill="#38bdf8"/>
+        </g>`;
+    }
+    if (accId === 'vr') {
+      return `
+        <g transform="translate(100, 102)">
+          <rect x="-36" y="-12" width="72" height="24" rx="11" fill="#1e293b" stroke="#1B1836" stroke-width="4"/>
+          <rect x="-30" y="-7" width="60" height="14" rx="7" fill="#38bdf8"/>
+          <line x1="-22" y1="-2" x2="-8" y2="-2" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </g>`;
+    }
+    if (accId === 'ribbon') {
+      return `
+        <g transform="translate(136, 48) rotate(22)">
+          <polygon points="0,0 -18,-12 -18,12" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="0,0 18,-12 18,12" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="0" cy="0" r="6" fill="#fda4af" stroke="#1B1836" stroke-width="3.5"/>
+        </g>`;
+    }
+    return '';
+  }
+
+  function getCharacterSVG(charId, mood = 'normal', accessoryId = 'none') {
+    const uid = `${charId}_${Math.random().toString(36).slice(2, 6)}`;
+    const isSleeping = mood === 'sleep';
+    const isHappy = mood === 'happy';
+    let bodySvg = '';
+
+    // -----------------------------------------------------------------------
+    // 1. メタぷるっち（水色〜紫の頭巾・4つの丸アンテナ・クリーム顔・青い∞マーク）
+    // -----------------------------------------------------------------------
+    if (charId === 'metapurutchi') {
+      bodySvg = `
+        <defs>
+          <linearGradient id="mpGrad_${uid}" x1="15%" y1="15%" x2="88%" y2="85%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="52%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+          <radialGradient id="mpOrb_${uid}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#bae6fd"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </radialGradient>
+        </defs>
+
+        <!-- 頭頂の茎＆大きな丸玉アンテナ -->
+        <path d="M100 56 L104 38" stroke="#1B1836" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="106" cy="24" r="16" fill="url(#mpOrb_${uid})" stroke="#1B1836" stroke-width="5.5"/>
+        <ellipse cx="100" cy="18" rx="5.5" ry="3.2" transform="rotate(-25 100 18)" fill="#ffffff" opacity="0.88"/>
+
+        <!-- 左上の浮遊バブル玉 -->
+        <circle cx="42" cy="46" r="10.5" fill="url(#mpOrb_${uid})" stroke="#1B1836" stroke-width="5"/>
+        <circle cx="38.5" cy="42.5" r="3" fill="#ffffff" opacity="0.88"/>
+
+        <!-- 右上の紫バブル玉＆右横の水色バブル玉 -->
+        <circle cx="160" cy="54" r="9.5" fill="#c4b5fd" stroke="#1B1836" stroke-width="5"/>
+        <circle cx="157" cy="51" r="2.6" fill="#ffffff" opacity="0.85"/>
+        <circle cx="172" cy="84" r="8.5" fill="#7dd3fc" stroke="#1B1836" stroke-width="5"/>
+        <circle cx="169" cy="81" r="2.2" fill="#ffffff" opacity="0.85"/>
+
+        <!-- 左手・右手・両足（ぷっくり丸み） -->
+        <path d="M62 142 C44 144, 42 162, 62 162" fill="#bae6fd" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M138 142 C156 144, 158 162, 138 162" fill="#93c5fd" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M72 174 C68 190, 92 192, 95 178" fill="#7dd3fc" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M128 174 C132 190, 108 192, 105 178" fill="#818cf8" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- ぷっくりボディ -->
+        <path d="M64 134 C58 158, 66 180, 100 180 C134 180, 142 158, 136 134 Z"
+              fill="url(#mpGrad_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- クリーム色のお腹＆明るい青い∞マーク -->
+        <ellipse cx="100" cy="156" rx="27" ry="20" fill="#fffdf7"/>
+        <path d="M84 156 C84 146, 97 146, 100 156 C103 166, 116 166, 116 156 C116 146, 103 146, 100 156 C97 166, 84 166, 84 156 Z"
+              fill="none" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- 大きな丸い頭巾ヘッド -->
+        <path d="M36 102 C36 62, 64 46, 100 46 C136 46, 164 62, 164 102 C164 130, 138 140, 100 140 C62 140, 36 130, 36 102 Z"
+              fill="url(#mpGrad_${uid})" stroke="#1B1836" stroke-width="5.8"/>
+        <!-- 頭巾上部のツヤハイライト -->
+        <path d="M62 58 Q100 49 136 58" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+        <!-- クリーム色の丸みフェイスプレート -->
+        <path d="M54 106 C54 84, 74 77, 100 77 C126 77, 146 84, 146 106 C146 125, 126 132, 100 132 C74 132, 54 125, 54 106 Z"
+              fill="#fffdf7"/>
+
+        <!-- 表情（左右対称の正確な目の位置） -->
+        ${isSleeping ? `
+          <path d="M68 104 Q76 111 84 104" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M116 104 Q124 111 132 104" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="100" cy="116" r="4" fill="#fb7185" stroke="#1B1836" stroke-width="2.5"/>
+        ` : isHappy ? `
+          <path d="M68 104 Q76 94 84 104" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M116 104 Q124 94 132 104" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="64" cy="112" rx="6" ry="3.5" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="136" cy="112" rx="6" ry="3.5" fill="#fda4af" opacity="0.85"/>
+          <path d="M90 110 Q100 124 110 110 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+        ` : `
+          <ellipse cx="75" cy="103" rx="7.2" ry="9.5" fill="#1B1836"/>
+          <circle cx="72.5" cy="99.5" r="2.4" fill="#ffffff"/>
+          <ellipse cx="125" cy="103" rx="7.2" ry="9.5" fill="#1B1836"/>
+          <circle cx="122.5" cy="99.5" r="2.4" fill="#ffffff"/>
+          <ellipse cx="63" cy="112" rx="5.5" ry="3" fill="#fda4af" opacity="0.7"/>
+          <ellipse cx="137" cy="112" rx="5.5" ry="3" fill="#fda4af" opacity="0.7"/>
+          <path d="M91 110 Q100 122 109 110 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+        `}
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. ジェミニっち（赤青アンテナ・4色スター・白十字目バイザー・虹リング）
+    // -----------------------------------------------------------------------
+    else if (charId === 'geminitchi') {
+      bodySvg = `
+        <defs>
+          <linearGradient id="gmBody_${uid}" x1="20%" y1="15%" x2="80%" y2="95%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="72%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#93c5fd"/>
+          </linearGradient>
+          <linearGradient id="gmRing_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="35%" stop-color="#22c55e"/>
+            <stop offset="68%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+          <radialGradient id="gmBlueOrb_${uid}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#bae6fd"/>
+            <stop offset="60%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </radialGradient>
+          <radialGradient id="gmRedOrb_${uid}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fecaca"/>
+            <stop offset="60%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#dc2626"/>
+          </radialGradient>
+        </defs>
+
+        <!-- 左の青い丸玉アンテナ＆右の赤い丸玉アンテナ -->
+        <line x1="66" y1="54" x2="54" y2="36" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="48" cy="28" r="13" fill="url(#gmBlueOrb_${uid})" stroke="#1B1836" stroke-width="5.2"/>
+        <circle cx="44" cy="24" r="3.5" fill="#ffffff" opacity="0.85"/>
+
+        <line x1="134" y1="54" x2="146" y2="36" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="152" cy="28" r="13" fill="url(#gmRedOrb_${uid})" stroke="#1B1836" stroke-width="5.2"/>
+        <circle cx="148" cy="24" r="3.5" fill="#ffffff" opacity="0.85"/>
+
+        <!-- 虹色リングの後ろ半分 -->
+        <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="#1B1836" stroke-width="15" stroke-linecap="round"/>
+        <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- 両足 -->
+        <path d="M68 158 C64 176, 84 178, 88 164" fill="#93c5fd" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M114 166 C118 184, 138 184, 136 164" fill="#e0e7ff" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- 白い卵型ロボボディ -->
+        <path d="M52 104 C52 54, 72 42, 100 42 C128 42, 148 54, 148 104 C148 148, 132 168, 100 168 C68 168, 52 148, 52 104 Z"
+              fill="url(#gmBody_${uid})" stroke="#1B1836" stroke-width="5.8"/>
+
+        <!-- おでこの4色ジェミニスター -->
+        <g transform="translate(100, 64)">
+          <path d="M0 -14 Q0 0 14 0 L0 0 Z" fill="#ef4444"/>
+          <path d="M14 0 Q0 0 0 14 L0 0 Z" fill="#22c55e"/>
+          <path d="M0 14 Q0 0 -14 0 L0 0 Z" fill="#facc15"/>
+          <path d="M-14 0 Q0 0 0 -14 L0 0 Z" fill="#3b82f6"/>
+        </g>
+
+        <!-- 濃紺フェイススクリーン -->
+        <rect x="64" y="84" width="72" height="38" rx="17" fill="#1E2238"/>
+
+        <!-- スクリーン内の白十字目＆ピンクの笑顔 -->
+        ${isSleeping ? `
+          <path d="M75 102 Q82 108 89 102" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M111 102 Q118 108 125 102" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+        ` : `
+          <rect x="79.5" y="92" width="5.5" height="16" rx="2" fill="#ffffff"/>
+          <rect x="74.5" y="97" width="15.5" height="5.5" rx="2" fill="#ffffff"/>
+          <rect x="115" y="92" width="5.5" height="16" rx="2" fill="#ffffff"/>
+          <rect x="110" y="97" width="15.5" height="5.5" rx="2" fill="#ffffff"/>
+          <path d="M93 107 Q100 118 107 107 Z" fill="#fb7185"/>
+        `}
+
+        <!-- 虹色リングの前半分 -->
+        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="#1B1836" stroke-width="17" stroke-linecap="round"/>
+        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="9.5" stroke-linecap="round"/>
+
+        <!-- 左手（元気に挙手）＆右手（リングに添える手） -->
+        <path d="M54 114 C36 112, 34 92, 52 96" fill="#ffffff" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="144" cy="130" r="10" fill="#ffffff" stroke="#1B1836" stroke-width="5"/>
+
+        <!-- 周囲のキラキラエフェクト -->
+        <polygon points="174,84 177,91 184,94 177,97 174,104 171,97 164,94 171,91" fill="#facc15" stroke="#1B1836" stroke-width="2.5"/>
+        <path d="M26 78 L36 84 M24 90 L35 91" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. スパにゃっち（大きな猫耳・白4点星瞳・黄色い星マント・虫眼鏡）
+    // -----------------------------------------------------------------------
+    else if (charId === 'spanyatchi') {
+      bodySvg = `
+        <!-- 星型しっぽ -->
+        <path d="M132 162 Q164 166 166 146" fill="none" stroke="#1B1836" stroke-width="11" stroke-linecap="round"/>
+        <path d="M132 162 Q164 166 166 146" fill="none" stroke="#26232E" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="168,128 172,137 182,138 175,144 177,154 168,149 159,154 161,144 154,138 164,137"
+                 fill="#facc15" stroke="#1B1836" stroke-width="4" stroke-linejoin="round"/>
+
+        <!-- 黄色い探偵マント（広がり） -->
+        <path d="M68 128 L52 174 L148 174 L132 128 Z" fill="#facc15" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+
+        <!-- 黒猫ボディ＆両足 -->
+        <path d="M74 126 L74 172 C74 182, 92 182, 94 172 L106 172 C108 182, 126 182, 126 172 L126 126 Z"
+              fill="#26232E" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+
+        <!-- マントの襟＆中央の黄色い星ブローチ -->
+        <path d="M72 128 Q100 140 128 128" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+        <path d="M72 128 Q100 140 128 128" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="100,122 103.5,129 111,130 105.5,135 107,142 100,138.5 93,142 94.5,135 89,130 96.5,129"
+                 fill="#facc15" stroke="#1B1836" stroke-width="3.8" stroke-linejoin="round"/>
+
+        <!-- 大きなネコ耳＆丸い黒猫フェイス -->
+        <path d="M56 84 C52 44, 66 36, 86 60 Q100 56 114 60 C134 36, 148 44, 144 84 C156 100, 148 130, 100 130 C52 130, 44 100, 56 84 Z"
+              fill="#26232E" stroke="#1B1836" stroke-width="5.8" stroke-linejoin="round"/>
+
+        <!-- 白い4点星キラキラ瞳＆ニッコリ口 -->
+        ${isSleeping ? `
+          <path d="M68 100 Q77 107 86 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M114 100 Q123 107 132 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        ` : `
+          <path d="M77 86 Q77 99 90 99 Q77 99 77 112 Q77 99 64 99 Q77 99 77 86 Z" fill="#ffffff"/>
+          <path d="M123 86 Q123 99 136 99 Q123 99 123 112 Q123 99 110 99 Q123 99 123 86 Z" fill="#ffffff"/>
+          <path d="M93 106 Q100 118 107 106 Z" fill="#ffffff"/>
+        `}
+
+        <!-- 右手に持った大きな銀縁虫眼鏡 -->
+        <g transform="translate(38, 104)">
+          <line x1="12" y1="16" x2="26" y2="38" stroke="#1B1836" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="24" fill="#cbd5e1" stroke="#1B1836" stroke-width="5.5"/>
+          <circle cx="0" cy="0" r="18" fill="#bae6fd" stroke="#1B1836" stroke-width="3.5"/>
+          <ellipse cx="-6" cy="-7" rx="5.5" ry="3.2" transform="rotate(-30 -6 -7)" fill="#ffffff" opacity="0.9"/>
+        </g>
+        <!-- 虫眼鏡の柄を握る右手 -->
+        <circle cx="64" cy="142" r="9.5" fill="#26232E" stroke="#1B1836" stroke-width="5"/>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. クロウどっち（角帽＋タッセル・丸メガネ十字瞳・アスタリスクお腹＆本）
+    // -----------------------------------------------------------------------
+    else {
+      bodySvg = `
+        <!-- 両足 -->
+        <path d="M80 174 L74 184 M85 175 L84 185 M90 174 L93 184" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M112 174 L109 184 M117 175 L118 185 M122 174 L128 184" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- ふっくら茶色ボディ＆羽耳 -->
+        <path d="M56 64 L48 48 L68 56 Q100 48 132 56 L152 48 L144 64 C162 84, 166 132, 152 158 C138 176, 62 176, 48 158 C34 132, 38 84, 56 64 Z"
+              fill="#6e4736" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+
+        <!-- 右翼 -->
+        <path d="M148 114 C164 122, 164 146, 148 152" fill="#5c3a2b" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- クリーム色のお腹＆8方向オレンジアスタリスク -->
+        <ellipse cx="104" cy="138" rx="34" ry="30" fill="#fde6d2"/>
+        <g stroke="#ea7c38" stroke-width="4.5" stroke-linecap="round" transform="translate(104, 138)">
+          <line x1="0" y1="-15" x2="0" y2="15"/>
+          <line x1="-15" y1="0" x2="15" y2="0"/>
+          <line x1="-11" y1="-11" x2="11" y2="11"/>
+          <line x1="-11" y1="11" x2="11" y2="-11"/>
+        </g>
+
+        <!-- 丸メガネのフレーム＆レンズ -->
+        <circle cx="80" cy="92" r="20" fill="#fffaf0" stroke="#1B1836" stroke-width="4.8"/>
+        <circle cx="124" cy="92" r="20" fill="#fffaf0" stroke="#1B1836" stroke-width="4.8"/>
+        <line x1="100" y1="92" x2="104" y2="92" stroke="#1B1836" stroke-width="4.8"/>
+
+        <!-- メガネの中の十字型ダークアイ -->
+        ${isSleeping ? `
+          <path d="M72 93 Q80 99 88 93" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
+          <path d="M116 93 Q124 99 132 93" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
+        ` : `
+          <rect x="76.5" y="83" width="7" height="18" rx="2" fill="#1B1836"/>
+          <rect x="71" y="88.5" width="18" height="7" rx="2" fill="#1B1836"/>
+          <rect x="120.5" y="83" width="7" height="18" rx="2" fill="#1B1836"/>
+          <rect x="115" y="88.5" width="18" height="7" rx="2" fill="#1B1836"/>
+        `}
+
+        <!-- 小さなオレンジクチバシ -->
+        <polygon points="97,103 107,103 102,112" fill="#fb923c" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- 博士の角帽（モルタルボード）＆黄色いタッセル -->
+        <path d="M68 48 L68 58 Q100 66 132 58 L132 48 Z" fill="#334155" stroke="#1B1836" stroke-width="4.5"/>
+        <polygon points="50,38 100,20 150,38 100,54" fill="#475569" stroke="#1B1836" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M100 37 L134 48 L134 72" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="134" cy="73" r="4.5" fill="#fbbf24" stroke="#1B1836" stroke-width="2.5"/>
+
+        <!-- 左手に抱えたアスタリスク模様の本 -->
+        <g transform="translate(42, 114) rotate(-8)">
+          <rect x="0" y="0" width="32" height="44" rx="5" fill="#fff7ed" stroke="#1B1836" stroke-width="4.5"/>
+          <rect x="5" y="4" width="27" height="40" rx="4" fill="#6e4736" stroke="#1B1836" stroke-width="4.5"/>
+          <g stroke="#fb923c" stroke-width="3" stroke-linecap="round" transform="translate(18.5, 24)">
+            <line x1="0" y1="-8" x2="0" y2="8"/>
+            <line x1="-8" y1="0" x2="8" y2="0"/>
+            <line x1="-6" y1="-6" x2="6" y2="6"/>
+            <line x1="-6" y1="6" x2="6" y2="-6"/>
+          </g>
+        </g>
+        <!-- 本を支える左翼 -->
+        <path d="M44 128 C34 134, 36 150, 50 150" fill="#6e4736" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+      `;
+    }
+
+    return `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_10px_14px_rgba(27,24,54,0.22)] overflow-visible">${bodySvg}${getAccessorySVG(accessoryId)}</svg>`;
+  }
+
+  // =========================================================================
+  // 3. セーブデータ・お世話・着せ替え・分岐進化ロジック
+  // =========================================================================
+  const ACCESSORIES = [
+    { id: 'none', name: 'なし（そのまま）', price: 0, icon: '✨' },
+    { id: 'hat', name: '探偵帽', price: 120, icon: '🕵️' },
+    { id: 'crown', name: '王冠', price: 250, icon: '👑' },
+    { id: 'vr', name: 'VRゴーグル', price: 180, icon: '🥽' },
+    { id: 'ribbon', name: 'スターリボン', price: 100, icon: '🎀' }
+  ];
+
+  const ROOM_THEMES = [
+    { id: 'wall-peach', name: 'ピーチスターリビング', price: 0, icon: '🍑', desc: '暖かみのある基本のおへや' },
+    { id: 'wall-cyber', name: 'サイバーAIスタジオ', price: 160, icon: '💻', desc: '爽やかなスカイブルーのおへや' },
+    { id: 'wall-pastel', name: 'ドリーミーパステル', price: 200, icon: '🦄', desc: 'ピンク＆ラベンダーの可愛いおへや' }
+  ];
+
+  const STUDY_CARDS = [
+    { title: 'ハルシネーション（AIの幻覚）', tag: '超重要', text: 'AIが事実と違う情報や架空の法律・人物を「もっともらしい文章」で生成する現象。必ず検索や公的情報で確かめよう！' },
+    { title: 'ディープフェイクの見分け方', tag: '画像・音声', text: 'AI画像は「指の本数・関節」「背景の歪み」「看板の文字崩れ」に違和感が現れやすく、AI音声は「息継ぎのなさ」がヒントになるよ。' },
+    { title: 'AIたまごっち分岐進化のヒミツ', tag: '育成ルール', text: 'メタぷるっちは進化EXP100%で進化！「論理力」が高いとジェミニっち、「真贋眼」が高いとスパにゃっち、さらに両方を極めるとクロウどっちに進化するよ！' }
+  ];
+
+  const defaultSave = {
+    currentChar: 'metapurutchi',
+    unlockedChars: ['metapurutchi'],
+    generation: 1,
+    level: 1,
+    evoExp: 0,
+    canEvolve: false,
+    evolvedOnce: false,
+    gp: 350,
+    stats: { logic: 1, discernment: 1 },
+    care: { happy: 90, hunger: 85, clean: 95, energy: 90 },
+    bugs: 1,
+    lightsOff: false,
+    unlockedAcc: ['none'],
+    equippedAcc: 'none',
+    unlockedRooms: ['wall-peach'],
+    equippedRoom: 'wall-peach'
+  };
+
+  let save = JSON.parse(localStorage.getItem('tama_cute_ai_v3')) || JSON.parse(JSON.stringify(defaultSave));
+  if (!CHARACTERS[save.currentChar]) save.currentChar = 'metapurutchi';
+  if (!Array.isArray(save.unlockedChars)) save.unlockedChars = [save.currentChar];
+  let isCharHappy = false;
+
+  function persist() {
+    localStorage.setItem('tama_cute_ai_v3', JSON.stringify(save));
+  }
+
+  function canStillEvolve() {
+    if (save.currentChar === 'metapurutchi') return true;
+    if (save.currentChar === 'geminitchi' || save.currentChar === 'spanyatchi') return true;
+    return false;
+  }
+
+  function updateHUD() {
+    const ch = CHARACTERS[save.currentChar] || CHARACTERS.metapurutchi;
+    document.getElementById('hud-char-title').textContent = `${ch.name}（${ch.stageLabel}）`;
+    document.getElementById('hud-level').textContent = save.level;
+    document.getElementById('hud-gp').textContent = save.gp;
+    document.getElementById('town-gp').textContent = save.gp;
+    document.getElementById('stat-logic').textContent = save.stats.logic;
+    document.getElementById('stat-discern').textContent = save.stats.discernment;
+
+    const pct = Math.min(100, save.evoExp);
+    const dash = 119.38 * (1 - pct / 100);
+    document.getElementById('lv-ring').setAttribute('stroke-dashoffset', dash.toFixed(1));
+
+    // 進化準備完了ボタンの表示制御
+    const evolveReady = save.canEvolve && canStillEvolve() && !save.lightsOff;
+    document.getElementById('btn-evolve-ready').classList.toggle('hidden', !evolveReady);
+
+    // メインステージのキャラクター更新
+    const mood = save.lightsOff ? 'sleep' : isCharHappy ? 'happy' : 'normal';
+    document.getElementById('char-sprite-container').innerHTML = getCharacterSVG(
+      save.currentChar,
+      mood,
+      save.equippedAcc
+    );
+
+    // 下部5ボタンの％バッジ
+    document.getElementById('badge-happy').textContent = `${Math.round(save.care.happy)}%`;
+    document.getElementById('badge-hunger').textContent = `${Math.round(save.care.hunger)}%`;
+    document.getElementById('badge-clean').textContent = `${Math.round(save.care.clean)}%`;
+    document.getElementById('badge-energy').textContent = `${Math.round(save.care.energy)}%`;
+
+    // 壁紙＆消灯状態
+    const wall = document.getElementById('room-wall');
+    wall.classList.remove('wall-peach', 'wall-cyber', 'wall-pastel', 'wall-night');
+    wall.classList.add(save.lightsOff ? 'wall-night' : save.equippedRoom);
+
+    document.getElementById('window-day-scenery').classList.toggle('hidden', save.lightsOff);
+    document.getElementById('window-night-scenery').classList.toggle('hidden', !save.lightsOff);
+    document.getElementById('room-dark-veil').classList.toggle('hidden', !save.lightsOff);
+    document.getElementById('sleep-zzz').classList.toggle('hidden', !save.lightsOff);
+
+    // お部屋のAIノイズバグ
+    const bugBox = document.getElementById('room-bugs');
+    bugBox.innerHTML = '';
+    for (let i = 0; i < save.bugs; i++) {
+      const b = document.createElement('button');
+      b.className = 'text-2xl bg-white/90 rounded-full p-1.5 border-2 border-purple-300 shadow-md animate-bounce';
+      b.textContent = '👾';
+      b.onclick = () => cleanRoom();
+      bugBox.appendChild(b);
+    }
+  }
+
+  function sayBubble(text) {
+    const el = document.getElementById('speech-bubble');
+    document.getElementById('speech-text').textContent = text;
+    el.classList.remove('anim-pop');
+    void el.offsetWidth;
+    el.classList.add('anim-pop');
+  }
+
+  function triggerJumpAndHearts(count = 5) {
+    const sprite = document.getElementById('char-sprite-container');
+    isCharHappy = true;
+    updateHUD();
+    sprite.classList.remove('char-idle', 'char-jump');
+    void sprite.offsetWidth;
+    sprite.classList.add('char-jump');
+
+    const stage = document.getElementById('stage-wrapper');
+    for (let i = 0; i < count; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-3d-heart';
+      const offsetX = -50 + (Math.random() - 0.5) * 90;
+      h.style.setProperty('--tx', `${offsetX}%`);
+      h.style.left = `${44 + Math.random() * 14}%`;
+      h.style.top = `${44 + Math.random() * 10}%`;
+      h.style.animationDelay = `${i * 0.08}s`;
+      h.innerHTML = `
+        <svg viewBox="0 0 40 40" class="w-8 h-8">
+          <path d="M20 35 C20 35 5 24 5 13 C5 7 10 4 15 6 C18 7 20 10 20 10 C20 10 22 7 25 6 C30 4 35 7 35 13 C35 24 20 35 20 35 Z"
+                fill="#f43f5e"/>
+          <ellipse cx="13" cy="11" rx="3" ry="1.8" transform="rotate(-25 13 11)" fill="#ffffff" opacity="0.8"/>
+        </svg>`;
+      stage.appendChild(h);
+      setTimeout(() => h.remove(), 1400);
+    }
+
+    setTimeout(() => {
+      isCharHappy = false;
+      sprite.classList.remove('char-jump');
+      sprite.classList.add('char-idle');
+      updateHUD();
+    }, 650);
+  }
+
+  function addExp(pts) {
+    save.evoExp += pts;
+    while (save.evoExp >= 100) {
+      save.level++;
+      if (canStillEvolve()) {
+        save.evoExp = 100;
+        save.canEvolve = true;
+        break;
+      } else {
+        save.evoExp -= 100;
+      }
+    }
+    if (save.canEvolve && canStillEvolve()) {
+      sayBubble('✨ 進化EXPが100%になったよ！「✨ しんか！」ボタンを押してね！');
+    }
+    persist();
+    updateHUD();
+  }
+
+  function triggerEvolution() {
+    if (!save.canEvolve || !canStillEvolve()) return;
+    const { logic, discernment } = save.stats;
+    let nextChar = 'geminitchi';
+
+    if (save.currentChar === 'metapurutchi') {
+      if (logic >= 15 && discernment >= 15) {
+        nextChar = 'kurodotchi';
+      } else if (logic > discernment) {
+        nextChar = 'geminitchi';
+      } else {
+        nextChar = 'spanyatchi';
+      }
+    } else if (save.currentChar === 'geminitchi' || save.currentChar === 'spanyatchi') {
+      nextChar = 'kurodotchi';
+    }
+
+    save.currentChar = nextChar;
+    save.canEvolve = false;
+    save.evoExp = 0;
+    save.evolvedOnce = true;
+    if (!save.unlockedChars.includes(nextChar)) {
+      save.unlockedChars.push(nextChar);
+    }
+
+    persist();
+    updateHUD();
+    openEvolveModal(CHARACTERS[nextChar]);
+  }
+
+  function petCharacter() {
+    if (save.lightsOff) {
+      sayBubble('すやすや眠っているよ…月ボタンを押して起こしてあげよう！');
+      return;
+    }
+    sfxHappy();
+    save.care.happy = Math.min(100, save.care.happy + 5);
+    triggerJumpAndHearts(5);
+    const ch = CHARACTERS[save.currentChar] || CHARACTERS.metapurutchi;
+    sayBubble(ch.lines[Math.floor(Math.random() * ch.lines.length)]);
+    addExp(12);
+  }
+
+  function openFeedModal() {
+    if (save.lightsOff) {
+      sayBubble('ねむっている時はごはんを食べられないよ！');
+      return;
+    }
+    sfxPop();
+    document.getElementById('modal-feed').classList.remove('hidden');
+  }
+
+  function closeFeedModal() {
+    sfxPop();
+    document.getElementById('modal-feed').classList.add('hidden');
+  }
+
+  function feedFood(type) {
+    if (type === 'cake') {
+      if (save.gp < 30) { sfxWrong(); sayBubble('GPが足りないみたい！タウンのミニゲームで稼ごう！'); closeFeedModal(); return; }
+      save.gp -= 30;
+      save.care.hunger = Math.min(100, save.care.hunger + 40);
+      save.care.happy = Math.min(100, save.care.happy + 25);
+      sayBubble('特製論理ケーキ！甘くて思考力がぐんぐん湧いてくるよ〜！');
+      addExp(40);
+    } else if (type === 'apple') {
+      save.care.hunger = Math.min(100, save.care.hunger + 15);
+      save.care.happy = Math.min(100, save.care.happy + 15);
+      sayBubble('シャキッと美味しいクリーンりんご！偏りのない栄養だね！');
+      addExp(20);
+    } else {
+      save.care.hunger = Math.min(100, save.care.hunger + 25);
+      sayBubble('もぐもぐ…ファクトおにぎりでエネルギー満タン！');
+      addExp(18);
+    }
+    sfxHappy();
+    triggerJumpAndHearts(4);
+    if (Math.random() < 0.35 && save.bugs < 3) save.bugs++;
+    closeFeedModal();
+    persist();
+    updateHUD();
+  }
+
+  function cleanRoom() {
+    sfxHappy();
+    save.bugs = 0;
+    save.care.clean = 100;
+    save.care.happy = Math.min(100, save.care.happy + 5);
+    triggerJumpAndHearts(3);
+    sayBubble('おへやのAIノイズをおそうじ完了！ピカピカで気持ちいいね！');
+    addExp(15);
+  }
+
+  function toggleSleep() {
+    sfxPop();
+    save.lightsOff = !save.lightsOff;
+    sayBubble(save.lightsOff
+      ? 'おやすみなさい…ぐっすり眠って元気を回復するね！'
+      : 'おはよう！今日もAIリテラシーを楽しく学ぼう！');
+    persist();
+    updateHUD();
+  }
+
+  function openNewGenConfirm() {
+    sfxPop();
+    document.getElementById('modal-newgen').classList.remove('hidden');
+  }
+
+  function closeNewGenConfirm() {
+    sfxPop();
+    document.getElementById('modal-newgen').classList.add('hidden');
+  }
+
+  function confirmNewGeneration() {
+    sfxHappy();
+    save.generation = (save.generation || 1) + 1;
+    save.currentChar = 'metapurutchi';
+    save.level = 1;
+    save.evoExp = 0;
+    save.canEvolve = false;
+    save.stats = { logic: 1, discernment: 1 };
+    save.care = { happy: 95, hunger: 90, clean: 100, energy: 95 };
+    save.lightsOff = false;
+
+    persist();
+    closeNewGenConfirm();
+    closeTownHub();
+    triggerJumpAndHearts(5);
+    sayBubble(`第${save.generation}世代のメタぷるっちが生まれたよ！今度はどの姿に進化するかな？`);
+  }
+
+  function openEvolveModal(ch) {
+    sfxEvolve();
+    document.getElementById('evolve-thumb').innerHTML = getCharacterSVG(ch.id, 'happy', save.equippedAcc);
+    document.getElementById('evolve-name').textContent = ch.name;
+    document.getElementById('evolve-desc').textContent = ch.desc;
+    document.getElementById('modal-evolve').classList.remove('hidden');
+    sayBubble(ch.lines[0]);
+  }
+
+  function closeEvolveModal() {
+    sfxHappy();
+    document.getElementById('modal-evolve').classList.add('hidden');
+    triggerJumpAndHearts(5);
+  }
+
+  setInterval(() => {
+    if (save.lightsOff) {
+      save.care.energy = Math.min(100, save.care.energy + 3);
+    } else {
+      save.care.hunger = Math.max(20, save.care.hunger - 0.5);
+      save.care.energy = Math.max(25, save.care.energy - 0.3);
+      if (save.bugs > 0) save.care.clean = Math.max(30, save.care.clean - 0.5 * save.bugs);
+    }
+    persist();
+    updateHUD();
+  }, 4500);
+
+  // =========================================================================
+  // 4. タウンハブ（ショップ・図鑑・ミニゲーム）
+  // =========================================================================
+  function openTownHub(subTab = 'games') {
+    sfxPop();
+    document.getElementById('thumb-hh-host').innerHTML = getCharacterSVG('geminitchi');
+    document.getElementById('thumb-fd-host').innerHTML = getCharacterSVG('spanyatchi');
+    document.getElementById('thumb-owl-host').innerHTML = getCharacterSVG('kurodotchi');
+    renderTownSubViews();
+    switchTownTab(subTab);
+    document.getElementById('town-hub').classList.remove('hidden');
+  }
+
+  function closeTownHub() {
+    sfxPop();
+    document.getElementById('town-hub').classList.add('hidden');
+    updateHUD();
+  }
+
+  function switchTownTab(tab) {
+    sfxPop();
+    ['games', 'shop', 'dex'].forEach(t => {
+      document.getElementById(`tview-${t}`).classList.toggle('hidden', t !== tab);
+      const btn = document.getElementById(`ttab-${t}`);
+      btn.className = t === tab
+        ? 'py-1.5 rounded-xl text-xs font-black bg-pink-500 text-white shadow-xs'
+        : 'py-1.5 rounded-xl text-xs font-black bg-slate-100 text-slate-600';
+    });
+  }
+
+  function renderTownSubViews() {
+    document.getElementById('shop-acc').innerHTML = ACCESSORIES.map(a => {
+      const owned = save.unlockedAcc.includes(a.id);
+      const eq = save.equippedAcc === a.id;
+      return `
+        <div class="bg-white rounded-2xl p-2.5 border-2 border-pink-200 flex flex-col items-center text-center">
+          <div class="text-2xl mb-0.5">${a.icon}</div>
+          <div class="text-xs font-black text-slate-800">${a.name}</div>
+          <button onclick="buyAcc('${a.id}')" class="w-full mt-2 py-1.5 rounded-xl text-[10px] font-black ${
+            eq ? 'bg-emerald-500 text-white' : owned ? 'bg-sky-500 text-white' : 'bg-amber-300 text-amber-950'
+          }">
+            ${eq ? '✓ そうび中' : owned ? 'つける' : `🪙 ${a.price} GP`}
+          </button>
+        </div>`;
+    }).join('');
+
+    document.getElementById('shop-rooms').innerHTML = ROOM_THEMES.map(r => {
+      const owned = save.unlockedRooms.includes(r.id);
+      const eq = save.equippedRoom === r.id;
+      return `
+        <div class="bg-white rounded-2xl p-2.5 border-2 border-amber-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${r.icon}</span>
+            <div>
+              <div class="text-xs font-black text-slate-800">${r.name}</div>
+              <div class="text-[10px] font-bold text-slate-500">${r.desc}</div>
+            </div>
+          </div>
+          <button onclick="buyRoom('${r.id}')" class="px-3 py-1.5 rounded-xl text-[10px] font-black ${
+            eq ? 'bg-emerald-500 text-white' : owned ? 'bg-sky-500 text-white' : 'bg-amber-300 text-amber-950'
+          }">
+            ${eq ? '✓ 適用中' : owned ? 'かえる' : `🪙 ${r.price}`}
+          </button>
+        </div>`;
+    }).join('');
+
+    const curCh = CHARACTERS[save.currentChar] || CHARACTERS.metapurutchi;
+    const evoPct = Math.min(100, save.evoExp);
+    let evoHintText = '次の進化先を探そう！';
+    if (save.currentChar === 'metapurutchi') {
+      evoHintText = save.canEvolve
+        ? '✨ 進化可能！おへやの「✨ しんか！」ボタンを押そう！'
+        : '論理力を高めると…？ / 真贋眼を高めると…？ / 両方15以上で…？';
+    } else if (save.currentChar === 'geminitchi' || save.currentChar === 'spanyatchi') {
+      evoHintText = save.canEvolve
+        ? '✨ マスター賢者へ進化可能！おへやの「✨ しんか！」ボタンを押そう！'
+        : '進化EXPを100%まで貯めると、さらなるマスター賢者へ進化できるよ！';
+    } else {
+      evoHintText = '👑 最高ランクのマスター賢者に到達済み！';
+    }
+
+    document.getElementById('dex-partner-status').innerHTML = `
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-black text-blue-950">🌱 現在のパートナー（第${save.generation || 1}世代）</span>
+        <span class="text-[10px] font-black bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full">${curCh.stageLabel}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-200 p-1 shrink-0">${getCharacterSVG(save.currentChar, 'normal', save.equippedAcc)}</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-black text-slate-900">${curCh.name}</div>
+          <div class="flex items-center gap-2 text-[10px] font-black mt-0.5">
+            <span class="text-blue-600">🦉 論理力: ${save.stats.logic}</span>
+            <span class="text-rose-600">🔍 真贋眼: ${save.stats.discernment}</span>
+          </div>
+          <div class="mt-1.5">
+            <div class="flex justify-between text-[9px] font-black text-slate-600 mb-0.5">
+              <span>進化EXP</span>
+              <span>${evoPct}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-pink-500 transition-all" style="width:${evoPct}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-[10px] font-bold text-indigo-800 bg-indigo-50 rounded-xl px-2.5 py-1.5 mt-2">${evoHintText}</p>
+    `;
+
+    document.getElementById('dex-chars').innerHTML = Object.values(CHARACTERS).map(ch => {
+      const unlocked = save.unlockedChars.includes(ch.id);
+      const isCurrent = save.currentChar === ch.id;
+      return `
+        <div class="bg-white rounded-2xl p-2.5 border-2 ${
+          isCurrent ? 'border-pink-400 bg-pink-50/40' : unlocked ? 'border-sky-200' : 'border-slate-200 bg-slate-50/70'
+        } text-center relative">
+          ${isCurrent ? '<span class="absolute top-1.5 right-1.5 bg-pink-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">育成中</span>' : ''}
+          <div class="w-20 h-20 mx-auto ${unlocked ? '' : 'brightness-0 opacity-20'}">${getCharacterSVG(ch.id)}</div>
+          <div class="text-xs font-black text-slate-900 mt-1">${unlocked ? ch.name : '？？？っち'}</div>
+          <div class="text-[9px] font-black text-blue-600">${unlocked ? ch.stageLabel : '未発見の進化先'}</div>
+          <p class="text-[9px] font-bold text-slate-500 mt-1 leading-tight">${unlocked ? ch.desc : ch.hint}</p>
+        </div>`;
+    }).join('');
+
+    document.getElementById('dex-newgen-box').classList.toggle('hidden', !save.evolvedOnce);
+
+    document.getElementById('dex-cards').innerHTML = STUDY_CARDS.map(c => `
+      <div class="bg-white rounded-2xl p-3 border-2 border-indigo-200">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-black text-indigo-950">📘 ${c.title}</span>
+          <span class="text-[9px] font-black bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">${c.tag}</span>
+        </div>
+        <p class="text-[10px] font-bold text-slate-600 leading-snug">${c.text}</p>
+      </div>`).join('');
+  }
+
+  function buyAcc(id) {
+    const a = ACCESSORIES.find(x => x.id === id);
+    if (!a) return;
+    if (save.unlockedAcc.includes(id)) {
+      sfxPop();
+      save.equippedAcc = id;
+    } else {
+      if (save.gp < a.price) { sfxWrong(); return; }
+      sfxHappy();
+      save.gp -= a.price;
+      save.unlockedAcc.push(id);
+      save.equippedAcc = id;
+    }
+    persist();
+    updateHUD();
+    renderTownSubViews();
+  }
+
+  function buyRoom(id) {
+    const r = ROOM_THEMES.find(x => x.id === id);
+    if (!r) return;
+    if (save.unlockedRooms.includes(id)) {
+      sfxPop();
+      save.equippedRoom = id;
+    } else {
+      if (save.gp < r.price) { sfxWrong(); return; }
+      sfxHappy();
+      save.gp -= r.price;
+      save.unlockedRooms.push(id);
+      save.equippedRoom = id;
+    }
+    persist();
+    updateHUD();
+    renderTownSubViews();
+  }
+
+  // =========================================================================
+  // 5. ミニゲーム1：嘘をみやぶれ！ハルシネーションハンター
+  // =========================================================================
+  const NEWS_ITEMS = [
+    { text: 'ノーベル賞を受賞したのは、天才科学者のアリス・カールだった。', isLie: true, icon: '🏛️', tip: '「アリス・カール」はAIが作った架空の人物名です！' },
+    { text: '日本の人口は今年、1億7000万人を突破した。', isLie: true, icon: '🏙️', tip: '日本の総人口は約1億2000万人台！1億7000万人はウソ！' },
+    { text: '新たに「睡眠義務法」が施行される。', isLie: true, icon: '⚖️', tip: '「睡眠義務法」という法律は存在しません！' },
+    { text: '火星にピラミッドが発見された。', isLie: true, icon: '🪐', tip: '火星にピラミッドが発見されたという事実はありません！' },
+    { text: '江戸時代の徳川幕府は、全国に光ファイバー網を整備した。', isLie: true, icon: '🏯', tip: '時代背景が完全に矛盾したハルシネーションです！' },
+    { text: '富士山の標高は3,776メートルで、日本最高峰である。', isLie: false, icon: '🗻', tip: '正しい事実です！' },
+    { text: '水の化学式は H₂O で、水素と酸素からできている。', isLie: false, icon: '💧', tip: '正しい科学的事実です！' },
+    { text: '地球は太陽の周りを約1年かけて公転している。', isLie: false, icon: '🌍', tip: '正しい天文学の事実です！' },
+    { text: '光は1秒間に約30万キロメートル進む。', isLie: false, icon: '⚡', tip: '正しい物理学の事実です！' }
+  ];
+
+  let hhTimer = null, hhSpawner = null, hhRaf = null;
+  let hhTime = 45, hhHits = 0, hhLives = 3, hhActive = [];
+
+  function startHallucinationGame() {
+    sfxHappy();
+    document.getElementById('town-hub').classList.add('hidden');
+    document.getElementById('game-hh').classList.remove('hidden');
+    document.getElementById('hh-footer-host').innerHTML = getCharacterSVG('geminitchi');
+
+    hhTime = 45; hhHits = 0; hhLives = 3; hhActive = [];
+    document.getElementById('hh-cards').innerHTML = '';
+    document.getElementById('hh-banner').classList.add('hidden');
+    updateHHHud();
+
+    spawnHHCard(0);
+    setTimeout(() => spawnHHCard(1), 650);
+
+    hhTimer = setInterval(() => {
+      hhTime--;
+      updateHHHud();
+      if (hhTime <= 0) finishHH();
+    }, 1000);
+
+    hhSpawner = setInterval(() => {
+      if (hhActive.length < 4) spawnHHCard();
+    }, 1600);
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = (now - last) / 1000;
+      last = now;
+      const arenaH = document.getElementById('hh-arena')?.clientHeight || 480;
+      for (let i = hhActive.length - 1; i >= 0; i--) {
+        const c = hhActive[i];
+        if (c.shot) continue;
+        c.y += c.speed * dt;
+        c.el.style.top = `${c.y}px`;
+        if (c.y > arenaH) {
+          c.el.remove();
+          hhActive.splice(i, 1);
+        }
+      }
+      hhRaf = requestAnimationFrame(loop);
+    }
+    hhRaf = requestAnimationFrame(loop);
+  }
+
+  function updateHHHud() {
+    document.getElementById('hh-time').textContent = hhTime;
+    document.getElementById('hh-score').textContent = `${hhHits} / 5`;
+    document.getElementById('hh-hearts').textContent = '❤️'.repeat(Math.max(0, hhLives)) + '🤍'.repeat(Math.max(0, 3 - hhLives));
+  }
+
+  function spawnHHCard(laneOverride = null) {
+    const box = document.getElementById('hh-cards');
+    if (!box) return;
+    const lies = NEWS_ITEMS.filter(n => n.isLie);
+    const truths = NEWS_ITEMS.filter(n => !n.isLie);
+    const data = Math.random() < 0.62
+      ? lies[Math.floor(Math.random() * lies.length)]
+      : truths[Math.floor(Math.random() * truths.length)];
+
+    const lane = laneOverride !== null ? laneOverride : Math.floor(Math.random() * 2);
+    const el = document.createElement('div');
+    el.className = 'absolute w-[46%] bg-white text-slate-900 rounded-2xl p-2.5 shadow-lg border-2 border-sky-300 cursor-pointer active:scale-95 transition-transform';
+    el.style.left = lane === 0 ? '3%' : '51%';
+    el.style.top = '-95px';
+    el.innerHTML = `
+      <div class="flex items-start gap-1.5">
+        <span class="text-lg bg-sky-100 rounded-xl p-1 shrink-0">${data.icon}</span>
+        <p class="text-[11px] font-extrabold leading-tight text-slate-800">${data.text}</p>
+      </div>
+      <div class="hit-mark hidden absolute inset-0 bg-rose-500/25 rounded-2xl flex flex-col items-center justify-center pointer-events-none">
+        <div class="w-11 h-11 rounded-full border-4 border-rose-600 flex items-center justify-center relative">
+          <div class="w-full h-0.5 bg-rose-600 absolute"></div>
+          <div class="h-full w-0.5 bg-rose-600 absolute"></div>
+        </div>
+        <span class="bg-rose-600 text-white text-[9px] font-black px-2 py-0.2 rounded-full mt-0.5">それはウソ！</span>
+      </div>`;
+
+    const item = { el, y: -95, speed: 50 + Math.random() * 20, data, shot: false };
+
+    el.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      if (item.shot) return;
+      item.shot = true;
+      if (data.isLie) {
+        sfxShoot();
+        hhHits++;
+        el.classList.replace('border-sky-300', 'border-rose-500');
+        el.querySelector('.hit-mark').classList.remove('hidden');
+        showHHBanner(true, data.tip);
+        updateHHHud();
+        setTimeout(() => {
+          el.remove();
+          hhActive = hhActive.filter(x => x !== item);
+          if (hhHits >= 5) finishHH();
+        }, 420);
+      } else {
+        sfxWrong();
+        hhLives--;
+        el.classList.add('anim-shake', 'border-amber-500', 'bg-amber-50');
+        showHHBanner(false, 'それは正しい事実です！撃たずに見送ろう。');
+        updateHHHud();
+        setTimeout(() => {
+          el.remove();
+          hhActive = hhActive.filter(x => x !== item);
+          if (hhLives <= 0) finishHH();
+        }, 420);
+      }
+    });
+
+    box.appendChild(el);
+    hhActive.push(item);
+  }
+
+  let hhBannerTimeout = null;
+  function showHHBanner(ok, msg) {
+    const b = document.getElementById('hh-banner');
+    const tag = document.getElementById('hh-banner-tag');
+    tag.textContent = ok ? '🎯 それはウソ！' : '⚠️ 誤射注意！';
+    tag.className = ok
+      ? 'bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shrink-0'
+      : 'bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0';
+    b.style.borderColor = ok ? '#e11d48' : '#f59e0b';
+    document.getElementById('hh-banner-msg').textContent = msg;
+    b.classList.remove('hidden');
+    clearTimeout(hhBannerTimeout);
+    hhBannerTimeout = setTimeout(() => b.classList.add('hidden'), 2000);
+  }
+
+  function finishHH() {
+    stopGames();
+    const gp = Math.max(60, hhHits * 40);
+    const exp = Math.max(30, hhHits * 18);
+    const logicUp = hhHits >= 4 ? 3 : 2;
+    save.gp += gp;
+    save.stats.logic += logicUp;
+
+    document.getElementById('res-emoji').textContent = hhHits >= 5 ? '🏆' : '🎯';
+    document.getElementById('res-title').textContent = hhHits >= 5 ? 'パーフェクト撃破！' : 'ハルシネーション捜査完了！';
+    document.getElementById('res-sub').textContent = 'ジェミニっち「見事にウソ記事を見抜いたね！」';
+    document.getElementById('res-score').textContent = `${hhHits} / 5 撃破`;
+    document.getElementById('res-gp').textContent = `+${gp} GP`;
+    document.getElementById('res-exp').textContent = `+${exp} EXP`;
+    document.getElementById('res-stats').textContent = `🦉 論理力 +${logicUp}`;
+
+    addExp(exp);
+    document.getElementById('modal-result').classList.remove('hidden');
+  }
+
+  // =========================================================================
+  // 6. ミニゲーム2：フェイク・ディテクティブ
+  // =========================================================================
+  const FD_CASES = [
+    {
+      type: '📷 SNS自撮り写真',
+      title: '笑顔で手を振る女の子の写真',
+      sub: '右手の指の本数と関節をよく観察しよう',
+      isFake: true,
+      clue: '手の指が6本あり、関節が不自然に曲がっている典型的なAI生成画像にゃ！',
+      svg: `
+        <svg viewBox="0 0 300 160" class="w-full h-full bg-sky-200">
+          <path d="M18 160 L24 32 L62 28 L58 160 Z" fill="#93c5fd"/>
+          <path d="M225 160 L235 25 L280 38 L270 160 Z" fill="#60a5fa"/>
+          <circle cx="168" cy="60" r="26" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+          <path d="M140 60 Q144 24 168 24 Q192 24 196 60" fill="#1e293b"/>
+          <circle cx="160" cy="57" r="2.5" fill="#1e293b"/>
+          <circle cx="176" cy="57" r="2.5" fill="#1e293b"/>
+          <path d="M161 68 Q168 74 175 68" stroke="#e11d48" stroke-width="2.5" fill="none"/>
+          <path d="M130 160 Q135 98 168 98 Q201 98 206 160 Z" fill="#ffffff"/>
+          <g transform="translate(86, 66)">
+            <ellipse cx="25" cy="38" rx="14" ry="16" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+            <rect x="6" y="14" width="4.5" height="20" rx="2" transform="rotate(-24 6 14)" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="13" y="7" width="4.5" height="23" rx="2" transform="rotate(-11 13 7)" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="20" y="4" width="4.5" height="24" rx="2" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="27" y="5" width="4.5" height="23" rx="2" transform="rotate(8 27 5)" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="33" y="9" width="4.5" height="21" rx="2" transform="rotate(18 33 9)" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <rect x="39" y="16" width="4.5" height="18" rx="2" transform="rotate(28 39 16)" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+            <circle cx="24" cy="22" r="22" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
+        </svg>`
+    },
+    {
+      type: '📷 風景・駅舎写真',
+      title: '夕暮れのレンガ駅舎と時計台',
+      sub: '建物の直線と時計の文字盤をチェック',
+      isFake: false,
+      clue: '建物の直線、窓の並び、時計の針がすべて一貫している本物の写真にゃ！',
+      svg: `
+        <svg viewBox="0 0 300 160" class="w-full h-full bg-gradient-to-b from-amber-200 to-orange-300">
+          <rect x="0" y="128" width="300" height="32" fill="#475569"/>
+          <rect x="65" y="52" width="170" height="76" fill="#fef3c7" stroke="#78350f" stroke-width="2"/>
+          <polygon points="55,52 150,18 245,52" fill="#991b1b" stroke="#450a0a" stroke-width="2"/>
+          <circle cx="150" cy="38" r="11" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <line x1="150" y1="38" x2="150" y2="30" stroke="#1e293b" stroke-width="2"/>
+          <line x1="150" y1="38" x2="156" y2="38" stroke="#1e293b" stroke-width="2"/>
+          <rect x="85" y="72" width="22" height="28" fill="#38bdf8" stroke="#78350f" stroke-width="2"/>
+          <rect x="139" y="72" width="22" height="28" fill="#38bdf8" stroke="#78350f" stroke-width="2"/>
+          <rect x="193" y="72" width="22" height="28" fill="#38bdf8" stroke="#78350f" stroke-width="2"/>
+        </svg>`
+    },
+    {
+      type: '🎙️ 音声波形データ',
+      title: '「急いで振り込んで」という電話音声',
+      sub: '音声の抑揚と息継ぎパターンを確認',
+      isFake: true,
+      clue: '息継ぎが一切なく機械的なスパイク波形になっているAI音声クローンにゃ！',
+      svg: `
+        <svg viewBox="0 0 300 160" class="w-full h-full bg-slate-900">
+          <text x="14" y="24" fill="#38bdf8" font-size="10" font-weight="bold">VOICE PITCH & BREATH SCAN</text>
+          <line x1="20" y1="84" x2="280" y2="84" stroke="#334155" stroke-width="2"/>
+          <path d="M20 84 L45 84 L50 28 L55 140 L60 84 L105 84 L110 24 L115 144 L120 84 L175 84 L180 26 L185 142 L190 84 L245 84 L250 30 L255 138 L260 84 L280 84"
+                fill="none" stroke="#f43f5e" stroke-width="3"/>
+          <text x="150" y="148" text-anchor="middle" fill="#facc15" font-size="10" font-weight="bold">⚠️ 息継ぎゼロ・不自然な均一間隔！</text>
+        </svg>`
+    },
+    {
+      type: '📷 カフェのメニュー看板',
+      title: '街角カフェの黒板メニュー',
+      sub: '看板の文字の形を拡大ルーペで見よう',
+      isFake: true,
+      clue: '文字がグニャグニャに溶けて読めない記号になっているAI画像の特徴にゃ！',
+      svg: `
+        <svg viewBox="0 0 300 160" class="w-full h-full bg-emerald-100">
+          <rect x="65" y="16" width="170" height="128" rx="10" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+          <rect x="78" y="26" width="144" height="108" rx="6" fill="#1e293b"/>
+          <text x="150" y="60" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="bold">CØFF3∑ ‰</text>
+          <text x="150" y="88" text-anchor="middle" fill="#ffffff" font-size="14">ラテ ¥4ぬ0</text>
+          <text x="150" y="114" text-anchor="middle" fill="#94a3b8" font-size="12">OPΞN 9:00-25:99</text>
+        </svg>`
+    }
+  ];
+
+  let fdTimer = null, fdTime = 30, fdScore = 0, fdLives = 3, fdIndex = 0, fdDeck = [], fdBusy = false, fdZoom = false;
+
+  function startDetectiveGame() {
+    sfxHappy();
+    document.getElementById('town-hub').classList.add('hidden');
+    document.getElementById('game-fd').classList.remove('hidden');
+    document.getElementById('fd-header-host').innerHTML = getCharacterSVG('spanyatchi');
+
+    fdTime = 30; fdScore = 0; fdLives = 3; fdIndex = 0; fdBusy = false; fdZoom = false;
+    fdDeck = [...FD_CASES].sort(() => Math.random() - 0.5);
+    document.getElementById('fd-popup').classList.add('hidden');
+    updateFDHud();
+    showFDCard();
+
+    fdTimer = setInterval(() => {
+      fdTime--;
+      updateFDHud();
+      if (fdTime <= 0) finishFD();
+    }, 1000);
+  }
+
+  function updateFDHud() {
+    document.getElementById('fd-time').textContent = fdTime;
+    document.getElementById('fd-score').textContent = fdScore;
+    document.getElementById('fd-hearts').textContent = '❤️'.repeat(Math.max(0, fdLives)) + '🤍'.repeat(Math.max(0, 3 - fdLives));
+  }
+
+  function showFDCard() {
+    const c = fdDeck[fdIndex % fdDeck.length];
+    const card = document.getElementById('fd-card');
+    card.style.transform = 'translateX(0px) rotate(0deg)';
+    document.getElementById('fd-tag-real').classList.add('hidden');
+    document.getElementById('fd-tag-fake').classList.add('hidden');
+
+    fdZoom = false;
+    const vis = document.getElementById('fd-visual');
+    vis.style.transform = 'scale(1)';
+    vis.innerHTML = c.svg;
+
+    document.getElementById('fd-type-label').textContent = c.type;
+    document.getElementById('fd-title').textContent = c.title;
+    document.getElementById('fd-sub').textContent = c.sub;
+  }
+
+  function toggleFDZoom() {
+    sfxPop();
+    fdZoom = !fdZoom;
+    document.getElementById('fd-visual').style.transform = fdZoom ? 'scale(1.32)' : 'scale(1)';
+  }
+
+  function submitDetective(saysFake) {
+    if (fdBusy) return;
+    fdBusy = true;
+
+    const c = fdDeck[fdIndex % fdDeck.length];
+    const ok = (saysFake === c.isFake);
+    const card = document.getElementById('fd-card');
+    card.style.transform = saysFake ? 'translateX(140px) rotate(12deg)' : 'translateX(-140px) rotate(-12deg)';
+
+    const pop = document.getElementById('fd-popup');
+    const head = document.getElementById('fd-popup-head');
+    const body = document.getElementById('fd-popup-body');
+
+    if (ok) {
+      sfxHappy();
+      fdScore += 120;
+      pop.style.borderColor = '#10b981';
+      head.textContent = '⭕ 名推理！大正解にゃ！';
+      head.className = 'text-base font-black mb-1 text-emerald-600';
+    } else {
+      sfxWrong();
+      fdLives--;
+      pop.style.borderColor = '#f43f5e';
+      head.textContent = '❌ 惜しい！見破れなかったにゃ…';
+      head.className = 'text-base font-black mb-1 text-rose-600';
+    }
+
+    body.textContent = c.clue;
+    pop.classList.remove('hidden');
+    updateFDHud();
+
+    setTimeout(() => {
+      pop.classList.add('hidden');
+      if (fdLives <= 0) {
+        finishFD();
+        return;
+      }
+      fdIndex++;
+      fdBusy = false;
+      showFDCard();
+    }, 1650);
+  }
+
+  (function initFDSwipe() {
+    const card = document.getElementById('fd-card');
+    let startX = 0, dx = 0, dragging = false;
+
+    card.addEventListener('pointerdown', (e) => {
+      if (fdBusy || e.target.tagName === 'BUTTON') return;
+      dragging = true;
+      startX = e.clientX;
+      card.setPointerCapture(e.pointerId);
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!dragging || fdBusy) return;
+      dx = e.clientX - startX;
+      card.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`;
+      document.getElementById('fd-tag-real').classList.toggle('hidden', dx >= -30);
+      document.getElementById('fd-tag-fake').classList.toggle('hidden', dx <= 30);
+    });
+
+    card.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      if (dx < -70) submitDetective(false);
+      else if (dx > 70) submitDetective(true);
+      else {
+        card.style.transform = 'translateX(0px) rotate(0deg)';
+        document.getElementById('fd-tag-real').classList.add('hidden');
+        document.getElementById('fd-tag-fake').classList.add('hidden');
+      }
+      dx = 0;
+    });
+  })();
+
+  function finishFD() {
+    stopGames();
+    const gp = Math.max(60, Math.round(fdScore * 0.45));
+    const exp = Math.max(30, Math.round(fdScore * 0.2));
+    const discernUp = fdScore >= 360 ? 3 : 2;
+    save.gp += gp;
+    save.stats.discernment += discernUp;
+
+    document.getElementById('res-emoji').textContent = fdScore >= 360 ? '🕵️‍♂️' : '🔍';
+    document.getElementById('res-title').textContent = 'フェイク・ディテクティブ完了！';
+    document.getElementById('res-sub').textContent = 'スパにゃっち「キミの真贋眼、ピカピカに磨かれたにゃ！」';
+    document.getElementById('res-score').textContent = `${fdScore} pts`;
+    document.getElementById('res-gp').textContent = `+${gp} GP`;
+    document.getElementById('res-exp').textContent = `+${exp} EXP`;
+    document.getElementById('res-stats').textContent = `🔍 真贋眼 +${discernUp}`;
+
+    addExp(exp);
+    document.getElementById('modal-result').classList.remove('hidden');
+  }
+
+  function stopGames() {
+    clearInterval(hhTimer);
+    clearInterval(hhSpawner);
+    cancelAnimationFrame(hhRaf);
+    clearInterval(fdTimer);
+  }
+
+  function exitMiniGames() {
+    sfxPop();
+    stopGames();
+    document.getElementById('game-hh').classList.add('hidden');
+    document.getElementById('game-fd').classList.add('hidden');
+    openTownHub('games');
+  }
+
+  function closeResultModal() {
+    sfxHappy();
+    document.getElementById('modal-result').classList.add('hidden');
+    document.getElementById('game-hh').classList.add('hidden');
+    document.getElementById('game-fd').classList.add('hidden');
+    document.getElementById('town-hub').classList.add('hidden');
+    updateHUD();
+  }
+
+  // =========================================================================
+  // 7. 初期化
+  // =========================================================================
+  window.onload = () => {
+    updateHUD();
+  };
+</script>
+</body>
+</html>
