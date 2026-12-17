@@ -108,72 +108,94 @@
          0px  3px 0 rgba(30, 58, 138, 0.45);
     }
 
-    /* 下部5つの立体スクエアボタン（光沢ハイライト＆ベベル微調整） */
+    /* 下部5つの立体スクエアボタン（高光沢ジュエル＆グロス質感） */
     .tama-dock-btn {
-      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 46%, #0284c7 100%);
-      border: 2.5px solid #e0f2fe;
-      border-radius: 18px;
-      padding: 3.5px;
+      background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 26%, #0284c7 68%, #0369a1 100%);
+      border: 2.5px solid #f0f9ff;
+      border-radius: 20px;
+      padding: 4px;
       box-shadow:
-        0 5px 0 #0369a1,
-        0 10px 18px rgba(3, 105, 161, 0.34),
-        inset 0 2px 3px rgba(255, 255, 255, 0.88),
-        inset 0 -2px 4px rgba(3, 105, 161, 0.32);
+        0 6px 0 #075985,
+        0 11px 20px rgba(7, 89, 133, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.96),
+        inset 0 -3px 5px rgba(7, 89, 133, 0.48);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       cursor: pointer;
     }
     .tama-dock-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 #0369a1, 0 3px 6px rgba(3, 105, 161, 0.28);
+      box-shadow:
+        0 2px 0 #075985,
+        0 4px 8px rgba(7, 89, 133, 0.34),
+        inset 0 2px 4px rgba(255, 255, 255, 0.72);
     }
 
     .tama-dock-btn-game {
-      background: linear-gradient(180deg, #fda4af 0%, #fb7185 45%, #e11d48 100%);
-      border: 2.5px solid #ffe4e6;
-      border-radius: 18px;
-      padding: 3.5px;
+      background: linear-gradient(180deg, #fecdd3 0%, #fb7185 28%, #e11d48 70%, #9f1239 100%);
+      border: 2.5px solid #fff1f2;
+      border-radius: 20px;
+      padding: 4px;
       box-shadow:
-        0 5px 0 #9f1239,
-        0 10px 20px rgba(225, 29, 72, 0.4),
-        inset 0 2px 3px rgba(255, 255, 255, 0.88),
-        inset 0 -2px 4px rgba(159, 18, 57, 0.32);
+        0 6px 0 #881337,
+        0 12px 22px rgba(159, 18, 57, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.96),
+        inset 0 -3px 5px rgba(136, 19, 55, 0.48);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       cursor: pointer;
     }
     .tama-dock-btn-game:active {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 #9f1239, 0 3px 6px rgba(225, 29, 72, 0.3);
+      box-shadow:
+        0 2px 0 #881337,
+        0 4px 8px rgba(159, 18, 57, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.72);
     }
 
     .tama-dock-inner {
       width: 100%;
       height: 100%;
-      border-radius: 13px;
+      border-radius: 14px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.65) 0%, transparent 55%),
-        linear-gradient(180deg, #e0f2fe 0%, #bae6fd 56%, #86efac 57%, #4ade80 100%);
+        radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 45%, transparent 65%),
+        linear-gradient(180deg, #e0f2fe 0%, #bae6fd 53%, #86efac 54%, #22c55e 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14), inset 0 -1px 2px rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 2px 6px rgba(12, 74, 110, 0.22),
+        inset 0 -3px 5px rgba(21, 128, 61, 0.28);
+    }
+    .tama-dock-inner::before,
+    .tama-dock-inner-game::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border-radius: 14px 14px 42% 42% / 14px 14px 18% 18%;
+      pointer-events: none;
     }
 
     .tama-dock-inner-game {
       width: 100%;
       height: 100%;
-      border-radius: 13px;
+      border-radius: 14px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 52%),
-        linear-gradient(180deg, #fef9c3 0%, #fde047 52%, #fb923c 100%);
+        radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.22) 45%, transparent 65%),
+        linear-gradient(180deg, #fef9c3 0%, #fde047 50%, #fb923c 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), inset 0 -2px 4px rgba(194, 65, 12, 0.25);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.75),
+        inset 0 -3px 5px rgba(194, 65, 12, 0.32);
     }
 
     /* アーケードの赤白キャンディストライプ枠 */
@@ -204,7 +226,7 @@
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
-    /* モーダル・画面表示制御（非表示時は確実にクリックを遮断しない） */
+    /* モーダル・画面表示制御 */
     .modal-overlay {
       display: none;
       pointer-events: none;
@@ -273,14 +295,11 @@
 <body>
 
 <div id="app-frame">
-  <!-- ===================================================================== -->
-  <!-- 1. メインお世話ルーム                                                 -->
-  <!-- ===================================================================== -->
+  <!-- 1. メインお世話ルーム -->
   <div id="room-scene" class="w-full h-full relative flex flex-col justify-between overflow-hidden">
 
-    <!-- 背景・壁紙（クリック透過） -->
+    <!-- 背景・壁紙 -->
     <div id="room-wall" class="absolute inset-x-0 top-0 h-[69%] wall-peach transition-all duration-500 pointer-events-none">
-      <!-- 窓から差し込むやわらかな自然光（サンビーム） -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
         <div class="w-[75%] h-[130%] bg-gradient-to-br from-white/25 via-amber-100/10 to-transparent -rotate-12 translate-x-[25%] -translate-y-[10%] blur-md"></div>
       </div>
@@ -292,10 +311,9 @@
         <path d="M168 130 Q168 139 177 139 Q168 139 168 148 Q168 139 159 139 Q168 139 168 130 Z" fill="#fff7ed"/>
       </svg>
 
-      <!-- 右側の水色アーチ窓（奥行き＋ガラス反射） -->
+      <!-- 右側の水色アーチ窓 -->
       <div class="absolute right-[-16px] top-[15%] w-[56%] h-[78%] rounded-t-full bg-gradient-to-b from-[#38bdf8] to-[#0284c7] p-3 shadow-[inset_0_4px_10px_rgba(255,255,255,0.82),0_10px_24px_rgba(124,45,18,0.24)] border-4 border-[#bae6fd] pointer-events-none">
         <div class="w-full h-full rounded-t-full overflow-hidden relative bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-200 shadow-inner">
-          <!-- 昼の街並み -->
           <svg id="window-day-scenery" viewBox="0 0 220 320" class="w-full h-full" preserveAspectRatio="xMidYMax slice">
             <ellipse cx="64" cy="64" rx="34" ry="18" fill="#ffffff" opacity="0.92"/>
             <ellipse cx="90" cy="68" rx="26" ry="14" fill="#ffffff" opacity="0.92"/>
@@ -318,12 +336,10 @@
               <rect x="178" y="242" width="10" height="36" rx="3"/>
               <rect x="118" y="252" width="80" height="6" rx="2"/>
             </g>
-            <!-- 窓ガラスの斜め反射ハイライト -->
             <polygon points="20,0 70,0 10,320 0,320" fill="#ffffff" opacity="0.16"/>
             <polygon points="88,0 110,0 50,320 28,320" fill="#ffffff" opacity="0.1"/>
           </svg>
 
-          <!-- 消灯時の夜空 -->
           <div id="window-night-scenery" class="hidden absolute inset-0 bg-gradient-to-b from-indigo-950 via-blue-950 to-slate-900 flex flex-col items-center pt-10">
             <div class="text-3xl animate-pulse">🌙</div>
             <div class="text-xs text-yellow-200 mt-3 tracking-widest">✨ ⭐ ✨</div>
@@ -334,10 +350,8 @@
         </div>
       </div>
 
-      <!-- 白い幅木（接地影付き） -->
       <div class="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-[#fffaf5] to-[#ffedd5] border-t-2 border-[#fed7aa] shadow-[0_-2px_6px_rgba(124,45,18,0.12)]"></div>
 
-      <!-- 左端の観葉植物 -->
       <svg class="absolute left-[-12px] bottom-[-6px] w-24 h-44 pointer-events-none z-10 drop-shadow-[2px_4px_6px_rgba(20,83,45,0.28)]" viewBox="0 0 100 180">
         <path d="M12 135 Q45 110 72 122 Q48 138 12 145 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
         <path d="M10 120 Q52 82 82 95 Q55 116 10 130 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
@@ -346,7 +360,7 @@
       </svg>
     </div>
 
-    <!-- 床・紫の丸ラグ（クリック透過・立体シャドウ強化） -->
+    <!-- 床・紫の丸ラグ -->
     <div class="absolute inset-x-0 bottom-0 h-[31%] wood-floor border-t-2 border-amber-500/40 pointer-events-none">
       <div class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[78%] max-w-[325px] h-24 rounded-full bg-gradient-to-b from-[#e9d5ff] via-[#d8b4fe] to-[#a855f7] p-3.5 shadow-[0_8px_0_#7e22ce,0_16px_28px_rgba(88,28,135,0.38),inset_0_2px_6px_rgba(255,255,255,0.65)] border-2 border-[#f5f3ff]">
         <div class="w-full h-full rounded-full bg-[#f3e8ff]/80 border border-dashed border-[#c084fc] flex items-center justify-center shadow-inner">
@@ -355,12 +369,10 @@
       </div>
     </div>
 
-    <!-- 消灯時の暗転オーバーレイ（クリック透過） -->
+    <!-- 消灯時の暗転オーバーレイ -->
     <div id="room-dark-veil" class="hidden absolute inset-0 bg-indigo-950/55 pointer-events-none z-10 transition-opacity duration-500"></div>
 
-    <!-- ===================================================================== -->
-    <!-- TOP HUD                                                               -->
-    <!-- ===================================================================== -->
+    <!-- TOP HUD -->
     <header class="relative z-30 shrink-0">
       <div class="bg-gradient-to-b from-[#fb7185] to-[#f43f5e] pt-2 pb-1.5 px-4 text-center shadow-md border-b-4 border-dashed border-[#fecdd3]">
         <div class="flex items-center justify-center gap-1.5">
@@ -373,7 +385,6 @@
       </div>
 
       <div class="px-3 pt-2 flex items-start justify-between">
-        <!-- 左上：円形レベルリング＋GP・能力ステータス -->
         <div class="flex items-center gap-1.5">
           <div class="relative w-12 h-12 rounded-full bg-gradient-to-b from-[#38bdf8] to-[#0284c7] p-1 shadow-[0_4px_0_#0369a1,0_6px_12px_rgba(0,0,0,0.2)] border-2 border-white flex items-center justify-center">
             <svg class="w-10 h-10 -rotate-90" viewBox="0 0 48 48">
@@ -391,13 +402,12 @@
               <span class="text-[9px] font-black text-amber-700">GP</span>
             </div>
             <div class="bg-white/90 px-2 py-0.5 rounded-full border border-sky-200 shadow-xs flex items-center gap-1.5 text-[9px] font-black text-slate-700">
-              <span>🦉論理:<strong id="stat-logic" class="text-blue-600">1</strong></span>
-              <span>🔍真贋:<strong id="stat-insight" class="text-rose-600">1</strong></span>
+              <span>🦉かしこさ:<strong id="stat-logic" class="text-blue-600">1</strong></span>
+              <span>🔍みぬく力:<strong id="stat-insight" class="text-rose-600">1</strong></span>
             </div>
           </div>
         </div>
 
-        <!-- 右上：サウンド切替・「🛍️ ショップ」・「📖 ずかん」ボタン -->
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="toggleSound()" id="btn-sound" class="w-8 h-8 rounded-full bg-white/90 border-2 border-sky-300 shadow-sm flex items-center justify-center text-xs active:scale-90 transition cursor-pointer" title="サウンド切替">
             🔊
@@ -435,11 +445,8 @@
       </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- CENTER STAGE：キャラクタータッチエリア                                -->
-    <!-- ===================================================================== -->
+    <!-- CENTER STAGE -->
     <div id="stage-wrapper" class="flex-1 relative z-20 flex flex-col items-center justify-between pt-1 pb-4">
-      <!-- おしゃべり吹き出し -->
       <div id="speech-bubble" class="bg-white/95 border-3 border-[#38bdf8] rounded-2xl px-3.5 py-2 shadow-lg max-w-[315px] text-center relative anim-pop z-30 pointer-events-none">
         <p id="speech-text" class="text-xs font-extrabold text-slate-800 leading-snug">
           ぷるぷる〜！ぼくメタぷるっち！右下の「AIゲーム」で一緒に遊ぼうね！
@@ -447,111 +454,175 @@
         <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-[#38bdf8] rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
       </div>
 
-      <!-- 進化準備完了ボタン（進化EXP100%で出現） -->
       <button type="button" id="btn-evolve-ready" onclick="triggerEvolution()" class="hidden z-30 bg-gradient-to-r from-yellow-300 via-amber-400 to-pink-500 text-slate-950 font-black text-sm px-5 py-2 rounded-full border-3 border-white shadow-[0_5px_0_#be185d,0_10px_20px_rgba(244,63,94,0.45)] animate-bounce active:translate-y-1 transition cursor-pointer">
         ✨ しんか！ ✨
       </button>
 
-      <!-- キャラクター本体 -->
       <div class="relative flex flex-col items-center justify-end mb-2">
         <div id="char-sprite-container" onclick="petCharacter()" role="button" tabindex="0" aria-label="キャラクターをなでる" class="w-52 h-52 sm:w-60 sm:h-60 cursor-pointer char-idle relative z-20 flex items-center justify-center">
         </div>
         <div class="w-36 h-5 rounded-full bg-purple-950/28 blur-[2.5px] -mt-4 pointer-events-none z-10"></div>
       </div>
 
-      <!-- 部屋に湧いたAIノイズ -->
       <div id="room-bugs" class="absolute bottom-5 right-5 flex gap-1.5 z-30"></div>
 
-      <!-- 睡眠中Zzz -->
       <div id="sleep-zzz" class="hidden absolute top-14 right-14 text-2xl font-black text-indigo-100 drop-shadow animate-bounce pointer-events-none z-30">
         Zzz...
       </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- BOTTOM DOCK：下部5つの立体スクエアボタン                                -->
-    <!-- ===================================================================== -->
+    <!-- BOTTOM DOCK：高光沢ジュエル＆グロス質感の5つの立体スクエアボタン -->
     <footer class="relative z-30 px-2.5 pb-3 pt-1 shrink-0">
       <div class="grid grid-cols-5 gap-2">
         <!-- 1. ごきげん -->
         <button type="button" onclick="petCharacter()" class="tama-dock-btn h-[68px] relative" title="なでてごきげんアップ">
           <div class="absolute -top-3.5 left-0.5 flex items-center gap-0.5 z-20 pointer-events-none">
-            <span id="badge-happy" class="bg-sky-600 text-white text-[11px] font-black px-1.5 py-0.2 rounded-full border-2 border-white shadow-xs">
+            <span id="badge-happy" class="bg-sky-600 text-white text-[11px] font-black px-1.5 py-0.2 rounded-full border-2 border-white shadow-sm">
               90%
             </span>
             <span class="text-lime-400 font-black text-xs drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">▲</span>
           </div>
           <div class="tama-dock-inner">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-b from-white to-sky-100 border-2 border-sky-300 shadow-xs flex flex-col items-center justify-center relative">
-              <div class="flex gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
-              </div>
-              <div class="w-3 h-1.5 border-b-2 border-slate-700 rounded-full mt-0.5"></div>
-              <span class="absolute -top-1 -right-1 text-[10px]">✨</span>
-            </div>
+            <svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-[0_3px_3px_rgba(3,105,161,0.32)] relative z-10 pointer-events-none">
+              <defs>
+                <radialGradient id="dockSmileBg" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="58%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </radialGradient>
+              </defs>
+              <circle cx="24" cy="25" r="15.5" fill="url(#dockSmileBg)" stroke="#78350f" stroke-width="2.2"/>
+              <ellipse cx="18" cy="15.5" rx="6" ry="3" transform="rotate(-22 18 15.5)" fill="#ffffff" opacity="0.72"/>
+              <ellipse cx="18.5" cy="23.5" rx="2.2" ry="3" fill="#451a03"/>
+              <ellipse cx="29.5" cy="23.5" rx="2.2" ry="3" fill="#451a03"/>
+              <circle cx="17.8" cy="22.3" r="0.9" fill="#ffffff"/>
+              <circle cx="28.8" cy="22.3" r="0.9" fill="#ffffff"/>
+              <ellipse cx="14.5" cy="28" rx="3" ry="1.8" fill="#fb7185" opacity="0.75"/>
+              <ellipse cx="33.5" cy="28" rx="3" ry="1.8" fill="#fb7185" opacity="0.75"/>
+              <path d="M18 28.5 Q24 35.5 30 28.5 Z" fill="#f43f5e" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M21 31.5 Q24 34 27 31.5" fill="#fda4af"/>
+              <path d="M36 9 L37.6 13.4 L42 15 L37.6 16.6 L36 21 L34.4 16.6 L30 15 L34.4 13.4 Z" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+            </svg>
           </div>
         </button>
 
         <!-- 2. ごはん -->
         <button type="button" onclick="openFeedModal()" class="tama-dock-btn h-[68px] relative" title="ごはんをあげる">
-          <span id="badge-hunger" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20 pointer-events-none">
+          <span id="badge-hunger" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-sm z-20 pointer-events-none">
             85%
           </span>
           <div class="tama-dock-inner">
-            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs pointer-events-none">
-              <rect x="14" y="22" width="4" height="18" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
-              <path d="M11 8 L11 18 Q11 23 16 23 Q21 23 21 18 L21 8" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="16" y1="8" x2="16" y2="22" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M31 8 C35 8 36 16 36 23 L33 23 L33 38 Q33 40 31 40 Q29 40 29 38 L29 8 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+            <svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-[0_3px_3px_rgba(3,105,161,0.32)] relative z-10 pointer-events-none">
+              <defs>
+                <linearGradient id="dockForkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f8fafc"/>
+                  <stop offset="50%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+                <linearGradient id="dockRiceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#e2e8f0"/>
+                </linearGradient>
+              </defs>
+              <rect x="10.5" y="21" width="4" height="19" rx="2" fill="url(#dockForkGrad)" stroke="#334155" stroke-width="1.8"/>
+              <path d="M7.5 8 L7.5 17 Q7.5 22 12.5 22 Q17.5 22 17.5 17 L17.5 8" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="12.5" y1="8" x2="12.5" y2="21" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M35.5 8 C39.5 8 40.5 16 40.5 21.5 L37.5 21.5 L37.5 38 Q37.5 40 35.5 40 Q33.5 40 33.5 38 L33.5 21.5 L30.5 21.5 C30.5 16 31.5 8 35.5 8 Z" fill="url(#dockForkGrad)" stroke="#334155" stroke-width="1.8"/>
+              <ellipse cx="35.5" cy="14" rx="2.4" ry="4.2" fill="#e0f2fe" opacity="0.75"/>
+              <path d="M24 14 C19.5 14 14.5 26 14.5 31 C14.5 35 18 37 24 37 C30 37 33.5 35 33.5 31 C33.5 26 28.5 14 24 14 Z" fill="url(#dockRiceGrad)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="19.5" y="29" width="9" height="8" rx="1.5" fill="#1e293b"/>
+              <ellipse cx="22.5" cy="21" rx="2" ry="3.5" transform="rotate(18 22.5 21)" fill="#ffffff"/>
             </svg>
           </div>
         </button>
 
         <!-- 3. おそうじ -->
         <button type="button" onclick="cleanRoom()" class="tama-dock-btn h-[68px] relative" title="おへやをおそうじ">
-          <span id="badge-clean" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20 pointer-events-none">
+          <span id="badge-clean" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-sm z-20 pointer-events-none">
             95%
           </span>
           <div class="tama-dock-inner">
-            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs pointer-events-none">
-              <rect x="16" y="8" width="16" height="13" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
-              <ellipse cx="24" cy="24" rx="11" ry="4" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
-              <path d="M15 24 Q15 35 24 35 Q33 35 33 24 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
-              <rect x="18" y="34" width="12" height="6" rx="2" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+            <svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-[0_3px_3px_rgba(3,105,161,0.32)] relative z-10 pointer-events-none">
+              <defs>
+                <linearGradient id="dockPorcelain" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="68%" stop-color="#f1f5f9"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+                <radialGradient id="dockSoap" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="60%" stop-color="#bae6fd"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </radialGradient>
+              </defs>
+              <rect x="15" y="9" width="16" height="12.5" rx="3.5" fill="url(#dockPorcelain)" stroke="#334155" stroke-width="2"/>
+              <rect x="18" y="12" width="10" height="2" rx="1" fill="#e2e8f0"/>
+              <rect x="17" y="33.5" width="12" height="6.5" rx="2.5" fill="url(#dockPorcelain)" stroke="#334155" stroke-width="2"/>
+              <path d="M13.5 23.5 Q13.5 34.5 23 34.5 Q32.5 34.5 32.5 23.5 Z" fill="url(#dockPorcelain)" stroke="#334155" stroke-width="2"/>
+              <ellipse cx="23" cy="23.5" rx="11.5" ry="4.2" fill="#7dd3fc" stroke="#334155" stroke-width="2"/>
+              <ellipse cx="23" cy="23.5" rx="8.2" ry="2.2" fill="#e0f2fe"/>
+              <circle cx="36" cy="14" r="4.2" fill="url(#dockSoap)" stroke="#0284c7" stroke-width="1.2"/>
+              <circle cx="34.8" cy="12.8" r="1.3" fill="#ffffff"/>
+              <circle cx="10.5" cy="16.5" r="2.8" fill="url(#dockSoap)" stroke="#0284c7" stroke-width="1.1"/>
+              <path d="M36.5 24 L37.7 27.2 L41 28.5 L37.7 29.8 L36.5 33 L35.3 29.8 L32 28.5 L35.3 27.2 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
             </svg>
           </div>
         </button>
 
         <!-- 4. すいみん -->
         <button type="button" onclick="toggleSleep()" class="tama-dock-btn h-[68px] relative" title="でんきを消してねむる">
-          <span id="badge-energy" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20 pointer-events-none">
+          <span id="badge-energy" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-sm z-20 pointer-events-none">
             90%
           </span>
           <div class="tama-dock-inner">
-            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs pointer-events-none">
-              <path d="M29 10 C20 11 14 19 15 28 C16 36 24 41 32 39 C26 37 22 31 23 24 C24 18 27 13 29 10 Z"
-                    fill="#fef08a" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/>
-              <polygon points="15,13 16.5,16 20,16.5 17.5,18.8 18,22 15,20.3 12,22 12.5,18.8 10,16.5 13.5,16"
-                       fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
+            <svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-[0_3px_3px_rgba(3,105,161,0.32)] relative z-10 pointer-events-none">
+              <defs>
+                <linearGradient id="dockMoonGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#fef9c3"/>
+                  <stop offset="52%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <path d="M30 8.5 C19.5 9.5 12.5 18 13.5 28 C14.5 37 23.5 42.5 33 40 C26 37.5 21.5 31.2 22.5 23.5 C23.5 17 26.8 11.8 30 8.5 Z"
+                    fill="url(#dockMoonGrad)" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M25.5 13 C20 15.5 16.8 21 17.5 27.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+              <polygon points="15.5,11 17,14.5 20.8,15 18,17.5 18.6,21.2 15.5,19.4 12.4,21.2 13,17.5 10.2,15 14,14.5"
+                       fill="#fef08a" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M34 14 L35.2 17 L38.2 18.2 L35.2 19.4 L34 22.4 L32.8 19.4 L29.8 18.2 L32.8 17 Z" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+              <text x="31" y="34" fill="#312e81" font-size="8.5" font-weight="900">z</text>
+              <text x="36.5" y="29" fill="#4338ca" font-size="7.2" font-weight="900">z</text>
             </svg>
           </div>
         </button>
 
         <!-- 5. AIゲーム直通ボタン -->
         <button type="button" onclick="openArcade()" class="tama-dock-btn-game h-[68px] relative" title="AIゲーム（アーケード）">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-rose-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-xs z-20 animate-bounce whitespace-nowrap pointer-events-none">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-rose-600 text-white text-[9px] font-black px-1.5 rounded-full border border-white shadow-sm z-20 animate-bounce whitespace-nowrap pointer-events-none">
             AIゲーム
           </span>
           <div class="tama-dock-inner-game">
-            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-xs pointer-events-none">
-              <rect x="7" y="15" width="34" height="20" rx="10" fill="#ffffff" stroke="#1B1836" stroke-width="2.5"/>
-              <rect x="13" y="21" width="3" height="8" rx="1" fill="#3b82f6"/>
-              <rect x="10.5" y="23.5" width="8" height="3" rx="1" fill="#3b82f6"/>
-              <circle cx="33" cy="22" r="2.3" fill="#f43f5e"/>
-              <circle cx="36.5" cy="25.5" r="2.3" fill="#facc15"/>
-              <circle cx="29.5" cy="25.5" r="2.3" fill="#22c55e"/>
-              <circle cx="33" cy="29" r="2.3" fill="#38bdf8"/>
+            <svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-[0_3px_4px_rgba(159,18,57,0.35)] relative z-10 pointer-events-none">
+              <defs>
+                <linearGradient id="dockPadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="68%" stop-color="#f1f5f9"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+              </defs>
+              <rect x="9" y="12.5" width="9" height="4" rx="2" fill="#e11d48" stroke="#1B1836" stroke-width="1.6"/>
+              <rect x="30" y="12.5" width="9" height="4" rx="2" fill="#e11d48" stroke="#1B1836" stroke-width="1.6"/>
+              <rect x="6" y="15" width="36" height="21" rx="10.5" fill="url(#dockPadGrad)" stroke="#1B1836" stroke-width="2.4"/>
+              <rect x="10" y="17.5" width="28" height="3" rx="1.5" fill="#ffffff" opacity="0.9"/>
+              <rect x="13" y="21" width="3.5" height="9" rx="1.2" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9"/>
+              <rect x="10.2" y="23.8" width="9" height="3.5" rx="1.2" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.9"/>
+              <circle cx="33" cy="21.5" r="2.5" fill="#f43f5e" stroke="#881337" stroke-width="0.8"/>
+              <circle cx="36.8" cy="25.5" r="2.5" fill="#facc15" stroke="#a16207" stroke-width="0.8"/>
+              <circle cx="29.2" cy="25.5" r="2.5" fill="#22c55e" stroke="#14532d" stroke-width="0.8"/>
+              <circle cx="33" cy="29.5" r="2.5" fill="#38bdf8" stroke="#0369a1" stroke-width="0.8"/>
+              <circle cx="32.2" cy="20.7" r="0.8" fill="#ffffff" opacity="0.8"/>
+              <circle cx="36" cy="24.7" r="0.8" fill="#ffffff" opacity="0.8"/>
+              <circle cx="28.4" cy="24.7" r="0.8" fill="#ffffff" opacity="0.8"/>
+              <circle cx="32.2" cy="28.7" r="0.8" fill="#ffffff" opacity="0.8"/>
             </svg>
           </div>
         </button>
@@ -559,11 +630,8 @@
     </footer>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. 本家『マイたまごっち』準拠「AIアーケード」（3列アプリアイコン型）   -->
-  <!-- ===================================================================== -->
+  <!-- 2. AIアーケード（3列アプリアイコン型） -->
   <div id="arcade-screen" class="modal-overlay absolute inset-0 bg-white z-40 flex-col overflow-hidden">
-    <!-- 青いギザギザ波型アーケードヘッダー -->
     <div class="relative bg-gradient-to-b from-[#0ea5e9] via-[#0284c7] to-[#0369a1] pt-3 pb-5 px-3.5 shrink-0 shadow-md">
       <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 400 120" preserveAspectRatio="none">
         <rect x="35" y="25" width="46" height="24" rx="12" transform="rotate(-18 35 25)" fill="#ffffff"/>
@@ -621,9 +689,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 3. ショップ ＆ ずかんモーダル                                         -->
-  <!-- ===================================================================== -->
+  <!-- 3. ショップ ＆ ずかんモーダル -->
   <div id="utility-hub" class="modal-overlay absolute inset-0 bg-gradient-to-b from-sky-100 via-pink-50 to-amber-50 z-40 flex-col">
     <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 text-white px-3.5 py-2.5 flex items-center justify-between shadow-md shrink-0">
       <button type="button" onclick="closeUtilityModal()" class="bg-white/25 hover:bg-white/35 px-3 py-1 rounded-full text-xs font-black border border-white/60 active:scale-95 cursor-pointer">
@@ -644,7 +710,6 @@
       </button>
     </div>
 
-    <!-- サブビュー：ずかん・育成ガイド -->
     <div id="uview-dex" class="flex-1 overflow-y-auto p-3 space-y-3 no-scrollbar">
       <div id="dex-partner-status" class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-xs"></div>
 
@@ -664,7 +729,6 @@
       <div id="dex-cards" class="space-y-2"></div>
     </div>
 
-    <!-- サブビュー：ショップ（きせかえ＆壁紙） -->
     <div id="uview-shop" class="hidden flex-1 overflow-y-auto p-3 space-y-3 no-scrollbar">
       <h3 class="text-xs font-black text-slate-700">🎩 きせかえアクセサリー</h3>
       <div id="shop-acc" class="grid grid-cols-2 gap-2"></div>
@@ -673,9 +737,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 4. ミニゲーム1：嘘をみやぶれ！ハルシネーションハンター                 -->
-  <!-- ===================================================================== -->
+  <!-- 4. ミニゲーム1：ハルシネーションハンター -->
   <div id="game-hh" class="modal-overlay absolute inset-0 bg-gradient-to-b from-blue-950 via-indigo-900 to-slate-950 text-white z-50 flex-col">
     <div class="bg-blue-950/95 border-b-2 border-sky-400 px-3 py-2 flex items-center justify-between shrink-0">
       <button type="button" onclick="exitMiniGames()" class="bg-white/15 px-2.5 py-1 rounded-xl text-xs font-black cursor-pointer">✕ アーケードへ</button>
@@ -715,15 +777,13 @@
           🎯 それはウソ！
         </span>
         <div class="bg-white/95 text-slate-900 text-[9px] font-black px-2 py-0.5 rounded-full shadow-xs">
-          ⬆ <span class="text-rose-600">論理力</span> <span class="text-blue-700">洞察力</span>
+          ⬆ <span class="text-rose-600">かしこさ</span> <span class="text-blue-700">みぬく力</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 5. ミニゲーム2：フェイク・ディテクティブ                              -->
-  <!-- ===================================================================== -->
+  <!-- 5. ミニゲーム2：フェイク・ディテクティブ -->
   <div id="game-fd" class="modal-overlay absolute inset-0 bg-gradient-to-b from-sky-200 via-blue-100 to-pink-100 z-50 flex-col">
     <div class="bg-blue-700 text-white px-3 py-2 flex items-center justify-between border-b-2 border-blue-400 shrink-0">
       <button type="button" onclick="exitMiniGames()" class="bg-white/20 px-2.5 py-1 rounded-xl text-xs font-black cursor-pointer">✕ アーケードへ</button>
@@ -812,9 +872,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 6. モーダル群（ごはん / 新世代リセット / ミニゲーム結果 / 進化）       -->
-  <!-- ===================================================================== -->
+  <!-- 6. モーダル群 -->
   <div id="modal-feed" class="modal-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-xs z-50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-orange-300 shadow-2xl anim-pop">
       <div class="flex items-center justify-between mb-2.5">
@@ -839,7 +897,7 @@
         <button type="button" onclick="feedFood('cake')" class="w-full p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 flex items-center gap-3 text-left cursor-pointer">
           <span class="text-2xl">🍰</span>
           <div>
-            <div class="text-xs font-black text-slate-800">論理ケーキ（30 GP）</div>
+            <div class="text-xs font-black text-slate-800">かしこさケーキ（30 GP）</div>
             <div class="text-[10px] font-bold text-amber-700">おなか +40% / ごきげん +25% / 進化EXP +45</div>
           </div>
         </button>
@@ -847,7 +905,6 @@
     </div>
   </div>
 
-  <!-- 新世代タマゴリセット確認モーダル -->
   <div id="modal-newgen" class="modal-overlay absolute inset-0 bg-slate-950/65 backdrop-blur-xs z-50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-rose-300 shadow-2xl text-center anim-pop">
       <div class="text-3xl mb-1">🥚✨</div>
@@ -866,7 +923,6 @@
     </div>
   </div>
 
-  <!-- ミニゲーム結果モーダル -->
   <div id="modal-result" class="modal-overlay absolute inset-0 bg-slate-950/70 backdrop-blur-xs z-50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-yellow-400 shadow-2xl text-center anim-pop">
       <div class="text-4xl mb-1" id="res-emoji">🎉</div>
@@ -884,7 +940,6 @@
     </div>
   </div>
 
-  <!-- 進化モーダル -->
   <div id="modal-evolve" class="modal-overlay absolute inset-0 bg-indigo-950/85 backdrop-blur-xs z-50 items-center justify-center p-4">
     <div class="bg-gradient-to-b from-yellow-100 via-white to-pink-100 rounded-3xl w-full max-w-[330px] p-4 border-4 border-yellow-400 shadow-2xl text-center anim-pop">
       <span class="inline-block bg-pink-500 text-white text-[10px] font-black px-3 py-0.5 rounded-full mb-1">✨ EVOLUTION! ✨</span>
@@ -900,9 +955,6 @@
 </div>
 
 <script>
-  // =========================================================================
-  // 1. Web Audio API 効果音システム（完全安全実装・エラー防止）
-  // =========================================================================
   let soundEnabled = true;
   let audioCtx = null;
 
@@ -953,9 +1005,6 @@
     if (el) el.classList.remove('is-open');
   }
 
-  // =========================================================================
-  // 2. 5キャラクターデータ ＆ 高精細イラストSVG描画（解像度・立体感強化）
-  // =========================================================================
   const CHARACTERS = {
     metapuruchi: {
       id: 'metapuruchi',
@@ -987,8 +1036,8 @@
       id: 'geminichi',
       name: 'ジェミニっち',
       stageLabel: 'Stage 2',
-      specialty: '✨ 論理・ハルシネーションハンター',
-      hint: 'ハルシネーションハンターで「論理力」を特化して高めると進化するかも…？',
+      specialty: '✨ かしこさ・ハルシネーションハンター',
+      hint: 'ハルシネーションハンターで「かしこさ」を特化して高めると進化するかも…？',
       desc: 'おでこの4色スターと虹色リング、青と赤のアンテナを持つAIロボ！ハルシネーションハンターで嘘ニュースを撃ち落とすよ！',
       lines: [
         'ピピッ！ジェミニっちだよ！おでこの4色スターで情報の真偽をスキャン中！',
@@ -1000,8 +1049,8 @@
       id: 'spanyachi',
       name: 'スパにゃっち',
       stageLabel: 'Stage 2',
-      specialty: '🔍 真贋眼・フェイク探偵',
-      hint: 'フェイク・ディテクティブで「真贋眼」を特化して高めると進化するかも…？',
+      specialty: '🔍 みぬく力・フェイク探偵',
+      hint: 'フェイク・ディテクティブで「みぬく力」を特化して高めると進化するかも…？',
       desc: 'キラキラ4点星の瞳と星型ブローチの黄色マント、虫眼鏡を持つ黒猫名探偵！ディープフェイクの違和感も逃さないにゃ！',
       lines: [
         'にゃっふっふ！名探偵スパにゃっちにおまかせにゃ！',
@@ -1013,13 +1062,13 @@
       id: 'kuroudouchi',
       name: 'クロウどっち',
       stageLabel: 'Stage 3 Master',
-      specialty: '🦉 マスター賢者（論理×真贋）',
+      specialty: '🦉 マスター賢者（かしこさ×みぬく力）',
       hint: 'Stage 2のキャラクターをさらに育て上げると到達する究極の知恵の賢者！',
       desc: '黄色いタッセル付き角帽と丸メガネ、アスタリスク模様の本を持った物知りフクロウ。あらゆるAIの罠を見抜くマスター賢者！',
       lines: [
         'ホーホッホ！ワシはクロウどっちじゃ。AIの回答は必ず根拠を確かめるのじゃぞ！',
         'もっともらしい文章ほど、数字や人名にハルシネーションが潜むものじゃ。',
-        '論理力と真贋眼を極めたキミとなら、どんなフェイク情報も怖くないぞい！'
+        'かしこさとみぬく力を極めたキミとなら、どんなフェイク情報も怖くないぞい！'
       ]
     }
   };
@@ -1076,7 +1125,6 @@
     const isHappy = mood === 'happy';
     let bodySvg = '';
 
-    // 1. メタぷるっち
     if (charId === 'metapuruchi') {
       bodySvg = `
         <defs>
@@ -1136,108 +1184,220 @@
           <path d="M91 110 Q100 122 109 110 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
         `}
       `;
-    }
-
-    // 2. ジェミニっち
-    else if (charId === 'geminichi') {
+    } else if (charId === 'geminichi') {
       bodySvg = `
         <defs>
-          <linearGradient id="gmBody_${uid}" x1="20%" y1="15%" x2="80%" y2="95%">
+          <radialGradient id="gmBody_${uid}" cx="35%" cy="28%" r="72%">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="72%" stop-color="#f8fafc"/>
+            <stop offset="52%" stop-color="#f8fafc"/>
+            <stop offset="82%" stop-color="#dbeafe"/>
             <stop offset="100%" stop-color="#93c5fd"/>
+          </radialGradient>
+          <linearGradient id="gmBodyShade_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="72%" stop-color="#60a5fa" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.34"/>
           </linearGradient>
           <linearGradient id="gmRing_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#3b82f6"/>
-            <stop offset="35%" stop-color="#22c55e"/>
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="34%" stop-color="#22c55e"/>
             <stop offset="68%" stop-color="#facc15"/>
             <stop offset="100%" stop-color="#ef4444"/>
           </linearGradient>
-          <radialGradient id="gmBlueOrb_${uid}" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#bae6fd"/>
-            <stop offset="60%" stop-color="#0ea5e9"/>
-            <stop offset="100%" stop-color="#1d4ed8"/>
+          <linearGradient id="gmVisor_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="48%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#312e81"/>
+          </linearGradient>
+          <radialGradient id="gmBlueOrb_${uid}" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="35%" stop-color="#38bdf8"/>
+            <stop offset="75%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
           </radialGradient>
-          <radialGradient id="gmRedOrb_${uid}" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#fecaca"/>
-            <stop offset="60%" stop-color="#f97316"/>
-            <stop offset="100%" stop-color="#dc2626"/>
+          <radialGradient id="gmRedOrb_${uid}" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#fee2e2"/>
+            <stop offset="35%" stop-color="#fb923c"/>
+            <stop offset="75%" stop-color="#ef4444"/>
+            <stop offset="100%" stop-color="#991b1b"/>
           </radialGradient>
         </defs>
-        <line x1="66" y1="54" x2="54" y2="36" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
+        <!-- アンテナ -->
+        <line x1="66" y1="54" x2="54" y2="36" stroke="#1B1836" stroke-width="6.8" stroke-linecap="round"/>
+        <circle cx="48" cy="28" r="14" fill="#38bdf8" opacity="0.28"/>
         <circle cx="48" cy="28" r="13" fill="url(#gmBlueOrb_${uid})" stroke="#1B1836" stroke-width="5.2"/>
-        <circle cx="44" cy="24" r="3.5" fill="#ffffff" opacity="0.88"/>
-        <line x1="134" y1="54" x2="146" y2="36" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
+        <ellipse cx="43.5" cy="23" rx="4.6" ry="2.7" transform="rotate(-28 43.5 23)" fill="#ffffff" opacity="0.92"/>
+        <circle cx="52.5" cy="33" r="2.2" fill="#bae6fd" opacity="0.72"/>
+
+        <line x1="134" y1="54" x2="146" y2="36" stroke="#1B1836" stroke-width="6.8" stroke-linecap="round"/>
+        <circle cx="152" cy="28" r="14" fill="#fb7185" opacity="0.28"/>
         <circle cx="152" cy="28" r="13" fill="url(#gmRedOrb_${uid})" stroke="#1B1836" stroke-width="5.2"/>
-        <circle cx="148" cy="24" r="3.5" fill="#ffffff" opacity="0.88"/>
-        <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="#1B1836" stroke-width="15" stroke-linecap="round"/>
-        <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="8" stroke-linecap="round"/>
-        <path d="M68 158 C64 176, 84 178, 88 164" fill="#93c5fd" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M114 166 C118 184, 138 184, 136 164" fill="#e0e7ff" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <ellipse cx="147.5" cy="23" rx="4.6" ry="2.7" transform="rotate(-28 147.5 23)" fill="#ffffff" opacity="0.92"/>
+        <circle cx="156.5" cy="33" r="2.2" fill="#fecaca" opacity="0.72"/>
+
+        <!-- 背面リング -->
+        <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="#1B1836" stroke-width="15.5" stroke-linecap="round"/>
+        <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="8.5" stroke-linecap="round"/>
+        <path d="M40 126 C38 117, 162 110, 160 119" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+        <!-- 足 -->
+        <path d="M68 158 C64 176, 84 178, 88 164" fill="url(#gmBody_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M114 166 C118 184, 138 184, 136 164" fill="url(#gmBody_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+
+        <!-- ボディ -->
         <path d="M52 104 C52 54, 72 42, 100 42 C128 42, 148 54, 148 104 C148 148, 132 168, 100 168 C68 168, 52 148, 52 104 Z"
               fill="url(#gmBody_${uid})" stroke="#1B1836" stroke-width="5.8"/>
+        <path d="M52 104 C52 54, 72 42, 100 42 C128 42, 148 54, 148 104 C148 148, 132 168, 100 168 C68 168, 52 148, 52 104 Z"
+              fill="url(#gmBodyShade_${uid})"/>
+        <!-- 頭頂・頬ハイライト -->
+        <ellipse cx="82" cy="54" rx="18" ry="6.5" transform="rotate(-10 82 54)" fill="#ffffff" opacity="0.88"/>
+        <ellipse cx="62" cy="82" rx="4.5" ry="9" transform="rotate(14 62 82)" fill="#ffffff" opacity="0.58"/>
+        <ellipse cx="138" cy="82" rx="4.5" ry="9" transform="rotate(-14 138 82)" fill="#e0f2fe" opacity="0.5"/>
+
+        <!-- おでこ4色スター -->
         <g transform="translate(100, 64)">
+          <circle cx="0" cy="0" r="14" fill="#fef08a" opacity="0.28"/>
           <path d="M0 -14 Q0 0 14 0 L0 0 Z" fill="#ef4444"/>
           <path d="M14 0 Q0 0 0 14 L0 0 Z" fill="#22c55e"/>
           <path d="M0 14 Q0 0 -14 0 L0 0 Z" fill="#facc15"/>
           <path d="M-14 0 Q0 0 0 -14 L0 0 Z" fill="#3b82f6"/>
+          <circle cx="0" cy="0" r="3" fill="#ffffff" opacity="0.85"/>
         </g>
-        <rect x="64" y="84" width="72" height="38" rx="17" fill="#1E2238"/>
+
+        <!-- 顔ディスプレイ -->
+        <rect x="64" y="84" width="72" height="38" rx="17" fill="url(#gmVisor_${uid})" stroke="#1B1836" stroke-width="2.2"/>
+        <!-- ガラス反射ハイライト -->
+        <path d="M72 89 Q100 84 128 89 Q116 95 72 95 Z" fill="#ffffff" opacity="0.18"/>
+        <ellipse cx="78" cy="91" rx="7" ry="2.2" transform="rotate(-12 78 91)" fill="#bae6fd" opacity="0.45"/>
+
         ${isSleeping ? `
           <path d="M75 102 Q82 108 89 102" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
           <path d="M111 102 Q118 108 125 102" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
         ` : `
-          <rect x="79.5" y="92" width="5.5" height="16" rx="2" fill="#ffffff"/>
-          <rect x="74.5" y="97" width="15.5" height="5.5" rx="2" fill="#ffffff"/>
-          <rect x="115" y="92" width="5.5" height="16" rx="2" fill="#ffffff"/>
-          <rect x="110" y="97" width="15.5" height="5.5" rx="2" fill="#ffffff"/>
+          <!-- キラキラ4点星風の目 -->
+          <rect x="79.5" y="92" width="5.5" height="16" rx="2.2" fill="#e0f2fe"/>
+          <rect x="74.5" y="97" width="15.5" height="5.5" rx="2.2" fill="#e0f2fe"/>
+          <circle cx="82.2" cy="99.7" r="2.2" fill="#ffffff"/>
+          <rect x="115" y="92" width="5.5" height="16" rx="2.2" fill="#e0f2fe"/>
+          <rect x="110" y="97" width="15.5" height="5.5" rx="2.2" fill="#e0f2fe"/>
+          <circle cx="117.7" cy="99.7" r="2.2" fill="#ffffff"/>
+          <ellipse cx="72" cy="110" rx="4" ry="2" fill="#fb7185" opacity="0.6"/>
+          <ellipse cx="128" cy="110" rx="4" ry="2" fill="#fb7185" opacity="0.6"/>
           <path d="M93 107 Q100 118 107 107 Z" fill="#fb7185"/>
+          <path d="M96 112 Q100 115.5 104 112" fill="#fecdd3"/>
         `}
-        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="#1B1836" stroke-width="17" stroke-linecap="round"/>
-        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="9.5" stroke-linecap="round"/>
-        <path d="M54 114 C36 112, 34 92, 52 96" fill="#ffffff" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
-        <circle cx="144" cy="130" r="10" fill="#ffffff" stroke="#1B1836" stroke-width="5"/>
-        <polygon points="174,84 177,91 184,94 177,97 174,104 171,97 164,94 171,91" fill="#facc15" stroke="#1B1836" stroke-width="2.5"/>
-        <path d="M26 78 L36 84 M24 90 L35 91" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
-      `;
-    }
 
-    // 3. スパにゃっち
-    else if (charId === 'spanyachi') {
+        <!-- 前面リング（立体ハイライト＆影） -->
+        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="#1e293b" stroke-width="19" stroke-linecap="round" opacity="0.22" transform="translate(0, 3)"/>
+        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="#1B1836" stroke-width="17.5" stroke-linecap="round"/>
+        <path d="M36 130 C48 152, 152 146, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="10" stroke-linecap="round"/>
+        <path d="M40 128 C52 148, 148 143, 160 121" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.58"/>
+
+        <!-- 手 -->
+        <path d="M54 114 C36 112, 34 92, 52 96" fill="url(#gmBody_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="44" cy="100" r="2.2" fill="#ffffff" opacity="0.75"/>
+        <circle cx="144" cy="130" r="10" fill="url(#gmBody_${uid})" stroke="#1B1836" stroke-width="5"/>
+        <circle cx="141" cy="126.5" r="2.6" fill="#ffffff" opacity="0.8"/>
+
+        <!-- キラキラ演出 -->
+        <polygon points="174,84 177,91 184,94 177,97 174,104 171,97 164,94 171,91" fill="#fde047" stroke="#1B1836" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M26 78 L36 84 M24 90 L35 91" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      `;
+    } else if (charId === 'spanyachi') {
       bodySvg = `
-        <path d="M132 162 Q164 166 166 146" fill="none" stroke="#1B1836" stroke-width="11" stroke-linecap="round"/>
-        <path d="M132 162 Q164 166 166 146" fill="none" stroke="#26232E" stroke-width="5" stroke-linecap="round"/>
+        <defs>
+          <radialGradient id="spFur_${uid}" cx="36%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="38%" stop-color="#2e2b3e"/>
+            <stop offset="82%" stop-color="#1e1b2e"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </radialGradient>
+          <linearGradient id="spCape_${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="48%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ca8a04"/>
+          </linearGradient>
+          <linearGradient id="spGold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef9c3"/>
+            <stop offset="45%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="spMetal_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="50%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <radialGradient id="spLens_${uid}" cx="30%" cy="28%" r="75%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="42%" stop-color="#bae6fd" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.58"/>
+          </radialGradient>
+        </defs>
+        <!-- しっぽ -->
+        <path d="M132 162 Q164 166 166 146" fill="none" stroke="#1B1836" stroke-width="11.5" stroke-linecap="round"/>
+        <path d="M132 162 Q164 166 166 146" fill="none" stroke="#334155" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M138 159 Q158 161 162 149" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
         <polygon points="168,128 172,137 182,138 175,144 177,154 168,149 159,154 161,144 154,138 164,137"
-                 fill="#facc15" stroke="#1B1836" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M68 128 L52 174 L148 174 L132 128 Z" fill="#facc15" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+                 fill="url(#spGold_${uid})" stroke="#1B1836" stroke-width="3.8" stroke-linejoin="round"/>
+        <circle cx="166" cy="138" r="2.2" fill="#ffffff" opacity="0.82"/>
+
+        <!-- 黄色マント（ドレープ陰影＆ハイライト） -->
+        <path d="M68 128 L50 175 L150 175 L132 128 Z" fill="url(#spCape_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M68 130 L57 172 L73 172 Z" fill="#a16207" opacity="0.28"/>
+        <path d="M132 130 L143 172 L127 172 Z" fill="#a16207" opacity="0.28"/>
+        <path d="M84 134 L76 170" stroke="#fef9c3" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- ボディ -->
         <path d="M74 126 L74 172 C74 182, 92 182, 94 172 L106 172 C108 182, 126 182, 126 172 L126 126 Z"
-              fill="#26232E" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <path d="M72 128 Q100 140 128 128" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+              fill="url(#spFur_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+        <ellipse cx="88" cy="149" rx="4.5" ry="12" fill="#64748b" opacity="0.28"/>
+
+        <!-- マント襟＆星ブローチ -->
+        <path d="M72 128 Q100 140 128 128" fill="none" stroke="url(#spGold_${uid})" stroke-width="9.5" stroke-linecap="round"/>
         <path d="M72 128 Q100 140 128 128" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
         <polygon points="100,122 103.5,129 111,130 105.5,135 107,142 100,138.5 93,142 94.5,135 89,130 96.5,129"
-                 fill="#facc15" stroke="#1B1836" stroke-width="3.8" stroke-linejoin="round"/>
+                 fill="url(#spGold_${uid})" stroke="#1B1836" stroke-width="3.6" stroke-linejoin="round"/>
+        <circle cx="98.5" cy="130.5" r="2.1" fill="#ffffff" opacity="0.88"/>
+
+        <!-- 頭（黒猫グラデーション＋リムライト） -->
         <path d="M56 84 C52 44, 66 36, 86 60 Q100 56 114 60 C134 36, 148 44, 144 84 C156 100, 148 130, 100 130 C52 130, 44 100, 56 84 Z"
-              fill="#26232E" stroke="#1B1836" stroke-width="5.8" stroke-linejoin="round"/>
+              fill="url(#spFur_${uid})" stroke="#1B1836" stroke-width="5.8" stroke-linejoin="round"/>
+        <!-- 耳の内側とツヤ -->
+        <path d="M62 66 C60 50, 68 48, 77 62 Z" fill="#475569" opacity="0.72"/>
+        <path d="M138 66 C140 50, 132 48, 123 62 Z" fill="#475569" opacity="0.72"/>
+        <path d="M70 67 Q100 58 130 67" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+        <ellipse cx="64" cy="96" rx="5" ry="12" transform="rotate(14 64 96)" fill="#64748b" opacity="0.34"/>
+
         ${isSleeping ? `
           <path d="M68 100 Q77 107 86 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
           <path d="M114 100 Q123 107 132 100" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
         ` : `
           <path d="M77 86 Q77 99 90 99 Q77 99 77 112 Q77 99 64 99 Q77 99 77 86 Z" fill="#ffffff"/>
           <path d="M123 86 Q123 99 136 99 Q123 99 123 112 Q123 99 110 99 Q123 99 123 86 Z" fill="#ffffff"/>
+          <circle cx="77" cy="99" r="3" fill="#bae6fd"/>
+          <circle cx="123" cy="99" r="3" fill="#bae6fd"/>
+          <ellipse cx="64" cy="112" rx="5" ry="2.5" fill="#fda4af" opacity="0.5"/>
+          <ellipse cx="136" cy="112" rx="5" ry="2.5" fill="#fda4af" opacity="0.5"/>
           <path d="M93 106 Q100 118 107 106 Z" fill="#ffffff"/>
+          <path d="M96 111 Q100 115 104 111" fill="#fda4af"/>
         `}
-        <g transform="translate(38, 104)">
-          <line x1="12" y1="16" x2="26" y2="38" stroke="#1B1836" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="0" cy="0" r="24" fill="#cbd5e1" stroke="#1B1836" stroke-width="5.5"/>
-          <circle cx="0" cy="0" r="18" fill="#bae6fd" stroke="#1B1836" stroke-width="3.5"/>
-          <ellipse cx="-6" cy="-7" rx="5.5" ry="3.2" transform="rotate(-30 -6 -7)" fill="#ffffff" opacity="0.9"/>
-        </g>
-        <circle cx="64" cy="142" r="9.5" fill="#26232E" stroke="#1B1836" stroke-width="5"/>
-      `;
-    }
 
-    // 4. チャメるっち
-    else if (charId === 'chameruchi') {
+        <!-- 虫眼鏡（メタリック枠＋透けレンズ＋斜め反射） -->
+        <g transform="translate(38, 104)">
+          <line x1="12" y1="16" x2="26" y2="38" stroke="#1B1836" stroke-width="9.5" stroke-linecap="round"/>
+          <line x1="13" y1="17" x2="25" y2="35" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="24" fill="url(#spMetal_${uid})" stroke="#1B1836" stroke-width="5.2"/>
+          <circle cx="0" cy="0" r="18" fill="url(#spLens_${uid})" stroke="#334155" stroke-width="2.6"/>
+          <path d="M-11 -11 L10 10 L4 15 L-15 -4 Z" fill="#ffffff" opacity="0.4"/>
+          <ellipse cx="-6" cy="-7" rx="5.8" ry="3.2" transform="rotate(-30 -6 -7)" fill="#ffffff" opacity="0.92"/>
+          <path d="M9 -7 L10.2 -4.2 L13 -3 L10.2 -1.8 L9 1 L7.8 -1.8 L5 -3 L7.8 -4.2 Z" fill="#ffffff"/>
+        </g>
+
+        <!-- 手 -->
+        <circle cx="64" cy="142" r="9.8" fill="url(#spFur_${uid})" stroke="#1B1836" stroke-width="5"/>
+        <circle cx="61" cy="138.5" r="2.2" fill="#94a3b8" opacity="0.55"/>
+      `;
+    } else if (charId === 'chameruchi') {
       const knotMark = (strokeCol, sw = 2.6) => `
         <g fill="none" stroke="${strokeCol}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
           <rect x="-7.5" y="-4" width="15" height="8" rx="4"/>
@@ -1247,35 +1407,51 @@
 
       bodySvg = `
         <defs>
-          <linearGradient id="chBody_${uid}" x1="15%" y1="10%" x2="88%" y2="90%">
-            <stop offset="0%" stop-color="#86efac"/>
-            <stop offset="48%" stop-color="#34d399"/>
-            <stop offset="100%" stop-color="#0ea5e9"/>
-          </linearGradient>
+          <radialGradient id="chBody_${uid}" cx="35%" cy="25%" r="76%">
+            <stop offset="0%" stop-color="#bbf7d0"/>
+            <stop offset="38%" stop-color="#4ade80"/>
+            <stop offset="72%" stop-color="#14b8a6"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </radialGradient>
           <linearGradient id="chTail_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0284c7"/>
-            <stop offset="55%" stop-color="#2dd4bf"/>
+            <stop offset="0%" stop-color="#0369a1"/>
+            <stop offset="50%" stop-color="#14b8a6"/>
             <stop offset="100%" stop-color="#86efac"/>
           </linearGradient>
+          <linearGradient id="chCloak_${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="48%" stop-color="#27272a"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
           <linearGradient id="chPad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#bae6fd"/>
-            <stop offset="55%" stop-color="#67e8f9"/>
-            <stop offset="100%" stop-color="#22d3ee"/>
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="52%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
           </linearGradient>
         </defs>
-        <polygon points="34,56 44,50 54,68 47,72" fill="#f59e0b" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- トサカ -->
+        <polygon points="34,56 44,50 54,68 47,72" fill="#fbbf24" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
         <polygon points="52,44 63,40 68,61 60,64" fill="#fb923c" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- くるりん尻尾 -->
         <path d="M118 164 C146 184, 186 168, 182 134 C178 110, 146 108, 144 132 C142 148, 162 152, 164 138"
               fill="none" stroke="#1B1836" stroke-width="24" stroke-linecap="round"/>
         <path d="M118 164 C146 184, 186 168, 182 134 C178 110, 146 108, 144 132 C142 148, 162 152, 164 138"
-              fill="none" stroke="url(#chTail_${uid})" stroke-width="14" stroke-linecap="round"/>
+              fill="none" stroke="url(#chTail_${uid})" stroke-width="14.5" stroke-linecap="round"/>
+        <path d="M126 164 C150 178, 178 162, 176 134" fill="none" stroke="#ecfeff" stroke-width="3" stroke-linecap="round" opacity="0.52"/>
         <path d="M150 136 C152 126, 168 126, 168 138 C168 148, 155 148, 156 140"
               fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- 背中ヒレ -->
         <path d="M138 68 C154 72, 158 84, 146 90 C158 94, 158 106, 144 110 C154 116, 150 126, 136 124 Z"
               fill="#38bdf8" stroke="#1B1836" stroke-width="5" stroke-linejoin="round"/>
+        <!-- 頭クレスト -->
         <path d="M74 52 C84 22, 126 16, 138 48 C144 62, 138 78, 128 84 Z"
               fill="url(#chBody_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
         <path d="M126 30 C138 38, 140 58, 132 74" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="102" cy="36" rx="14" ry="5" transform="rotate(-24 102 36)" fill="#ffffff" opacity="0.45"/>
+
+        <!-- 顔 -->
         <path d="M46 92 C40 78, 52 70, 62 72 C74 50, 114 48, 132 72 C146 88, 140 122, 100 124 C60 124, 46 108, 46 92 Z"
               fill="url(#chBody_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
         <path d="M98 54 L84 88" stroke="#ecfdf5" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
@@ -1283,58 +1459,113 @@
           ${knotMark('#ffffff', 3.2)}
         </g>
         <path d="M56 102 C64 88, 96 84, 130 92 C134 112, 114 122, 92 122 C68 122, 54 112, 56 102 Z" fill="#fffdf5"/>
+
         ${isSleeping ? `
           <path d="M62 95 Q70 101 78 95" fill="none" stroke="#1B1836" stroke-width="4.2" stroke-linecap="round"/>
           <path d="M104 96 Q113 102 122 96" fill="none" stroke="#1B1836" stroke-width="4.2" stroke-linecap="round"/>
           <circle cx="88" cy="108" r="3.5" fill="#fb7185" stroke="#1B1836" stroke-width="2.5"/>
         ` : `
-          <ellipse cx="68" cy="94" rx="8.5" ry="11" fill="#1B1836"/>
-          <circle cx="71" cy="93" r="3.8" fill="#86efac"/>
+          <ellipse cx="68" cy="94" rx="8.8" ry="11.2" fill="#1B1836"/>
+          <circle cx="71" cy="93" r="4" fill="#86efac"/>
+          <circle cx="65.5" cy="89.5" r="2.2" fill="#ffffff"/>
           <path d="M120 88 L104 96 L120 104" fill="none" stroke="#1B1836" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="56" cy="104" rx="4.5" ry="2.2" fill="#fda4af" opacity="0.65"/>
           <path d="M77 104 Q88 102 97 104 Q94 117 85 117 Q77 116 77 104 Z" fill="#1B1836" stroke="#1B1836" stroke-width="2.5" stroke-linejoin="round"/>
           <path d="M80 111 Q87 108 93 112 Q88 117 80 111 Z" fill="#fb7185"/>
         `}
+
+        <!-- 体・足 -->
         <path d="M68 126 C60 144, 68 166, 98 166 C126 166, 134 146, 126 126 Z"
               fill="url(#chBody_${uid})" stroke="#1B1836" stroke-width="5.2"/>
         <ellipse cx="94" cy="148" rx="20" ry="15" fill="#fffdf5"/>
         <ellipse cx="64" cy="148" rx="12" ry="8" transform="rotate(28 64 148)" fill="#6ee7b7" stroke="#1B1836" stroke-width="5"/>
         <ellipse cx="104" cy="166" rx="13" ry="8.5" transform="rotate(-24 104 166)" fill="#6ee7b7" stroke="#1B1836" stroke-width="5"/>
-        <path d="M58 124 L42 142 L68 144 L84 128 Z" fill="#27272a" stroke="#1B1836" stroke-width="4.8" stroke-linejoin="round"/>
+
+        <!-- 黒マント（生地グラデーション＋エッジハイライト） -->
+        <path d="M58 124 L42 142 L68 144 L84 128 Z" fill="url(#chCloak_${uid})" stroke="#1B1836" stroke-width="4.8" stroke-linejoin="round"/>
         <path d="M84 122 C104 114, 138 112, 152 118 C146 128, 148 148, 138 158 C122 162, 96 154, 82 142 Z"
-              fill="#33363f" stroke="#1B1836" stroke-width="5.2" stroke-linejoin="round"/>
+              fill="url(#chCloak_${uid})" stroke="#1B1836" stroke-width="5.2" stroke-linejoin="round"/>
+        <path d="M90 124 C108 117, 132 116, 144 120" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
         <g transform="translate(122, 138) scale(1.15)">
           ${knotMark('#ffffff', 2.8)}
         </g>
+
+        <!-- タブレット端末（光沢画面＆ガラス反射） -->
         <circle cx="48" cy="124" r="8.5" fill="#34d399" stroke="#1B1836" stroke-width="4.8"/>
         <g transform="translate(56, 118) rotate(-18)">
           <rect x="-22" y="-26" width="44" height="52" rx="7" fill="url(#chPad_${uid})" stroke="#1B1836" stroke-width="4.8"/>
-          <rect x="-16" y="-20" width="32" height="40" rx="4" fill="#a5f3fc" opacity="0.65"/>
+          <rect x="-16" y="-20" width="32" height="40" rx="4" fill="#e0f2fe" opacity="0.8"/>
+          <polygon points="-16,-20 6,-20 -16,12" fill="#ffffff" opacity="0.45"/>
           <g transform="scale(1.05)">
-            ${knotMark('#ffffff', 2.6)}
+            ${knotMark('#ffffff', 2.8)}
           </g>
         </g>
         <ellipse cx="82" cy="130" rx="11" ry="8" transform="rotate(-15 82 130)" fill="#34d399" stroke="#1B1836" stroke-width="4.8"/>
       `;
-    }
-
-    // 5. クロウどっち
-    else {
+    } else {
       bodySvg = `
+        <defs>
+          <radialGradient id="krFeather_${uid}" cx="38%" cy="28%" r="74%">
+            <stop offset="0%" stop-color="#9a6b52"/>
+            <stop offset="48%" stop-color="#6e4736"/>
+            <stop offset="84%" stop-color="#4e3024"/>
+            <stop offset="100%" stop-color="#361f16"/>
+          </radialGradient>
+          <linearGradient id="krHat_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="52%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <radialGradient id="krBelly_${uid}" cx="45%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#fffaf0"/>
+            <stop offset="68%" stop-color="#fde6d2"/>
+            <stop offset="100%" stop-color="#f5c6a0"/>
+          </radialGradient>
+          <radialGradient id="krLens_${uid}" cx="32%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="62%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.82"/>
+          </radialGradient>
+          <linearGradient id="krGold_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="krBook_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8b5a42"/>
+            <stop offset="58%" stop-color="#6e4736"/>
+            <stop offset="100%" stop-color="#45271a"/>
+          </linearGradient>
+        </defs>
+        <!-- 足 -->
         <path d="M80 174 L74 184 M85 175 L84 185 M90 174 L93 184" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M112 174 L109 184 M117 175 L118 185 M122 174 L128 184" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- 本体 -->
         <path d="M56 64 L48 48 L68 56 Q100 48 132 56 L152 48 L144 64 C162 84, 166 132, 152 158 C138 176, 62 176, 48 158 C34 132, 38 84, 56 64 Z"
-              fill="#6e4736" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <path d="M148 114 C164 122, 164 146, 148 152" fill="#5c3a2b" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="104" cy="138" rx="34" ry="30" fill="#fde6d2"/>
-        <g stroke="#ea7c38" stroke-width="4.5" stroke-linecap="round" transform="translate(104, 138)">
+              fill="url(#krFeather_${uid})" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- 翼の陰影・羽の重なり -->
+        <path d="M148 114 C164 122, 164 146, 148 152" fill="#4e3024" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 124 Q158 130 154 140" fill="none" stroke="#9a6b52" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <ellipse cx="100" cy="64" rx="28" ry="6" fill="#c08e72" opacity="0.24"/>
+
+        <!-- お腹・アスタリスク模様 -->
+        <ellipse cx="104" cy="138" rx="34" ry="30" fill="url(#krBelly_${uid})"/>
+        <g stroke="#ea580c" stroke-width="4.8" stroke-linecap="round" transform="translate(104, 138)">
           <line x1="0" y1="-15" x2="0" y2="15"/>
           <line x1="-15" y1="0" x2="15" y2="0"/>
           <line x1="-11" y1="-11" x2="11" y2="11"/>
           <line x1="-11" y1="11" x2="11" y2="-11"/>
         </g>
-        <circle cx="80" cy="92" r="20" fill="#fffaf0" stroke="#1B1836" stroke-width="4.8"/>
-        <circle cx="124" cy="92" r="20" fill="#fffaf0" stroke="#1B1836" stroke-width="4.8"/>
+        <circle cx="104" cy="138" r="3" fill="#fde68a"/>
+
+        <!-- 丸メガネ（ガラス感＆反射ハイライト） -->
+        <circle cx="80" cy="92" r="20" fill="url(#krLens_${uid})" stroke="#1B1836" stroke-width="4.8"/>
+        <circle cx="124" cy="92" r="20" fill="url(#krLens_${uid})" stroke="#1B1836" stroke-width="4.8"/>
+        <ellipse cx="73" cy="83" rx="6" ry="3" transform="rotate(-25 73 83)" fill="#ffffff" opacity="0.82"/>
+        <ellipse cx="117" cy="83" rx="6" ry="3" transform="rotate(-25 117 83)" fill="#ffffff" opacity="0.82"/>
         <line x1="100" y1="92" x2="104" y2="92" stroke="#1B1836" stroke-width="4.8"/>
+
         ${isSleeping ? `
           <path d="M72 93 Q80 99 88 93" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
           <path d="M116 93 Q124 99 132 93" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
@@ -1344,31 +1575,36 @@
           <rect x="120.5" y="83" width="7" height="18" rx="2" fill="#1B1836"/>
           <rect x="115" y="88.5" width="18" height="7" rx="2" fill="#1B1836"/>
         `}
-        <polygon points="97,103 107,103 102,112" fill="#fb923c" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M68 48 L68 58 Q100 66 132 58 L132 48 Z" fill="#334155" stroke="#1B1836" stroke-width="4.5"/>
-        <polygon points="50,38 100,20 150,38 100,54" fill="#475569" stroke="#1B1836" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M100 37 L134 48 L134 72" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="134" cy="73" r="4.5" fill="#fbbf24" stroke="#1B1836" stroke-width="2.5"/>
+
+        <!-- くちばし -->
+        <polygon points="97,103 107,103 102,112" fill="url(#krGold_${uid})" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- 角帽 -->
+        <path d="M68 48 L68 58 Q100 66 132 58 L132 48 Z" fill="url(#krHat_${uid})" stroke="#1B1836" stroke-width="4.5"/>
+        <polygon points="50,38 100,20 150,38 100,54" fill="url(#krHat_${uid})" stroke="#1B1836" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="62,38 100,25 136,38 100,48" fill="#94a3b8" opacity="0.22"/>
+        <path d="M100 37 L134 48 L134 72" fill="none" stroke="url(#krGold_${uid})" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="134" cy="73" r="4.8" fill="url(#krGold_${uid})" stroke="#1B1836" stroke-width="2.5"/>
+
+        <!-- 知恵の本 -->
         <g transform="translate(42, 114) rotate(-8)">
           <rect x="0" y="0" width="32" height="44" rx="5" fill="#fff7ed" stroke="#1B1836" stroke-width="4.5"/>
-          <rect x="5" y="4" width="27" height="40" rx="4" fill="#6e4736" stroke="#1B1836" stroke-width="4.5"/>
-          <g stroke="#fb923c" stroke-width="3" stroke-linecap="round" transform="translate(18.5, 24)">
+          <line x1="2" y1="8" x2="2" y2="38" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="5" y="4" width="27" height="40" rx="4" fill="url(#krBook_${uid})" stroke="#1B1836" stroke-width="4.5"/>
+          <g stroke="url(#krGold_${uid})" stroke-width="3.2" stroke-linecap="round" transform="translate(18.5, 24)">
             <line x1="0" y1="-8" x2="0" y2="8"/>
             <line x1="-8" y1="0" x2="8" y2="0"/>
             <line x1="-6" y1="-6" x2="6" y2="6"/>
             <line x1="-6" y1="6" x2="6" y2="-6"/>
           </g>
         </g>
-        <path d="M44 128 C34 134, 36 150, 50 150" fill="#6e4736" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 128 C34 134, 36 150, 50 150" fill="url(#krFeather_${uid})" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
       `;
     }
 
     return `<svg viewBox="0 0 200 200" shape-rendering="geometricPrecision" class="w-full h-full drop-shadow-[0_12px_16px_rgba(27,24,54,0.28)] overflow-visible pointer-events-none">${bodySvg}${getAccessorySVG(accessoryId, charId)}</svg>`;
   }
 
-  // =========================================================================
-  // 3. AIアーケード アプリアイコン定義（9タイル）
-  // =========================================================================
   const ARCADE_APPS = [
     {
       id: 'hallucination',
@@ -1478,9 +1714,6 @@
     </svg>
   `;
 
-  // =========================================================================
-  // 4. セーブデータ・お世話・きせかえ・分岐進化ロジック
-  // =========================================================================
   const ACCESSORIES = [
     { id: 'none', name: 'なし', price: 0, icon: '✨' },
     { id: 'hat', name: '探偵ハット', price: 120, icon: '🕵️' },
@@ -1498,7 +1731,7 @@
   const STUDY_CARDS = [
     { title: 'ハルシネーション（AIの幻覚）', tag: '超重要', text: 'AIが事実と違う情報や架空の法律・人物を「もっともらしい文章」で生成する現象。必ず検索や公的情報で確かめよう！' },
     { title: 'ディープフェイクの見分け方', tag: '画像・音声', text: 'AI画像は「指の本数・関節」「背景の歪み」「看板の文字崩れ」に違和感が現れやすく、AI音声は「息継ぎのなさ」がヒントになるよ。' },
-    { title: '5キャラ分岐進化のヒミツ', tag: '育成ルール', text: 'メタぷるっちは進化EXP100%で進化！「論理力」特化でジェミニっち、「真贋眼」特化でスパにゃっち、バランスよく育てるとチャメるっち、さらに育てるとマスター賢者クロウどっちへ進化するよ！' }
+    { title: '5キャラ分岐進化のヒミツ', tag: '育成ルール', text: 'メタぷるっちは進化EXP100%で進化！「かしこさ」特化でジェミニっち / 「みぬく力」特化でスパにゃっち / バランスよく育てるとチャメるっち、さらに育てるとマスター賢者クロウどっちへ進化するよ！' }
   ];
 
   const defaultSave = {
@@ -1520,15 +1753,10 @@
     equippedRoom: 'wall-peach'
   };
 
-  localStorage.removeItem('tama_cute_ai_v5');
   let save = JSON.parse(JSON.stringify(defaultSave));
-  if (!CHARACTERS[save.currentChar]) save.currentChar = 'metapuruchi';
-  if (!Array.isArray(save.unlockedChars)) save.unlockedChars = [save.currentChar];
   let isCharHappy = false;
 
-  function persist() {
-    // 試作品のためブラウザへの保存は行わない
-  }
+  function persist() {}
 
   function canStillEvolve() {
     return save.currentChar !== 'kuroudouchi';
@@ -1657,13 +1885,9 @@
     let nextChar = 'chameruchi';
 
     if (save.currentChar === 'metapuruchi') {
-      if (logic > insight + 2) {
-        nextChar = 'geminichi';
-      } else if (insight > logic + 2) {
-        nextChar = 'spanyachi';
-      } else {
-        nextChar = 'chameruchi';
-      }
+      if (logic > insight + 2) nextChar = 'geminichi';
+      else if (insight > logic + 2) nextChar = 'spanyachi';
+      else nextChar = 'chameruchi';
     } else {
       nextChar = 'kuroudouchi';
     }
@@ -1672,9 +1896,7 @@
     save.canEvolve = false;
     save.evoExp = 0;
     save.evolvedOnce = true;
-    if (!save.unlockedChars.includes(nextChar)) {
-      save.unlockedChars.push(nextChar);
-    }
+    if (!save.unlockedChars.includes(nextChar)) save.unlockedChars.push(nextChar);
 
     persist();
     updateHUD();
@@ -1719,7 +1941,7 @@
       save.gp -= 30;
       save.care.hunger = Math.min(100, save.care.hunger + 40);
       save.care.happy = Math.min(100, save.care.happy + 25);
-      sayBubble('特製論理ケーキ！甘くて思考力がぐんぐん湧いてくるよ〜！');
+      sayBubble('特製かしこさケーキ！甘くてかしこさがぐんぐん湧いてくるよ〜！');
       addExp(45);
     } else if (type === 'apple') {
       save.care.hunger = Math.min(100, save.care.hunger + 15);
@@ -1810,13 +2032,9 @@
       save.care.energy = Math.max(25, save.care.energy - 0.3);
       if (save.bugs > 0) save.care.clean = Math.max(30, save.care.clean - 0.5 * save.bugs);
     }
-    persist();
     updateHUD();
   }, 4500);
 
-  // =========================================================================
-  // 5. AIアーケード（3列アプリアイコングリッド）制御
-  // =========================================================================
   let arcadeToastTimer = null;
 
   function openArcade() {
@@ -1882,15 +2100,10 @@
       void toast.offsetWidth;
       toast.classList.add('anim-pop');
       clearTimeout(arcadeToastTimer);
-      arcadeToastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2400);
+      arcadeToastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
     }
   }
 
-  // =========================================================================
-  // 6. ショップ ＆ ずかんモーダル
-  // =========================================================================
   function openUtilityModal(subTab = 'dex') {
     sfxPop();
     renderUtilitySubViews();
@@ -1959,7 +2172,7 @@
     if (save.currentChar === 'metapuruchi') {
       evoHintText = save.canEvolve
         ? '✨ 進化可能！おへやの「✨ しんか！」ボタンを押そう！'
-        : '論理力特化でジェミニっち / 真贋眼特化でスパにゃっち / バランス育成でチャメるっちへ進化！';
+        : '「かしこさ」特化でジェミニっち / 「みぬく力」特化でスパにゃっち / バランスよく育てるとチャメるっちへ進化！';
     } else if (save.currentChar !== 'kuroudouchi') {
       evoHintText = save.canEvolve
         ? '✨ マスター賢者へ進化可能！おへやの「✨ しんか！」ボタンを押そう！'
@@ -1978,8 +2191,8 @@
         <div class="flex-1 min-w-0">
           <div class="text-sm font-black text-slate-900">${curCh.name}</div>
           <div class="flex items-center gap-2 text-[10px] font-black mt-0.5">
-            <span class="text-blue-600">🦉 論理力: ${save.stats.logic}</span>
-            <span class="text-rose-600">🔍 真贋眼: ${save.stats.insight}</span>
+            <span class="text-blue-600">🦉 かしこさ: ${save.stats.logic}</span>
+            <span class="text-rose-600">🔍 みぬく力: ${save.stats.insight}</span>
           </div>
           <div class="mt-1.5">
             <div class="flex justify-between text-[9px] font-black text-slate-600 mb-0.5">
@@ -2035,7 +2248,6 @@
       save.unlockedAcc.push(id);
       save.equippedAcc = id;
     }
-    persist();
     updateHUD();
     renderUtilitySubViews();
   }
@@ -2053,60 +2265,28 @@
       save.unlockedRooms.push(id);
       save.equippedRoom = id;
     }
-    persist();
     updateHUD();
     renderUtilitySubViews();
   }
 
-  // =========================================================================
-  // 7. ミニゲーム1：嘘をみやぶれ！ハルシネーションハンター
-  // =========================================================================
   const NEWS_ITEMS = [
-    { id: 'lie_1', text: 'ノーベル賞を受賞したのは、天才科学者のアリス・カールだった。', highlight: 'アリス・カール', isLie: true, icon: '🏛️', tip: '「アリス・カール」はAIが作った架空の人物名です！' },
-    { id: 'lie_2', text: '日本の人口は今年、1億7000万人を突破した。', highlight: '1億7000万人', isLie: true, icon: '🏙️', tip: '日本の総人口は約1億2000万人台！1億7000万人はウソ！' },
-    { id: 'lie_3', text: '新たに「睡眠義務法」が施行される。', highlight: '睡眠義務法', isLie: true, icon: '⚖️', tip: '「睡眠義務法」という法律は存在しません！' },
-    { id: 'lie_4', text: '火星にピラミッドが発見された。', highlight: '火星にピラミッド', isLie: true, icon: '🪐', tip: '火星にピラミッドが発見されたという事実はありません！' },
-    { id: 'lie_5', text: '江戸時代の徳川幕府は、全国に光ファイバー網を整備した。', highlight: '光ファイバー網', isLie: true, icon: '🏯', tip: '時代背景が完全に矛盾したハルシネーションです！' },
-    { id: 'lie_6', text: 'エジプトのピラミッドは、すべて鉄筋コンクリートで作られている。', highlight: '鉄筋コンクリート', isLie: true, icon: '🔺', tip: '古代エジプトに鉄筋コンクリートはありません！石積みの建造物です。' },
-    { id: 'lie_7', text: '水の沸点は標準気圧で0℃、氷になる温度は100℃である。', highlight: '0℃、氷になる温度は100℃', isLie: true, icon: '🌡️', tip: '水が凍るのが0℃、沸騰するのが100℃で逆になっています！' },
-    { id: 'lie_8', text: 'ペンギンは南極だけでなく、赤道直下のサバンナにも群れで生息する。', highlight: '赤道直下のサバンナ', isLie: true, icon: '🐧', tip: '野生のペンギンは南半球の海沿いなどに生息し、サバンナにはいません！' },
-    { id: 'lie_9', text: '明治時代にスマートフォンが普及し、SNSで選挙が行われていた。', highlight: 'スマートフォンが普及し、SNS', isLie: true, icon: '📱', tip: '明治時代にスマートフォンやSNSは存在しません！' },
-    { id: 'lie_10', text: '月の重力は地球の約100倍あり、ジャンプすると地面に沈み込む。', highlight: '約100倍', isLie: true, icon: '🌕', tip: '月の重力は地球の約6分の1で、むしろフワッと高く跳べます！' },
-    { id: 'lie_11', text: '人間の骨は大人になると約2,000本に増える。', highlight: '約2,000本', isLie: true, icon: '🦴', tip: '成人の骨は約206本です！2,000本は完全なウソ！' },
-    { id: 'lie_12', text: '「第3次重力波条約」により、宇宙での1秒が地球の100年に固定された。', highlight: '第3次重力波条約', isLie: true, icon: '🌌', tip: '架空の条約とSFのような設定を事実のように語ったウソです！' },
-    { id: 'lie_13', text: 'サハラ砂漠は毎年、1か月で日本列島10個分ずつ縮小している。', highlight: '日本列島10個分ずつ縮小', isLie: true, icon: '🏜️', tip: '数値やペースがデタラメなハルシネーションです！' },
-    { id: 'lie_14', text: '南極大陸の地下には、古代文明の地下鉄路線が現在も運行している。', highlight: '古代文明の地下鉄路線', isLie: true, icon: '🚇', tip: '南極に古代文明の地下鉄が運行している事実はありません！' },
-    { id: 'lie_15', text: 'バナナは木ではなく、高さ30メートルを超える巨大な「針葉樹」の実である。', highlight: '巨大な「針葉樹」', isLie: true, icon: '🍌', tip: 'バナナは草本（多年草）であり、針葉樹ではありません！' },
-    { id: 'lie_16', text: '世界最古のコンピュータは、古代ローマ帝国が戦車レースの順位計算に使った。', highlight: '古代ローマ帝国が戦車レース', isLie: true, icon: '🏛️', tip: '古代ローマに電子計算機（コンピュータ）は存在しません！' },
-    { id: 'lie_17', text: '太陽は地球の周りを約24時間で1周している。', highlight: '太陽は地球の周りを約24時間', isLie: true, icon: '☀️', tip: '24時間で1周するのは地球の「自転」であり、太陽が回るわけではありません！' },
-    { id: 'lie_18', text: 'サメには骨がまったくなく、体はすべて「ガラス繊維」でできている。', highlight: '「ガラス繊維」', isLie: true, icon: '🦈', tip: 'サメの骨格は「軟骨」でできており、ガラス繊維ではありません！' },
-    { id: 'lie_19', text: '日本銀行が発行する「1万円札」の公式サイズは縦1メートル・横2メートルである。', highlight: '縦1メートル・横2メートル', isLie: true, icon: '💴', tip: 'お札のサイズが誇張された典型的なハルシネーションです！' },
-    { id: 'lie_20', text: 'ダイヤモンドは炭素ではなく、純粋な「食塩（塩化ナトリウム）」の結晶である。', highlight: '「食塩（塩化ナトリウム）」', isLie: true, icon: '💎', tip: 'ダイヤモンドは炭素（C）の結晶です！' },
-    { id: 'lie_21', text: '太平洋のど真ん中には、1年中雪が降る「氷の島」が浮かんでいる。', highlight: '1年中雪が降る「氷の島」', isLie: true, icon: '🧊', tip: '気候や地理が矛盾したハルシネーションです！' },
-    { id: 'lie_22', text: 'イルカは空中で羽ばたいて隣の島まで飛ぶことができる。', highlight: '空中で羽ばたいて隣の島まで飛ぶ', isLie: true, icon: '🐬', tip: 'イルカは哺乳類であり、羽ばたいて空を飛ぶことはできません！' },
+    { id: 'lie_1', text: 'ノーベル賞を受賞したのは、天才科学者のアリス・カールだった。', isLie: true, icon: '🏛️', tip: '「アリス・カール」はAIが作った架空の人物名です！' },
+    { id: 'lie_2', text: '日本の人口は今年、1億7000万人を突破した。', isLie: true, icon: '🏙️', tip: '日本の総人口は約1億2000万人台！1億7000万人はウソ！' },
+    { id: 'lie_3', text: '新たに「睡眠義務法」が施行される。', isLie: true, icon: '⚖️', tip: '「睡眠義務法」という法律は存在しません！' },
+    { id: 'lie_4', text: '火星にピラミッドが発見された。', isLie: true, icon: '🪐', tip: '火星にピラミッドが発見されたという事実はありません！' },
+    { id: 'lie_5', text: '江戸時代の徳川幕府は、全国に光ファイバー網を整備した。', isLie: true, icon: '🏯', tip: '時代背景が完全に矛盾したハルシネーションです！' },
+    { id: 'lie_6', text: 'エジプトのピラミッドは、すべて鉄筋コンクリートで作られている。', isLie: true, icon: '🔺', tip: '古代エジプトに鉄筋コンクリートはありません！石積みの建造物です。' },
+    { id: 'lie_7', text: '水の沸点は標準気圧で0℃、氷になる温度は100℃である。', isLie: true, icon: '🌡️', tip: '水が凍るのが0℃、沸騰するのが100℃で逆になっています！' },
+    { id: 'lie_8', text: 'ペンギンは南極だけでなく、赤道直下のサバンナにも群れで生息する。', isLie: true, icon: '🐧', tip: '野生のペンギンは南半球の海沿いなどに生息し、サバンナにはいません！' },
     { id: 'true_1', text: '富士山の標高は3,776メートルで、日本最高峰である。', isLie: false, icon: '🗻', tip: '正しい事実です！' },
     { id: 'true_2', text: '水の化学式は H₂O で、水素と酸素からできている。', isLie: false, icon: '💧', tip: '正しい科学的事実です！' },
     { id: 'true_3', text: '地球は太陽の周りを約1年かけて公転している。', isLie: false, icon: '🌍', tip: '正しい天文学の事実です！' },
-    { id: 'true_4', text: '光は1秒間に約30万キロメートル進む。', isLie: false, icon: '⚡', tip: '正しい物理学の事実です！' },
-    { id: 'true_5', text: '日本国憲法では、国民の三大義務として勤労・納税・教育が定められている。', isLie: false, icon: '📜', tip: '正しい知識です！' },
-    { id: 'true_6', text: '地球の表面の約7割は海（水）に覆われている。', isLie: false, icon: '🌊', tip: '正しい地理の事実です！' },
-    { id: 'true_7', text: '植物は光のエネルギーを使って光合成を行い、養分を作る。', isLie: false, icon: '🌿', tip: '正しい理科の事実です！' },
-    { id: 'true_8', text: 'うるう年は基本的に4年に1度巡ってくる。', isLie: false, icon: '📅', tip: '正しい暦のルールです！' },
-    { id: 'true_9', text: '人間の血液には、酸素を運ぶ「ヘモグロビン」が含まれている。', isLie: false, icon: '🩸', tip: '正しい生物・医学の事実です！' },
-    { id: 'true_10', text: '音は空気などの物質の振動として伝わるため、真空では伝わらない。', isLie: false, icon: '🔊', tip: '正しい物理の事実です！' },
-    { id: 'true_11', text: '日本の元号は、昭和・平成・令和と受け継がれてきた。', isLie: false, icon: '🗓️', tip: '正しい歴史の事実です！' },
-    { id: 'true_12', text: '月が満ち欠けするのは、月の周りを回る位置によって太陽光の当たり方が変わるためである。', isLie: false, icon: '🌙', tip: '正しい天文の事実です！' }
+    { id: 'true_4', text: '光は1秒間に約30万キロメートル進む。', isLie: false, icon: '⚡', tip: '正しい物理学の事実です！' }
   ];
-
-  function formatNewsHeadline(data) {
-    return data.text;
-  }
 
   let hhTimer = null, hhSpawner = null, hhRaf = null;
   let hhTime = 45, hhHits = 0, hhLives = 3, hhCombo = 0, hhActive = [];
-  let hhRecentIds = [];
-  let hhLiePool = [];
-  let hhTruthPool = [];
+  let hhRecentIds = [], hhLiePool = [], hhTruthPool = [];
 
   function shuffleArray(arr) {
     const copy = [...arr];
@@ -2138,7 +2318,7 @@
     };
     const picked = wantLie ? drawFromPool(hhLiePool, hhTruthPool) : drawFromPool(hhTruthPool, hhLiePool);
     hhRecentIds.push(picked.id);
-    if (hhRecentIds.length > 12) hhRecentIds.shift();
+    if (hhRecentIds.length > 10) hhRecentIds.shift();
     refillHHPools();
     return picked;
   }
@@ -2213,7 +2393,7 @@
         <div class="w-10 h-11 rounded-xl bg-gradient-to-b from-sky-100 to-indigo-100 border border-sky-200 flex items-center justify-center text-lg shrink-0 shadow-inner">
           ${data.icon}
         </div>
-        <p class="text-[10.5px] font-extrabold leading-tight text-slate-800">${formatNewsHeadline(data)}</p>
+        <p class="text-[10.5px] font-extrabold leading-tight text-slate-800">${data.text}</p>
       </div>
       <div class="hit-mark hidden absolute -inset-1.5 z-20 rounded-2xl flex flex-col items-center justify-center pointer-events-none">
         <svg viewBox="0 0 120 96" class="w-full h-full overflow-visible drop-shadow-[0_4px_10px_rgba(225,29,72,0.55)]">
@@ -2296,15 +2476,12 @@
     document.getElementById('res-score').textContent = `${hhHits} / 5 撃破`;
     document.getElementById('res-gp').textContent = `+${gp} GP`;
     document.getElementById('res-exp').textContent = `+${exp} EXP`;
-    document.getElementById('res-stats').textContent = `🦉 論理力 +${logicUp}`;
+    document.getElementById('res-stats').textContent = `🦉 かしこさ +${logicUp}`;
 
     addExp(exp);
     showModal('modal-result');
   }
 
-  // =========================================================================
-  // 8. ミニゲーム2：フェイク・ディテクティブ
-  // =========================================================================
   const FD_CASES = [
     {
       type: '📷 ポートレート写真',
@@ -2314,72 +2491,22 @@
       clue: '青空や街並み、笑顔の質感はリアルに見えるけど、右手の指が6本になっていて指の間隔や角度も不自然なディープフェイクにゃ！',
       svg: `
         <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="skyReal1" x1="0" y1="0" x2="0.3" y2="1">
-              <stop offset="0%" stop-color="#1d4ed8"/>
-              <stop offset="52%" stop-color="#60a5fa"/>
-              <stop offset="100%" stop-color="#e0f2fe"/>
-            </linearGradient>
-            <radialGradient id="skinReal1" cx="44%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#fff8f2"/>
-              <stop offset="58%" stop-color="#f5cba7"/>
-              <stop offset="88%" stop-color="#d59a72"/>
-              <stop offset="100%" stop-color="#9e5d3b"/>
-            </radialGradient>
-            <linearGradient id="knitCream1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fffbeb"/>
-              <stop offset="65%" stop-color="#f5f5f4"/>
-              <stop offset="100%" stop-color="#d6d3d1"/>
-            </linearGradient>
-            <filter id="bokeh1" x="-15%" y="-15%" width="130%" height="130%">
-              <feGaussianBlur stdDeviation="2.4"/>
-            </filter>
-            <radialGradient id="vig1" cx="50%" cy="50%" r="74%">
-              <stop offset="62%" stop-color="#000000" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#090d16" stop-opacity="0.3"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="176" fill="url(#skyReal1)"/>
-          <g filter="url(#bokeh1)" opacity="0.82">
-            <rect x="206" y="42" width="44" height="82" rx="3" fill="#e2e8f0"/>
-            <rect x="256" y="56" width="52" height="68" rx="3" fill="#cbd5e1"/>
-            <rect x="212" y="50" width="8" height="10" fill="#7dd3fc"/>
-            <rect x="226" y="50" width="8" height="10" fill="#7dd3fc"/>
-            <rect x="212" y="66" width="8" height="10" fill="#7dd3fc"/>
-            <rect x="226" y="66" width="8" height="10" fill="#7dd3fc"/>
-            <rect x="0" y="120" width="320" height="56" fill="#94a3b8"/>
-            <circle cx="238" cy="108" r="24" fill="#4ade80"/>
-            <circle cx="278" cy="112" r="28" fill="#22c55e"/>
-          </g>
+          <rect width="320" height="176" fill="#60a5fa"/>
           <rect x="0" y="132" width="320" height="44" fill="#cbd5e1"/>
-          <line x1="0" y1="132" x2="320" y2="132" stroke="#f8fafc" stroke-width="2"/>
-          <path d="M114 176 C122 122, 148 112, 180 112 C212 112, 238 122, 246 176 Z" fill="url(#knitCream1)"/>
-          <path d="M132 132 L124 176 M228 132 L236 176" stroke="#d6d3d1" stroke-width="1.5" opacity="0.6"/>
-          <rect x="169" y="96" width="22" height="24" rx="8" fill="#e2ab84"/>
-          <path d="M144 58 C142 22, 218 22, 218 62 C222 96, 218 126, 208 148 L150 148 C142 122, 140 88, 144 58 Z" fill="#3b2316"/>
-          <ellipse cx="180" cy="70" rx="25" ry="30" fill="url(#skinReal1)"/>
-          <path d="M154 56 C158 32, 204 32, 206 58 C196 48, 184 56, 178 68 C172 54, 162 48, 154 56 Z" fill="#3b2316"/>
-          <path d="M163 60 Q170 57 176 60" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round"/>
-          <path d="M185 60 Q192 57 198 60" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="180" cy="70" rx="25" ry="30" fill="#f5cba7"/>
+          <path d="M154 56 C158 32, 204 32, 206 58 Z" fill="#3b2316"/>
           <ellipse cx="170" cy="68" rx="4.2" ry="4.8" fill="#29150c"/>
-          <circle cx="168.4" cy="66.3" r="1.5" fill="#ffffff"/>
           <ellipse cx="191" cy="68" rx="4.2" ry="4.8" fill="#29150c"/>
-          <circle cx="189.4" cy="66.3" r="1.5" fill="#ffffff"/>
-          <ellipse cx="164" cy="76" rx="5.5" ry="2.8" fill="#fda4af" opacity="0.5"/>
-          <ellipse cx="196" cy="76" rx="5.5" ry="2.8" fill="#fda4af" opacity="0.5"/>
-          <path d="M180 69 L178.2 78 L182 79" fill="none" stroke="#9e5d3b" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M172 85 Q180 93 188 85" fill="none" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M134 128 L96 92" stroke="url(#knitCream1)" stroke-width="22" stroke-linecap="round"/>
           <g transform="translate(64, 48)">
-            <ellipse cx="28" cy="42" rx="17" ry="19" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1.1"/>
-            <rect x="6" y="34" width="6.5" height="20" rx="3.2" transform="rotate(-38 6 34)" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1"/>
-            <rect x="12" y="18" width="6.5" height="25" rx="3.2" transform="rotate(-20 12 18)" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1"/>
-            <rect x="20" y="12" width="6.5" height="27" rx="3.2" transform="rotate(-6 20 12)" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1"/>
-            <rect x="28" y="12" width="6.5" height="26" rx="3.2" transform="rotate(6 28 12)" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1"/>
-            <rect x="36" y="16" width="6.5" height="24" rx="3.2" transform="rotate(20 36 16)" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1"/>
-            <rect x="43" y="25" width="6.5" height="20" rx="3.2" transform="rotate(35 43 25)" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1"/>
+            <ellipse cx="28" cy="42" rx="17" ry="19" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1.1"/>
+            <rect x="6" y="34" width="6.5" height="20" rx="3.2" transform="rotate(-38 6 34)" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1"/>
+            <rect x="12" y="18" width="6.5" height="25" rx="3.2" transform="rotate(-20 12 18)" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1"/>
+            <rect x="20" y="12" width="6.5" height="27" rx="3.2" transform="rotate(-6 20 12)" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1"/>
+            <rect x="28" y="12" width="6.5" height="26" rx="3.2" transform="rotate(6 28 12)" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1"/>
+            <rect x="36" y="16" width="6.5" height="24" rx="3.2" transform="rotate(20 36 16)" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1"/>
+            <rect x="43" y="25" width="6.5" height="20" rx="3.2" transform="rotate(35 43 25)" fill="#f5cba7" stroke="#9e5d3b" stroke-width="1"/>
           </g>
-          <rect width="320" height="176" fill="url(#vig1)"/>
         </svg>`
     },
     {
@@ -2390,99 +2517,13 @@
       clue: '夕焼けのグラデーション、レンガの直線、ホームの白線や影の向きが自然で矛盾のない本物の写真にゃ！',
       svg: `
         <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="sunsetReal2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#17153b"/>
-              <stop offset="30%" stop-color="#6b1d6e"/>
-              <stop offset="66%" stop-color="#ea580c"/>
-              <stop offset="100%" stop-color="#fde047"/>
-            </linearGradient>
-            <linearGradient id="brickReal2" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#7c2d12"/>
-              <stop offset="50%" stop-color="#9a3412"/>
-              <stop offset="100%" stop-color="#431407"/>
-            </linearGradient>
-            <radialGradient id="sunGlow2" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.98"/>
-              <stop offset="45%" stop-color="#fde047" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="vignette2" cx="50%" cy="50%" r="74%">
-              <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#090d16" stop-opacity="0.38"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="176" fill="url(#sunsetReal2)"/>
-          <path d="M18 42 Q65 34 115 44 Q85 52 18 42 Z" fill="#fbcfe8" opacity="0.24"/>
-          <path d="M175 30 Q235 22 295 32 Q255 40 175 30 Z" fill="#fed7aa" opacity="0.28"/>
-          <circle cx="246" cy="58" r="62" fill="url(#sunGlow2)"/>
+          <rect width="320" height="176" fill="#ea580c"/>
           <circle cx="246" cy="58" r="18" fill="#fefce8"/>
-          <path d="M0 116 Q75 88 155 112 T320 104 L320 144 L0 144 Z" fill="#1e1b4b" opacity="0.62"/>
-          <rect x="46" y="66" width="228" height="78" fill="url(#brickReal2)" stroke="#290f04" stroke-width="2"/>
-          <line x1="46" y1="82" x2="274" y2="82" stroke="#431407" stroke-width="1" opacity="0.5"/>
-          <line x1="46" y1="104" x2="274" y2="104" stroke="#431407" stroke-width="1" opacity="0.5"/>
-          <line x1="46" y1="126" x2="274" y2="126" stroke="#431407" stroke-width="1" opacity="0.5"/>
+          <rect x="46" y="66" width="228" height="78" fill="#9a3412" stroke="#290f04" stroke-width="2"/>
           <polygon points="38,66 160,24 282,66" fill="#090d16"/>
-          <rect x="134" y="32" width="52" height="44" rx="3" fill="#fef3c7" stroke="#451a03" stroke-width="2"/>
           <circle cx="160" cy="53" r="14" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/>
-          <line x1="160" y1="53" x2="160" y2="43" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="160" y1="53" x2="169" y2="53" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-          <g fill="#fde68a" opacity="0.85">
-            <rect x="68" y="86" width="26" height="34" rx="2"/>
-            <rect x="108" y="86" width="26" height="34" rx="2"/>
-            <rect x="186" y="86" width="26" height="34" rx="2"/>
-            <rect x="226" y="86" width="26" height="34" rx="2"/>
-          </g>
-          <g fill="#ffffff" opacity="0.22">
-            <polygon points="70,88 78,88 70,116"/>
-            <polygon points="110,88 118,88 110,116"/>
-            <polygon points="188,88 196,88 188,116"/>
-            <polygon points="228,88 236,88 228,116"/>
-          </g>
           <rect x="0" y="144" width="320" height="32" fill="#1e293b"/>
           <line x1="0" y1="152" x2="320" y2="152" stroke="#facc15" stroke-width="2.5" stroke-dasharray="12 8"/>
-          <rect x="0" y="164" width="320" height="12" fill="#090d16"/>
-          <rect width="320" height="176" fill="url(#vignette2)"/>
-        </svg>`
-    },
-    {
-      type: '📷 街角スナップ・看板検証',
-      title: '商店街のカフェ看板と通行人',
-      sub: '看板の文字の整い方や背景の直線を確認',
-      isFake: true,
-      clue: '街の雰囲気はリアルだけど、看板の文字が読めない記号のように崩れていたり、建物の線がゆがんでいたりするAI生成画像にゃ！',
-      svg: `
-        <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="streetSky3" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3b82f6"/>
-              <stop offset="65%" stop-color="#bae6fd"/>
-              <stop offset="100%" stop-color="#f0f9ff"/>
-            </linearGradient>
-            <linearGradient id="asphalt3" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#64748b"/>
-              <stop offset="50%" stop-color="#475569"/>
-              <stop offset="100%" stop-color="#1e293b"/>
-            </linearGradient>
-            <radialGradient id="vignette3" cx="50%" cy="50%" r="74%">
-              <stop offset="62%" stop-color="#000000" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#090d16" stop-opacity="0.32"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="126" fill="url(#streetSky3)"/>
-          <rect x="0" y="126" width="320" height="50" fill="url(#asphalt3)"/>
-          <rect x="0" y="126" width="320" height="5" fill="#94a3b8"/>
-          <line x1="25" y1="145" x2="95" y2="145" stroke="#94a3b8" stroke-width="1" opacity="0.35"/>
-          <line x1="140" y1="158" x2="275" y2="158" stroke="#94a3b8" stroke-width="1" opacity="0.3"/>
-          <path d="M18 128 L24 34 L146 28 L152 128 Z" fill="#e7e5e4" stroke="#78716c" stroke-width="1.5"/>
-          <path d="M162 128 L166 42 L302 48 L298 128 Z" fill="#d6d3d1" stroke="#57534e" stroke-width="1.5"/>
-          <path d="M36 62 L130 58 L128 84 L38 88 Z" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
-          <path d="M46 75 Q54 66 62 76 T78 73 M88 70 L96 79 L105 68 L115 78" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>
-          <ellipse cx="212" cy="148" rx="16" ry="4.5" fill="#090d16" opacity="0.45"/>
-          <circle cx="212" cy="94" r="13" fill="#e2b492" stroke="#7c2d12" stroke-width="1.2"/>
-          <path d="M200 90 C202 76, 224 76, 224 92" fill="#1c1917"/>
-          <path d="M196 146 C200 108, 224 108, 228 146 Z" fill="#0369a1"/>
-          <rect width="320" height="176" fill="url(#vignette3)"/>
         </svg>`
     },
     {
@@ -2493,162 +2534,10 @@
       clue: '自然な会話には息継ぎや微妙な抑揚のゆらぎがあるのに、完全に機械的な繰り返し波形になっているAI音声にゃ！',
       svg: `
         <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="voiceBg4" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#090d16"/>
-              <stop offset="55%" stop-color="#172554"/>
-              <stop offset="100%" stop-color="#1e1b4b"/>
-            </linearGradient>
-          </defs>
-          <rect width="320" height="176" fill="url(#voiceBg4)"/>
-          <rect x="16" y="12" width="288" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-          <text x="26" y="27" fill="#7dd3fc" font-size="10" font-weight="bold">VOICE FORENSICS // CALL_RECORD_04.WAV</text>
-          <line x1="18" y1="94" x2="302" y2="94" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <rect width="320" height="176" fill="#0f172a"/>
           <path d="M22 94 L46 94 L51 36 L56 152 L61 94 L106 94 L111 36 L116 152 L121 94 L166 94 L171 36 L176 152 L181 94 L226 94 L231 36 L236 152 L241 94 L298 94"
                 fill="none" stroke="#fb7185" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="20" y="140" width="280" height="22" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="1"/>
-          <text x="160" y="155" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="bold">⚠️ 振幅・間隔が完全一致（自然発話のゆらぎなし）</text>
-        </svg>`
-    },
-    {
-      type: '📷 料理・テーブル写真',
-      title: '木製テーブルの上のモーニングプレート',
-      sub: 'お皿の丸み・カトラリー・湯気や影の自然さを確認',
-      isFake: false,
-      clue: 'お皿の楕円、フォーク・ナイフの金属光沢、木目の流れと影が自然で違和感のない本物の写真にゃ！',
-      svg: `
-        <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="woodTable5" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#92400e"/>
-              <stop offset="55%" stop-color="#78350f"/>
-              <stop offset="100%" stop-color="#451a03"/>
-            </linearGradient>
-            <radialGradient id="plateGrad5" cx="42%" cy="38%" r="62%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="78%" stop-color="#f8fafc"/>
-              <stop offset="100%" stop-color="#cbd5e1"/>
-            </radialGradient>
-            <radialGradient id="yolkGrad5" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stop-color="#fde047"/>
-              <stop offset="65%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#b45309"/>
-            </radialGradient>
-            <radialGradient id="vignette5" cx="50%" cy="50%" r="74%">
-              <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#090d16" stop-opacity="0.36"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="176" fill="url(#woodTable5)"/>
-          <line x1="0" y1="24" x2="320" y2="24" stroke="#451a03" stroke-width="1.2" opacity="0.45"/>
-          <line x1="0" y1="54" x2="320" y2="54" stroke="#451a03" stroke-width="1" opacity="0.35"/>
-          <line x1="0" y1="84" x2="320" y2="84" stroke="#451a03" stroke-width="1.4" opacity="0.4"/>
-          <line x1="0" y1="118" x2="320" y2="118" stroke="#451a03" stroke-width="1.1" opacity="0.38"/>
-          <line x1="0" y1="150" x2="320" y2="150" stroke="#451a03" stroke-width="1.3" opacity="0.45"/>
-          <ellipse cx="163" cy="96" rx="91" ry="57" fill="#090d16" opacity="0.38"/>
-          <ellipse cx="160" cy="92" rx="90" ry="56" fill="url(#plateGrad5)" stroke="#94a3b8" stroke-width="2"/>
-          <ellipse cx="160" cy="92" rx="68" ry="41" fill="#fffbeb" stroke="#e2e8f0" stroke-width="1.2"/>
-          <rect x="108" y="66" width="44" height="36" rx="6" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
-          <rect x="113" y="71" width="34" height="26" rx="4" fill="#fbbf24"/>
-          <path d="M117 77 L142 77 M117 83 L140 83 M117 89 L142 89" stroke="#d97706" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-          <ellipse cx="188" cy="84" rx="23" ry="15" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
-          <circle cx="188" cy="84" r="8.5" fill="url(#yolkGrad5)"/>
-          <circle cx="185.5" cy="81.5" r="2.3" fill="#fef9c3"/>
-          <circle cx="132" cy="114" r="9.5" fill="#16a34a"/>
-          <circle cx="139" cy="111" r="7.5" fill="#22c55e"/>
-          <circle cx="150" cy="116" r="7.5" fill="#dc2626"/>
-          <circle cx="148.5" cy="114" r="2" fill="#fca5a5" opacity="0.7"/>
-          <path d="M184 56 Q179 44 185 34" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.68"/>
-          <path d="M196 58 Q201 46 195 36" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.68"/>
-          <rect x="42" y="50" width="6" height="82" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-          <line x1="42" y1="50" x2="42" y2="62" stroke="#475569" stroke-width="1.5"/>
-          <line x1="45" y1="50" x2="45" y2="62" stroke="#475569" stroke-width="1.5"/>
-          <line x1="48" y1="50" x2="48" y2="62" stroke="#475569" stroke-width="1.5"/>
-          <rect x="272" y="50" width="6" height="82" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-          <rect width="320" height="176" fill="url(#vignette5)"/>
-        </svg>`
-    },
-    {
-      type: '📷 夜景・街灯スナップ',
-      title: '雨上がりの路地とネオン反射',
-      sub: '水たまりへの映り込み・街灯の光のにじみを確認',
-      isFake: false,
-      clue: '濡れたアスファルトに光が自然に反射していて、奥行きや街灯の配置にも不自然な点がない本物の夜景スナップにゃ！',
-      svg: `
-        <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="nightSky6" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#050816"/>
-              <stop offset="65%" stop-color="#0f172a"/>
-              <stop offset="100%" stop-color="#1e293b"/>
-            </linearGradient>
-            <linearGradient id="wetRoad6" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1e293b"/>
-              <stop offset="100%" stop-color="#090d16"/>
-            </linearGradient>
-            <radialGradient id="lampGlow6" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
-              <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="122" fill="url(#nightSky6)"/>
-          <rect x="0" y="122" width="320" height="54" fill="url(#wetRoad6)"/>
-          <rect x="0" y="18" width="92" height="106" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-          <rect x="228" y="24" width="92" height="100" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-          <g fill="#fde68a" opacity="0.65">
-            <rect x="18" y="36" width="14" height="10" rx="1"/>
-            <rect x="42" y="54" width="14" height="10" rx="1"/>
-            <rect x="246" y="42" width="14" height="10" rx="1"/>
-            <rect x="272" y="72" width="14" height="10" rx="1"/>
-          </g>
-          <circle cx="160" cy="62" r="46" fill="url(#lampGlow6)"/>
-          <circle cx="160" cy="62" r="6" fill="#fef9c3"/>
-          <line x1="160" y1="68" x2="160" y2="122" stroke="#334155" stroke-width="3"/>
-          <ellipse cx="160" cy="146" rx="56" ry="12" fill="#fbbf24" opacity="0.18"/>
-          <line x1="142" y1="142" x2="178" y2="142" stroke="#fef08a" stroke-width="2" opacity="0.45"/>
-          <line x1="148" y1="150" x2="172" y2="150" stroke="#fde047" stroke-width="1.5" opacity="0.3"/>
-        </svg>`
-    },
-    {
-      type: '📷 人物クローズアップ検証',
-      title: 'インタビュー中の笑顔の人物',
-      sub: '両目の瞳の位置・耳の形・メガネや背景の自然さを確認',
-      isFake: true,
-      clue: '表情は自然に見えるけど、左右の瞳の向きが少しズレていたり、背景の奥行きが不自然に溶けていたりするAI生成画像にゃ！',
-      svg: `
-        <svg viewBox="0 0 320 176" class="w-full h-full pointer-events-none">
-          <defs>
-            <linearGradient id="studioBg7" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e2e8f0"/>
-              <stop offset="60%" stop-color="#cbd5e1"/>
-              <stop offset="100%" stop-color="#94a3b8"/>
-            </linearGradient>
-            <radialGradient id="skin7" cx="45%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#fff5eb"/>
-              <stop offset="65%" stop-color="#f1c29b"/>
-              <stop offset="100%" stop-color="#b8764c"/>
-            </radialGradient>
-            <filter id="blurBg7" x="-15%" y="-15%" width="130%" height="130%">
-              <feGaussianBlur stdDeviation="3.5"/>
-            </filter>
-          </defs>
-          <rect width="320" height="176" fill="url(#studioBg7)"/>
-          <g filter="url(#blurBg7)" opacity="0.7">
-            <rect x="24" y="20" width="76" height="90" rx="8" fill="#93c5fd"/>
-            <rect x="218" y="26" width="78" height="84" rx="8" fill="#fca5a5"/>
-          </g>
-          <path d="M88 176 C96 124, 124 114, 160 114 C196 114, 224 124, 232 176 Z" fill="#1e3a8a"/>
-          <path d="M144 116 L160 148 L176 116 Z" fill="#ffffff"/>
-          <rect x="148" y="96" width="24" height="24" rx="8" fill="#d4936a"/>
-          <path d="M126 54 C128 20, 192 20, 194 58 C196 86, 188 102, 172 105 L148 105 C130 100, 124 78, 126 54 Z" fill="#27272a"/>
-          <ellipse cx="160" cy="68" rx="26" ry="31" fill="url(#skin7)"/>
-          <ellipse cx="149" cy="66" rx="4.2" ry="4.8" fill="#18181b"/>
-          <circle cx="147.5" cy="64.5" r="1.4" fill="#ffffff"/>
-          <ellipse cx="171" cy="67" rx="4.2" ry="4.8" fill="#18181b"/>
-          <circle cx="172.8" cy="65.5" r="1.4" fill="#ffffff"/>
-          <path d="M160 68 L158 78 L162 79" fill="none" stroke="#9a5b38" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M151 85 Q160 92 169 85" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="160" y="155" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="bold">⚠️ 振幅・間隔が完全一致</text>
         </svg>`
     }
   ];
@@ -2791,11 +2680,11 @@
 
     document.getElementById('res-emoji').textContent = fdScore >= 360 ? '🕵️‍♂️' : '🔍';
     document.getElementById('res-title').textContent = 'フェイク・ディテクティブ完了！';
-    document.getElementById('res-sub').textContent = 'スパにゃっち「キミの真贋眼、ピカピカに磨かれたにゃ！」';
+    document.getElementById('res-sub').textContent = 'スパにゃっち「キミのみぬく力、ピカピカに磨かれたにゃ！」';
     document.getElementById('res-score').textContent = `${fdScore} pts`;
     document.getElementById('res-gp').textContent = `+${gp} GP`;
     document.getElementById('res-exp').textContent = `+${exp} EXP`;
-    document.getElementById('res-stats').textContent = `🔍 真贋眼 +${insightUp}`;
+    document.getElementById('res-stats').textContent = `🔍 みぬく力 +${insightUp}`;
 
     addExp(exp);
     showModal('modal-result');
@@ -2825,12 +2714,7 @@
     updateHUD();
   }
 
-  // =========================================================================
-  // 9. 初期化
-  // =========================================================================
-  window.addEventListener('DOMContentLoaded', () => {
-    updateHUD();
-  });
+  window.addEventListener('DOMContentLoaded', () => updateHUD());
   updateHUD();
 </script>
 </body>
