@@ -1520,13 +1520,14 @@
     equippedRoom: 'wall-peach'
   };
 
-  let save = JSON.parse(localStorage.getItem('tama_cute_ai_v5')) || JSON.parse(JSON.stringify(defaultSave));
+  localStorage.removeItem('tama_cute_ai_v5');
+  let save = JSON.parse(JSON.stringify(defaultSave));
   if (!CHARACTERS[save.currentChar]) save.currentChar = 'metapuruchi';
   if (!Array.isArray(save.unlockedChars)) save.unlockedChars = [save.currentChar];
   let isCharHappy = false;
 
   function persist() {
-    localStorage.setItem('tama_cute_ai_v5', JSON.stringify(save));
+    // 試作品のためブラウザへの保存は行わない
   }
 
   function canStillEvolve() {
