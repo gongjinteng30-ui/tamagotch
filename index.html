@@ -45,23 +45,49 @@
       }
     }
 
-    /* 壁紙テーマ */
-    .wall-peach { background: linear-gradient(180deg, #f4926b 0%, #e97852 100%); }
-    .wall-cyber { background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%); }
-    .wall-pastel { background: linear-gradient(180deg, #f9a8d4 0%, #a855f7 100%); }
-    .wall-night { background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%); }
+    /* 壁紙テーマ（奥行き・光沢グラデーション強化） */
+    .wall-peach {
+      background:
+        radial-gradient(circle at 78% 28%, rgba(255, 247, 237, 0.55) 0%, rgba(255, 237, 213, 0.12) 45%, transparent 72%),
+        linear-gradient(180deg, #f8a482 0%, #f18762 52%, #e46e48 100%);
+    }
+    .wall-cyber {
+      background:
+        radial-gradient(circle at 76% 24%, rgba(224, 242, 254, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #60a5fa 0%, #3b82f6 52%, #1d4ed8 100%);
+    }
+    .wall-pastel {
+      background:
+        radial-gradient(circle at 78% 26%, rgba(255, 241, 242, 0.5) 0%, transparent 58%),
+        linear-gradient(180deg, #f9a8d4 0%, #c084fc 54%, #9333ea 100%);
+    }
+    .wall-night {
+      background:
+        radial-gradient(circle at 78% 26%, rgba(129, 140, 248, 0.28) 0%, transparent 52%),
+        linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #2e2a6f 100%);
+    }
 
-    /* 木目フローリング */
+    /* 木目フローリング（陰影＋接地影付き） */
     .wood-floor {
       background:
+        linear-gradient(180deg, rgba(120, 53, 15, 0.24) 0%, rgba(120, 53, 15, 0.04) 14%, transparent 32%),
         repeating-linear-gradient(
           90deg,
-          rgba(180, 83, 9, 0.16) 0px,
-          rgba(180, 83, 9, 0.16) 2px,
-          transparent 2px,
-          transparent 44px
+          rgba(146, 64, 14, 0.2) 0px,
+          rgba(146, 64, 14, 0.2) 1.5px,
+          rgba(255, 255, 255, 0.14) 1.5px,
+          rgba(255, 255, 255, 0.14) 3px,
+          transparent 3px,
+          transparent 48px
         ),
-        linear-gradient(180deg, #fde047 0%, #fbbf24 52%, #f59e0b 100%);
+        repeating-linear-gradient(
+          0deg,
+          rgba(180, 83, 9, 0.05) 0px,
+          rgba(180, 83, 9, 0.05) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(180deg, #fde68a 0%, #fbbf24 48%, #e5930b 100%);
     }
 
     /* ポップ縁取り文字 */
@@ -82,16 +108,17 @@
          0px  3px 0 rgba(30, 58, 138, 0.45);
     }
 
-    /* 下部5つの立体スクエアボタン */
+    /* 下部5つの立体スクエアボタン（光沢ハイライト＆ベベル微調整） */
     .tama-dock-btn {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      border: 3px solid #bae6fd;
+      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 46%, #0284c7 100%);
+      border: 2.5px solid #e0f2fe;
       border-radius: 18px;
-      padding: 4px;
+      padding: 3.5px;
       box-shadow:
         0 5px 0 #0369a1,
-        0 8px 14px rgba(3, 105, 161, 0.32),
-        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+        0 10px 18px rgba(3, 105, 161, 0.34),
+        inset 0 2px 3px rgba(255, 255, 255, 0.88),
+        inset 0 -2px 4px rgba(3, 105, 161, 0.32);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       cursor: pointer;
     }
@@ -101,14 +128,15 @@
     }
 
     .tama-dock-btn-game {
-      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
-      border: 3px solid #fecdd3;
+      background: linear-gradient(180deg, #fda4af 0%, #fb7185 45%, #e11d48 100%);
+      border: 2.5px solid #ffe4e6;
       border-radius: 18px;
-      padding: 4px;
+      padding: 3.5px;
       box-shadow:
         0 5px 0 #9f1239,
-        0 8px 16px rgba(225, 29, 72, 0.38),
-        inset 0 2px 3px rgba(255, 255, 255, 0.8);
+        0 10px 20px rgba(225, 29, 72, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.88),
+        inset 0 -2px 4px rgba(159, 18, 57, 0.32);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       cursor: pointer;
     }
@@ -120,28 +148,32 @@
     .tama-dock-inner {
       width: 100%;
       height: 100%;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 56%, #86efac 57%, #4ade80 100%);
+      border-radius: 13px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.65) 0%, transparent 55%),
+        linear-gradient(180deg, #e0f2fe 0%, #bae6fd 56%, #86efac 57%, #4ade80 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14), inset 0 -1px 2px rgba(255, 255, 255, 0.45);
     }
 
     .tama-dock-inner-game {
       width: 100%;
       height: 100%;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #fef08a 0%, #fde047 55%, #fb923c 100%);
+      border-radius: 13px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 52%),
+        linear-gradient(180deg, #fef9c3 0%, #fde047 52%, #fb923c 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), inset 0 -2px 4px rgba(194, 65, 12, 0.25);
     }
 
     /* アーケードの赤白キャンディストライプ枠 */
@@ -248,21 +280,26 @@
 
     <!-- 背景・壁紙（クリック透過） -->
     <div id="room-wall" class="absolute inset-x-0 top-0 h-[69%] wall-peach transition-all duration-500 pointer-events-none">
-      <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" viewBox="0 0 400 500" preserveAspectRatio="none">
+      <!-- 窓から差し込むやわらかな自然光（サンビーム） -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="w-[75%] h-[130%] bg-gradient-to-br from-white/25 via-amber-100/10 to-transparent -rotate-12 translate-x-[25%] -translate-y-[10%] blur-md"></div>
+      </div>
+
+      <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 400 500" preserveAspectRatio="none">
         <path d="M52 145 Q52 157 64 157 Q52 157 52 169 Q52 157 40 157 Q52 157 52 145 Z" fill="#fff7ed"/>
         <path d="M132 208 Q132 220 144 220 Q132 220 132 232 Q132 220 120 220 Q132 220 132 208 Z" fill="#fff7ed"/>
         <path d="M98 302 Q98 312 108 312 Q98 312 98 322 Q98 312 88 312 Q98 312 98 302 Z" fill="#fff7ed"/>
         <path d="M168 130 Q168 139 177 139 Q168 139 168 148 Q168 139 159 139 Q168 139 168 130 Z" fill="#fff7ed"/>
       </svg>
 
-      <!-- 右側の水色アーチ窓 -->
-      <div class="absolute right-[-16px] top-[15%] w-[56%] h-[78%] rounded-t-full bg-[#38bdf8] p-3 shadow-[inset_0_4px_10px_rgba(255,255,255,0.75),0_8px_18px_rgba(124,45,18,0.2)] border-4 border-[#7dd3fc] pointer-events-none">
-        <div class="w-full h-full rounded-t-full overflow-hidden relative bg-gradient-to-b from-sky-300 via-sky-200 to-emerald-200">
+      <!-- 右側の水色アーチ窓（奥行き＋ガラス反射） -->
+      <div class="absolute right-[-16px] top-[15%] w-[56%] h-[78%] rounded-t-full bg-gradient-to-b from-[#38bdf8] to-[#0284c7] p-3 shadow-[inset_0_4px_10px_rgba(255,255,255,0.82),0_10px_24px_rgba(124,45,18,0.24)] border-4 border-[#bae6fd] pointer-events-none">
+        <div class="w-full h-full rounded-t-full overflow-hidden relative bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-200 shadow-inner">
           <!-- 昼の街並み -->
           <svg id="window-day-scenery" viewBox="0 0 220 320" class="w-full h-full" preserveAspectRatio="xMidYMax slice">
-            <ellipse cx="64" cy="64" rx="34" ry="18" fill="#ffffff" opacity="0.9"/>
-            <ellipse cx="90" cy="68" rx="26" ry="14" fill="#ffffff" opacity="0.9"/>
-            <ellipse cx="165" cy="48" rx="28" ry="14" fill="#ffffff" opacity="0.85"/>
+            <ellipse cx="64" cy="64" rx="34" ry="18" fill="#ffffff" opacity="0.92"/>
+            <ellipse cx="90" cy="68" rx="26" ry="14" fill="#ffffff" opacity="0.92"/>
+            <ellipse cx="165" cy="48" rx="28" ry="14" fill="#ffffff" opacity="0.88"/>
             <rect x="24" y="165" width="76" height="85" rx="6" fill="#fef3c7"/>
             <polygon points="16,168 62,126 108,168" fill="#fb923c"/>
             <rect x="48" y="182" width="22" height="24" rx="4" fill="#7dd3fc" stroke="#f59e0b" stroke-width="3"/>
@@ -274,13 +311,16 @@
             <circle cx="95" cy="240" r="42" fill="#4ade80"/>
             <circle cx="52" cy="248" r="34" fill="#22c55e"/>
             <rect x="0" y="268" width="220" height="52" fill="#86efac"/>
-            <g fill="#ffffff" opacity="0.92">
+            <g fill="#ffffff" opacity="0.94">
               <rect x="124" y="242" width="10" height="36" rx="3"/>
               <rect x="142" y="242" width="10" height="36" rx="3"/>
               <rect x="160" y="242" width="10" height="36" rx="3"/>
               <rect x="178" y="242" width="10" height="36" rx="3"/>
               <rect x="118" y="252" width="80" height="6" rx="2"/>
             </g>
+            <!-- 窓ガラスの斜め反射ハイライト -->
+            <polygon points="20,0 70,0 10,320 0,320" fill="#ffffff" opacity="0.16"/>
+            <polygon points="88,0 110,0 50,320 28,320" fill="#ffffff" opacity="0.1"/>
           </svg>
 
           <!-- 消灯時の夜空 -->
@@ -289,16 +329,16 @@
             <div class="text-xs text-yellow-200 mt-3 tracking-widest">✨ ⭐ ✨</div>
           </div>
 
-          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3 bg-[#38bdf8] pointer-events-none"></div>
-          <div class="absolute inset-x-0 top-[56%] h-3 bg-[#38bdf8] pointer-events-none"></div>
+          <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3 bg-gradient-to-r from-[#7dd3fc] via-[#38bdf8] to-[#0284c7] pointer-events-none shadow-sm"></div>
+          <div class="absolute inset-x-0 top-[56%] h-3 bg-gradient-to-b from-[#7dd3fc] via-[#38bdf8] to-[#0284c7] pointer-events-none shadow-sm"></div>
         </div>
       </div>
 
-      <!-- 白い幅木 -->
-      <div class="absolute inset-x-0 bottom-0 h-6 bg-[#fff7ed] border-t-2 border-[#fed7aa]"></div>
+      <!-- 白い幅木（接地影付き） -->
+      <div class="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-[#fffaf5] to-[#ffedd5] border-t-2 border-[#fed7aa] shadow-[0_-2px_6px_rgba(124,45,18,0.12)]"></div>
 
       <!-- 左端の観葉植物 -->
-      <svg class="absolute left-[-12px] bottom-[-6px] w-24 h-44 pointer-events-none z-10" viewBox="0 0 100 180">
+      <svg class="absolute left-[-12px] bottom-[-6px] w-24 h-44 pointer-events-none z-10 drop-shadow-[2px_4px_6px_rgba(20,83,45,0.28)]" viewBox="0 0 100 180">
         <path d="M12 135 Q45 110 72 122 Q48 138 12 145 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
         <path d="M10 120 Q52 82 82 95 Q55 116 10 130 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
         <path d="M8 105 Q44 52 72 62 Q48 92 8 115 Z" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
@@ -306,11 +346,11 @@
       </svg>
     </div>
 
-    <!-- 床・紫の丸ラグ（クリック透過） -->
+    <!-- 床・紫の丸ラグ（クリック透過・立体シャドウ強化） -->
     <div class="absolute inset-x-0 bottom-0 h-[31%] wood-floor border-t-2 border-amber-500/40 pointer-events-none">
-      <div class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[78%] max-w-[325px] h-24 rounded-full bg-gradient-to-b from-[#d8b4fe] to-[#a855f7] p-3.5 shadow-[0_8px_0_#7e22ce,0_14px_24px_rgba(88,28,135,0.35)] border-2 border-[#f3e8ff]">
-        <div class="w-full h-full rounded-full bg-[#f3e8ff]/75 flex items-center justify-center">
-          <div class="w-[62%] h-[62%] rounded-full bg-[#c084fc]/80"></div>
+      <div class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[78%] max-w-[325px] h-24 rounded-full bg-gradient-to-b from-[#e9d5ff] via-[#d8b4fe] to-[#a855f7] p-3.5 shadow-[0_8px_0_#7e22ce,0_16px_28px_rgba(88,28,135,0.38),inset_0_2px_6px_rgba(255,255,255,0.65)] border-2 border-[#f5f3ff]">
+        <div class="w-full h-full rounded-full bg-[#f3e8ff]/80 border border-dashed border-[#c084fc] flex items-center justify-center shadow-inner">
+          <div class="w-[62%] h-[62%] rounded-full bg-gradient-to-b from-[#d8b4fe] to-[#c084fc]/90 shadow-inner"></div>
         </div>
       </div>
     </div>
@@ -416,7 +456,7 @@
       <div class="relative flex flex-col items-center justify-end mb-2">
         <div id="char-sprite-container" onclick="petCharacter()" role="button" tabindex="0" aria-label="キャラクターをなでる" class="w-52 h-52 sm:w-60 sm:h-60 cursor-pointer char-idle relative z-20 flex items-center justify-center">
         </div>
-        <div class="w-36 h-5 rounded-full bg-purple-950/25 blur-[2px] -mt-4 pointer-events-none z-10"></div>
+        <div class="w-36 h-5 rounded-full bg-purple-950/28 blur-[2.5px] -mt-4 pointer-events-none z-10"></div>
       </div>
 
       <!-- 部屋に湧いたAIノイズ -->
@@ -889,9 +929,7 @@
         osc.stop(t + dur);
         t += dur * 0.85;
       });
-    } catch (e) {
-      // オーディオ制限環境でもゲーム操作を止めない
-    }
+    } catch (e) {}
   }
 
   function sfxPop() { playTone([520, 680], [0.06, 0.08], 'sine', 0.07); }
@@ -906,7 +944,6 @@
     if (soundEnabled) sfxPop();
   }
 
-  // モーダル開閉ヘルパー
   function showModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.add('is-open');
@@ -917,7 +954,7 @@
   }
 
   // =========================================================================
-  // 2. 5キャラクターデータ ＆ 高精細イラストSVG描画
+  // 2. 5キャラクターデータ ＆ 高精細イラストSVG描画（解像度・立体感強化）
   // =========================================================================
   const CHARACTERS = {
     metapuruchi: {
@@ -1074,7 +1111,7 @@
               fill="none" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M36 102 C36 62, 64 46, 100 46 C136 46, 164 62, 164 102 C164 130, 138 140, 100 140 C62 140, 36 130, 36 102 Z"
               fill="url(#mpGrad_${uid})" stroke="#1B1836" stroke-width="5.8"/>
-        <path d="M62 58 Q100 49 136 58" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+        <path d="M62 58 Q100 49 136 58" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
         <path d="M54 106 C54 84, 74 77, 100 77 C126 77, 146 84, 146 106 C146 125, 126 132, 100 132 C74 132, 54 125, 54 106 Z"
               fill="#fffdf7"/>
         ${isSleeping ? `
@@ -1089,11 +1126,13 @@
           <path d="M90 110 Q100 124 110 110 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
         ` : `
           <ellipse cx="75" cy="103" rx="7.2" ry="9.5" fill="#1B1836"/>
-          <circle cx="72.5" cy="99.5" r="2.4" fill="#ffffff"/>
+          <circle cx="72.5" cy="99.5" r="2.6" fill="#ffffff"/>
+          <circle cx="77" cy="107" r="1.2" fill="#93c5fd"/>
           <ellipse cx="125" cy="103" rx="7.2" ry="9.5" fill="#1B1836"/>
-          <circle cx="122.5" cy="99.5" r="2.4" fill="#ffffff"/>
-          <ellipse cx="63" cy="112" rx="5.5" ry="3" fill="#fda4af" opacity="0.7"/>
-          <ellipse cx="137" cy="112" rx="5.5" ry="3" fill="#fda4af" opacity="0.7"/>
+          <circle cx="122.5" cy="99.5" r="2.6" fill="#ffffff"/>
+          <circle cx="127" cy="107" r="1.2" fill="#93c5fd"/>
+          <ellipse cx="63" cy="112" rx="5.5" ry="3" fill="#fda4af" opacity="0.72"/>
+          <ellipse cx="137" cy="112" rx="5.5" ry="3" fill="#fda4af" opacity="0.72"/>
           <path d="M91 110 Q100 122 109 110 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
         `}
       `;
@@ -1127,10 +1166,10 @@
         </defs>
         <line x1="66" y1="54" x2="54" y2="36" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
         <circle cx="48" cy="28" r="13" fill="url(#gmBlueOrb_${uid})" stroke="#1B1836" stroke-width="5.2"/>
-        <circle cx="44" cy="24" r="3.5" fill="#ffffff" opacity="0.85"/>
+        <circle cx="44" cy="24" r="3.5" fill="#ffffff" opacity="0.88"/>
         <line x1="134" y1="54" x2="146" y2="36" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
         <circle cx="152" cy="28" r="13" fill="url(#gmRedOrb_${uid})" stroke="#1B1836" stroke-width="5.2"/>
-        <circle cx="148" cy="24" r="3.5" fill="#ffffff" opacity="0.85"/>
+        <circle cx="148" cy="24" r="3.5" fill="#ffffff" opacity="0.88"/>
         <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="#1B1836" stroke-width="15" stroke-linecap="round"/>
         <path d="M36 130 C26 116, 174 108, 164 122" fill="none" stroke="url(#gmRing_${uid})" stroke-width="8" stroke-linecap="round"/>
         <path d="M68 158 C64 176, 84 178, 88 164" fill="#93c5fd" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
@@ -1324,7 +1363,7 @@
       `;
     }
 
-    return `<svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_10px_14px_rgba(27,24,54,0.22)] overflow-visible pointer-events-none">${bodySvg}${getAccessorySVG(accessoryId, charId)}</svg>`;
+    return `<svg viewBox="0 0 200 200" shape-rendering="geometricPrecision" class="w-full h-full drop-shadow-[0_12px_16px_rgba(27,24,54,0.28)] overflow-visible pointer-events-none">${bodySvg}${getAccessorySVG(accessoryId, charId)}</svg>`;
   }
 
   // =========================================================================
@@ -2022,7 +2061,6 @@
   // 7. ミニゲーム1：嘘をみやぶれ！ハルシネーションハンター
   // =========================================================================
   const NEWS_ITEMS = [
-    // --- もっともらしい嘘（ハルシネーション） ---
     { id: 'lie_1', text: 'ノーベル賞を受賞したのは、天才科学者のアリス・カールだった。', highlight: 'アリス・カール', isLie: true, icon: '🏛️', tip: '「アリス・カール」はAIが作った架空の人物名です！' },
     { id: 'lie_2', text: '日本の人口は今年、1億7000万人を突破した。', highlight: '1億7000万人', isLie: true, icon: '🏙️', tip: '日本の総人口は約1億2000万人台！1億7000万人はウソ！' },
     { id: 'lie_3', text: '新たに「睡眠義務法」が施行される。', highlight: '睡眠義務法', isLie: true, icon: '⚖️', tip: '「睡眠義務法」という法律は存在しません！' },
@@ -2045,8 +2083,6 @@
     { id: 'lie_20', text: 'ダイヤモンドは炭素ではなく、純粋な「食塩（塩化ナトリウム）」の結晶である。', highlight: '「食塩（塩化ナトリウム）」', isLie: true, icon: '💎', tip: 'ダイヤモンドは炭素（C）の結晶です！' },
     { id: 'lie_21', text: '太平洋のど真ん中には、1年中雪が降る「氷の島」が浮かんでいる。', highlight: '1年中雪が降る「氷の島」', isLie: true, icon: '🧊', tip: '気候や地理が矛盾したハルシネーションです！' },
     { id: 'lie_22', text: 'イルカは空中で羽ばたいて隣の島まで飛ぶことができる。', highlight: '空中で羽ばたいて隣の島まで飛ぶ', isLie: true, icon: '🐬', tip: 'イルカは哺乳類であり、羽ばたいて空を飛ぶことはできません！' },
-
-    // --- 正しい事実 ---
     { id: 'true_1', text: '富士山の標高は3,776メートルで、日本最高峰である。', isLie: false, icon: '🗻', tip: '正しい事実です！' },
     { id: 'true_2', text: '水の化学式は H₂O で、水素と酸素からできている。', isLie: false, icon: '💧', tip: '正しい科学的事実です！' },
     { id: 'true_3', text: '地球は太陽の周りを約1年かけて公転している。', isLie: false, icon: '🌍', tip: '正しい天文学の事実です！' },
@@ -2067,7 +2103,6 @@
 
   let hhTimer = null, hhSpawner = null, hhRaf = null;
   let hhTime = 45, hhHits = 0, hhLives = 3, hhCombo = 0, hhActive = [];
-  // 重複防止用：直近で出題したID履歴とシャッフル済みプール
   let hhRecentIds = [];
   let hhLiePool = [];
   let hhTruthPool = [];
@@ -2082,48 +2117,28 @@
   }
 
   function refillHHPools() {
-    if (hhLiePool.length === 0) {
-      const lies = NEWS_ITEMS.filter(n => n.isLie);
-      hhLiePool = shuffleArray(lies);
-    }
-    if (hhTruthPool.length === 0) {
-      const truths = NEWS_ITEMS.filter(n => !n.isLie);
-      hhTruthPool = shuffleArray(truths);
-    }
+    if (hhLiePool.length === 0) hhLiePool = shuffleArray(NEWS_ITEMS.filter(n => n.isLie));
+    if (hhTruthPool.length === 0) hhTruthPool = shuffleArray(NEWS_ITEMS.filter(n => !n.isLie));
   }
 
   function pickNextHHNews() {
     refillHHPools();
     const activeIds = new Set(hhActive.map(c => c.data.id));
     const wantLie = Math.random() < 0.65;
-
     const drawFromPool = (pool, fallbackPool) => {
-      // まず画面に出ておらず、直近の履歴にもない問題を優先して探す
       let idx = pool.findIndex(item => !activeIds.has(item.id) && !hhRecentIds.includes(item.id));
-      if (idx === -1) {
-        // 画面に出ていない問題だけでも優先
-        idx = pool.findIndex(item => !activeIds.has(item.id));
-      }
-      if (idx !== -1) {
-        return pool.splice(idx, 1)[0];
-      }
-      // プールが空なら補充して再検索
+      if (idx === -1) idx = pool.findIndex(item => !activeIds.has(item.id));
+      if (idx !== -1) return pool.splice(idx, 1)[0];
       if (fallbackPool.length > 0) {
         const fIdx = fallbackPool.findIndex(item => !activeIds.has(item.id));
         if (fIdx !== -1) return fallbackPool.splice(fIdx, 1)[0];
       }
       return pool.shift() || NEWS_ITEMS[0];
     };
-
-    const picked = wantLie
-      ? drawFromPool(hhLiePool, hhTruthPool)
-      : drawFromPool(hhTruthPool, hhLiePool);
-
-    // 直近12問はなるべく再出題しないように記録
+    const picked = wantLie ? drawFromPool(hhLiePool, hhTruthPool) : drawFromPool(hhTruthPool, hhLiePool);
     hhRecentIds.push(picked.id);
     if (hhRecentIds.length > 12) hhRecentIds.shift();
     refillHHPools();
-
     return picked;
   }
 
@@ -2287,7 +2302,7 @@
   }
 
   // =========================================================================
-  // 8. ミニゲーム2：フェイク・ディテクティブ（フォトリアル質感・被写界深度強化版）
+  // 8. ミニゲーム2：フェイク・ディテクティブ
   // =========================================================================
   const FD_CASES = [
     {
@@ -2324,7 +2339,6 @@
             </radialGradient>
           </defs>
           <rect width="320" height="176" fill="url(#skyReal1)"/>
-          <!-- 街並み・街路樹の背景（被写界深度ボケ） -->
           <g filter="url(#bokeh1)" opacity="0.82">
             <rect x="206" y="42" width="44" height="82" rx="3" fill="#e2e8f0"/>
             <rect x="256" y="56" width="52" height="68" rx="3" fill="#cbd5e1"/>
@@ -2336,18 +2350,14 @@
             <circle cx="238" cy="108" r="24" fill="#4ade80"/>
             <circle cx="278" cy="112" r="28" fill="#22c55e"/>
           </g>
-          <!-- 歩道・地面 -->
           <rect x="0" y="132" width="320" height="44" fill="#cbd5e1"/>
           <line x1="0" y1="132" x2="320" y2="132" stroke="#f8fafc" stroke-width="2"/>
-          <!-- クリーム色ニット＆人物 -->
           <path d="M114 176 C122 122, 148 112, 180 112 C212 112, 238 122, 246 176 Z" fill="url(#knitCream1)"/>
           <path d="M132 132 L124 176 M228 132 L236 176" stroke="#d6d3d1" stroke-width="1.5" opacity="0.6"/>
           <rect x="169" y="96" width="22" height="24" rx="8" fill="#e2ab84"/>
-          <!-- ロングヘア後ろ＆前髪 -->
           <path d="M144 58 C142 22, 218 22, 218 62 C222 96, 218 126, 208 148 L150 148 C142 122, 140 88, 144 58 Z" fill="#3b2316"/>
           <ellipse cx="180" cy="70" rx="25" ry="30" fill="url(#skinReal1)"/>
           <path d="M154 56 C158 32, 204 32, 206 58 C196 48, 184 56, 178 68 C172 54, 162 48, 154 56 Z" fill="#3b2316"/>
-          <!-- 笑顔の目・眉・頬・口元 -->
           <path d="M163 60 Q170 57 176 60" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round"/>
           <path d="M185 60 Q192 57 198 60" fill="none" stroke="#3b2316" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="170" cy="68" rx="4.2" ry="4.8" fill="#29150c"/>
@@ -2358,7 +2368,6 @@
           <ellipse cx="196" cy="76" rx="5.5" ry="2.8" fill="#fda4af" opacity="0.5"/>
           <path d="M180 69 L178.2 78 L182 79" fill="none" stroke="#9e5d3b" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M172 85 Q180 93 188 85" fill="none" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- 挙手した腕＆6本指の手（AIの違和感） -->
           <path d="M134 128 L96 92" stroke="url(#knitCream1)" stroke-width="22" stroke-linecap="round"/>
           <g transform="translate(64, 48)">
             <ellipse cx="28" cy="42" rx="17" ry="19" fill="url(#skinReal1)" stroke="#9e5d3b" stroke-width="1.1"/>
@@ -2403,25 +2412,20 @@
             </radialGradient>
           </defs>
           <rect width="320" height="176" fill="url(#sunsetReal2)"/>
-          <!-- 夕暮れの薄雲 -->
           <path d="M18 42 Q65 34 115 44 Q85 52 18 42 Z" fill="#fbcfe8" opacity="0.24"/>
           <path d="M175 30 Q235 22 295 32 Q255 40 175 30 Z" fill="#fed7aa" opacity="0.28"/>
           <circle cx="246" cy="58" r="62" fill="url(#sunGlow2)"/>
           <circle cx="246" cy="58" r="18" fill="#fefce8"/>
-          <!-- 遠景の山並み -->
           <path d="M0 116 Q75 88 155 112 T320 104 L320 144 L0 144 Z" fill="#1e1b4b" opacity="0.62"/>
-          <!-- レンガ駅舎 -->
           <rect x="46" y="66" width="228" height="78" fill="url(#brickReal2)" stroke="#290f04" stroke-width="2"/>
           <line x1="46" y1="82" x2="274" y2="82" stroke="#431407" stroke-width="1" opacity="0.5"/>
           <line x1="46" y1="104" x2="274" y2="104" stroke="#431407" stroke-width="1" opacity="0.5"/>
           <line x1="46" y1="126" x2="274" y2="126" stroke="#431407" stroke-width="1" opacity="0.5"/>
           <polygon points="38,66 160,24 282,66" fill="#090d16"/>
-          <!-- 時計塔 -->
           <rect x="134" y="32" width="52" height="44" rx="3" fill="#fef3c7" stroke="#451a03" stroke-width="2"/>
           <circle cx="160" cy="53" r="14" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/>
           <line x1="160" y1="53" x2="160" y2="43" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="160" y1="53" x2="169" y2="53" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- 窓枠（夕日を反射する暖色＋ガラス反射） -->
           <g fill="#fde68a" opacity="0.85">
             <rect x="68" y="86" width="26" height="34" rx="2"/>
             <rect x="108" y="86" width="26" height="34" rx="2"/>
@@ -2434,7 +2438,6 @@
             <polygon points="188,88 196,88 188,116"/>
             <polygon points="228,88 236,88 228,116"/>
           </g>
-          <!-- プラットホーム -->
           <rect x="0" y="144" width="320" height="32" fill="#1e293b"/>
           <line x1="0" y1="152" x2="320" y2="152" stroke="#facc15" stroke-width="2.5" stroke-dasharray="12 8"/>
           <rect x="0" y="164" width="320" height="12" fill="#090d16"/>
@@ -2467,17 +2470,13 @@
           </defs>
           <rect width="320" height="126" fill="url(#streetSky3)"/>
           <rect x="0" y="126" width="320" height="50" fill="url(#asphalt3)"/>
-          <!-- 歩道縁石とアスファルトの質感 -->
           <rect x="0" y="126" width="320" height="5" fill="#94a3b8"/>
           <line x1="25" y1="145" x2="95" y2="145" stroke="#94a3b8" stroke-width="1" opacity="0.35"/>
           <line x1="140" y1="158" x2="275" y2="158" stroke="#94a3b8" stroke-width="1" opacity="0.3"/>
-          <!-- 建物とゆがみのある看板 -->
           <path d="M18 128 L24 34 L146 28 L152 128 Z" fill="#e7e5e4" stroke="#78716c" stroke-width="1.5"/>
           <path d="M162 128 L166 42 L302 48 L298 128 Z" fill="#d6d3d1" stroke="#57534e" stroke-width="1.5"/>
-          <!-- 崩れた文字の看板 -->
           <path d="M36 62 L130 58 L128 84 L38 88 Z" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
           <path d="M46 75 Q54 66 62 76 T78 73 M88 70 L96 79 L105 68 L115 78" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- 通行人（後ろ姿＋接地影） -->
           <ellipse cx="212" cy="148" rx="16" ry="4.5" fill="#090d16" opacity="0.45"/>
           <circle cx="212" cy="94" r="13" fill="#e2b492" stroke="#7c2d12" stroke-width="1.2"/>
           <path d="M200 90 C202 76, 224 76, 224 92" fill="#1c1917"/>
@@ -2540,17 +2539,14 @@
             </radialGradient>
           </defs>
           <rect width="320" height="176" fill="url(#woodTable5)"/>
-          <!-- 木目ライン -->
           <line x1="0" y1="24" x2="320" y2="24" stroke="#451a03" stroke-width="1.2" opacity="0.45"/>
           <line x1="0" y1="54" x2="320" y2="54" stroke="#451a03" stroke-width="1" opacity="0.35"/>
           <line x1="0" y1="84" x2="320" y2="84" stroke="#451a03" stroke-width="1.4" opacity="0.4"/>
           <line x1="0" y1="118" x2="320" y2="118" stroke="#451a03" stroke-width="1.1" opacity="0.38"/>
           <line x1="0" y1="150" x2="320" y2="150" stroke="#451a03" stroke-width="1.3" opacity="0.45"/>
-          <!-- 皿の影とお皿 -->
           <ellipse cx="163" cy="96" rx="91" ry="57" fill="#090d16" opacity="0.38"/>
           <ellipse cx="160" cy="92" rx="90" ry="56" fill="url(#plateGrad5)" stroke="#94a3b8" stroke-width="2"/>
           <ellipse cx="160" cy="92" rx="68" ry="41" fill="#fffbeb" stroke="#e2e8f0" stroke-width="1.2"/>
-          <!-- トースト・目玉焼き・サラダ -->
           <rect x="108" y="66" width="44" height="36" rx="6" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
           <rect x="113" y="71" width="34" height="26" rx="4" fill="#fbbf24"/>
           <path d="M117 77 L142 77 M117 83 L140 83 M117 89 L142 89" stroke="#d97706" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
@@ -2561,10 +2557,8 @@
           <circle cx="139" cy="111" r="7.5" fill="#22c55e"/>
           <circle cx="150" cy="116" r="7.5" fill="#dc2626"/>
           <circle cx="148.5" cy="114" r="2" fill="#fca5a5" opacity="0.7"/>
-          <!-- 温かい湯気 -->
           <path d="M184 56 Q179 44 185 34" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.68"/>
           <path d="M196 58 Q201 46 195 36" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.68"/>
-          <!-- フォーク＆ナイフ -->
           <rect x="42" y="50" width="6" height="82" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
           <line x1="42" y1="50" x2="42" y2="62" stroke="#475569" stroke-width="1.5"/>
           <line x1="45" y1="50" x2="45" y2="62" stroke="#475569" stroke-width="1.5"/>
@@ -2599,17 +2593,14 @@
           </defs>
           <rect width="320" height="122" fill="url(#nightSky6)"/>
           <rect x="0" y="122" width="320" height="54" fill="url(#wetRoad6)"/>
-          <!-- 路地両脇のビル -->
           <rect x="0" y="18" width="92" height="106" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
           <rect x="228" y="24" width="92" height="100" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-          <!-- 窓明かり -->
           <g fill="#fde68a" opacity="0.65">
             <rect x="18" y="36" width="14" height="10" rx="1"/>
             <rect x="42" y="54" width="14" height="10" rx="1"/>
             <rect x="246" y="42" width="14" height="10" rx="1"/>
             <rect x="272" y="72" width="14" height="10" rx="1"/>
           </g>
-          <!-- 街灯と水たまり反射 -->
           <circle cx="160" cy="62" r="46" fill="url(#lampGlow6)"/>
           <circle cx="160" cy="62" r="6" fill="#fef9c3"/>
           <line x1="160" y1="68" x2="160" y2="122" stroke="#334155" stroke-width="3"/>
@@ -2646,14 +2637,11 @@
             <rect x="24" y="20" width="76" height="90" rx="8" fill="#93c5fd"/>
             <rect x="218" y="26" width="78" height="84" rx="8" fill="#fca5a5"/>
           </g>
-          <!-- 肩・シャツ -->
           <path d="M88 176 C96 124, 124 114, 160 114 C196 114, 224 124, 232 176 Z" fill="#1e3a8a"/>
           <path d="M144 116 L160 148 L176 116 Z" fill="#ffffff"/>
-          <!-- 顔・髪 -->
           <rect x="148" y="96" width="24" height="24" rx="8" fill="#d4936a"/>
           <path d="M126 54 C128 20, 192 20, 194 58 C196 86, 188 102, 172 105 L148 105 C130 100, 124 78, 126 54 Z" fill="#27272a"/>
           <ellipse cx="160" cy="68" rx="26" ry="31" fill="url(#skin7)"/>
-          <!-- 瞳の視線が微妙にズレたAI特徴 -->
           <ellipse cx="149" cy="66" rx="4.2" ry="4.8" fill="#18181b"/>
           <circle cx="147.5" cy="64.5" r="1.4" fill="#ffffff"/>
           <ellipse cx="171" cy="67" rx="4.2" ry="4.8" fill="#18181b"/>
