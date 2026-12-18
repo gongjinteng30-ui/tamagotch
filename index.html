@@ -413,8 +413,8 @@
               <span class="text-[9px] font-black text-amber-700">GP</span>
             </div>
             <div class="bg-white/90 px-2 py-0.5 rounded-full border border-sky-200 shadow-xs flex items-center gap-1.5 text-[9px] font-black text-slate-700">
-              <span>🦉論理:<strong id="stat-logic" class="text-blue-600">1</strong></span>
-              <span>🔍真贋:<strong id="stat-insight" class="text-rose-600">1</strong></span>
+              <span>🦉かしこさ:<strong id="stat-logic" class="text-blue-600">1</strong></span>
+              <span>🔍みぬく力:<strong id="stat-insight" class="text-rose-600">1</strong></span>
             </div>
           </div>
         </div>
@@ -815,7 +815,7 @@
           🎯 それはウソ！
         </span>
         <div class="bg-white/95 text-slate-900 text-[9px] font-black px-2 py-0.5 rounded-full shadow-xs">
-          ⬆ <span class="text-rose-600">論理力</span> <span class="text-blue-700">洞察力</span>
+          ⬆ <span class="text-rose-600">かしこさ</span> <span class="text-blue-700">みぬく力</span>
         </div>
       </div>
     </div>
@@ -939,7 +939,7 @@
         <button type="button" onclick="feedFood('cake')" class="w-full p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 flex items-center gap-3 text-left cursor-pointer">
           <span class="text-2xl">🍰</span>
           <div>
-            <div class="text-xs font-black text-slate-800">論理ケーキ（30 GP）</div>
+            <div class="text-xs font-black text-slate-800">かしこさケーキ（30 GP）</div>
             <div class="text-[10px] font-bold text-amber-700">おなか +40% / ごきげん +25% / 進化EXP +45</div>
           </div>
         </button>
@@ -1230,7 +1230,7 @@
     }
 
     // 1. メタぷるっち
-    if (charId === 'metapuruchi') {
+    else if (charId === 'metapuruchi') {
       bodySvg = `
         <defs>
           <linearGradient id="mpGrad_${uid}" x1="15%" y1="15%" x2="88%" y2="85%">
@@ -1651,7 +1651,7 @@
   const STUDY_CARDS = [
     { title: 'ハルシネーション（AIの幻覚）', tag: '超重要', text: 'AIが事実と違う情報や架空の法律・人物を「もっともらしい文章」で生成する現象。必ず検索や公的情報で確かめよう！' },
     { title: 'ディープフェイクの見分け方', tag: '画像・音声', text: 'AI画像は「指の本数・関節」「背景の歪み」「看板の文字崩れ」に違和感が現れやすく、AI音声は「息継ぎのなさ」がヒントになるよ。' },
-    { title: '5キャラ分岐進化のヒミツ', tag: '育成ルール', text: 'リテラシないっちは進化EXP100%でStage 2へ進化！「論理力」特化でジェミニっち、「真贋眼」特化でスパにゃっち、バランスよく育てるとチャメるっち、さらに育てるとマスター賢者クロウどっちへ進化するよ！' }
+    { title: '5キャラ分岐進化のヒミツ', tag: '育成ルール', text: 'リテラシないっちは進化EXP100%でStage 2へ進化！「かしこさ」特化でジェミニっち、「みぬく力」特化でスパにゃっち、バランスよく育てるとチャメるっち、さらに育てるとマスター賢者クロウどっちへ進化するよ！' }
   ];
 
   const defaultSave = {
@@ -1875,7 +1875,7 @@
       save.gp -= 30;
       save.care.hunger = Math.min(100, save.care.hunger + 40);
       save.care.happy = Math.min(100, save.care.happy + 25);
-      sayBubble('特製論理ケーキ！甘くて思考力がぐんぐん湧いてくるよ〜！');
+      sayBubble('特製かしこさケーキ！甘くて思考力がぐんぐん湧いてくるよ〜！');
       addExp(45);
     } else if (type === 'apple') {
       save.care.hunger = Math.min(100, save.care.hunger + 15);
@@ -2115,7 +2115,7 @@
     if (save.currentChar === 'metapuruchi') {
       evoHintText = save.canEvolve
         ? '✨ 進化可能！おへやの「✨ しんか！」ボタンを押そう！'
-        : '論理力特化でジェミニっち / 真贋眼特化でスパにゃっち / バランス育成でチャメるっちへ進化！';
+        : 'かしこさ特化でジェミニっち / みぬく力特化でスパにゃっち / バランス育成でチャメるっちへ進化！';
     } else if (save.currentChar !== 'kuroudouchi') {
       evoHintText = save.canEvolve
         ? '✨ マスター賢者へ進化可能！おへやの「✨ しんか！」ボタンを押そう！'
@@ -2134,8 +2134,8 @@
         <div class="flex-1 min-w-0">
           <div class="text-sm font-black text-slate-900">${curCh.name}</div>
           <div class="flex items-center gap-2 text-[10px] font-black mt-0.5">
-            <span class="text-blue-600">🦉 論理力: ${save.stats.logic}</span>
-            <span class="text-rose-600">🔍 真贋眼: ${save.stats.insight}</span>
+            <span class="text-blue-600">🦉 かしこさ: ${save.stats.logic}</span>
+            <span class="text-rose-600">🔍 みぬく力: ${save.stats.insight}</span>
           </div>
           <div class="mt-1.5">
             <div class="flex justify-between text-[9px] font-black text-slate-600 mb-0.5">
@@ -2452,7 +2452,7 @@
     document.getElementById('res-score').textContent = `${hhHits} / 5 撃破`;
     document.getElementById('res-gp').textContent = `+${gp} GP`;
     document.getElementById('res-exp').textContent = `+${exp} EXP`;
-    document.getElementById('res-stats').textContent = `🦉 論理力 +${logicUp}`;
+    document.getElementById('res-stats').textContent = `🦉 かしこさ +${logicUp}`;
 
     addExp(exp);
     showModal('modal-result');
@@ -2947,11 +2947,11 @@
 
     document.getElementById('res-emoji').textContent = fdScore >= 360 ? '🕵️‍♂️' : '🔍';
     document.getElementById('res-title').textContent = 'フェイク・ディテクティブ完了！';
-    document.getElementById('res-sub').textContent = 'スパにゃっち「キミの真贋眼、ピカピカに磨かれたにゃ！」';
+    document.getElementById('res-sub').textContent = 'スパにゃっち「キミのみぬく力、ピカピカに磨かれたにゃ！」';
     document.getElementById('res-score').textContent = `${fdScore} pts`;
     document.getElementById('res-gp').textContent = `+${gp} GP`;
     document.getElementById('res-exp').textContent = `+${exp} EXP`;
-    document.getElementById('res-stats').textContent = `🔍 真贋眼 +${insightUp}`;
+    document.getElementById('res-stats').textContent = `🔍 みぬく力 +${insightUp}`;
 
     addExp(exp);
     showModal('modal-result');
