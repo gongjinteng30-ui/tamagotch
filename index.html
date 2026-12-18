@@ -915,6 +915,44 @@
   <!-- ===================================================================== -->
   <!-- 6. モーダル群（ごはん / 新世代リセット / ミニゲーム結果 / 進化）       -->
   <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- 5.5 ミニゲーム3：プロンプトカメレオン                                   -->
+  <!-- ===================================================================== -->
+  <div id="game-pc" class="modal-overlay absolute inset-0 bg-gradient-to-b from-emerald-900 via-teal-900 to-slate-950 text-white z-50 flex-col">
+    <div class="bg-emerald-950/95 border-b-2 border-emerald-400 px-3 py-2 flex items-center justify-between shrink-0">
+      <button type="button" onclick="exitMiniGames()" class="bg-white/15 px-2.5 py-1 rounded-xl text-xs font-black cursor-pointer">✕ アーケードへ</button>
+      <div class="flex items-center gap-4">
+        <div class="text-center">
+          <div class="text-[9px] text-emerald-300 font-bold">STAGE</div>
+          <div id="pc-round" class="text-base font-black text-yellow-300 leading-none">1 / 4</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[9px] text-emerald-300 font-bold">SCORE</div>
+          <div id="pc-score" class="text-base font-black text-white leading-none">0</div>
+        </div>
+      </div>
+      <div id="pc-hearts" class="text-sm">❤️❤️❤️</div>
+    </div>
+
+    <div class="px-3 pt-2.5 pb-1 flex items-center gap-2.5 shrink-0">
+      <div id="pc-host" class="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-1 shrink-0 shadow-md"></div>
+      <div class="bg-white/95 text-slate-900 rounded-2xl p-2.5 flex-1 border-2 border-emerald-300 shadow-sm">
+        <div id="pc-mission" class="text-[10px] font-black text-emerald-700">お題 1</div>
+        <p id="pc-prompt-goal" class="text-xs font-extrabold leading-snug mt-0.5"></p>
+      </div>
+    </div>
+
+    <div id="pc-feedback" class="hidden mx-3 mt-1.5 bg-white text-slate-900 rounded-2xl px-3 py-2 border-2 border-amber-400 text-[11px] font-extrabold shadow-lg anim-pop shrink-0"></div>
+
+    <div class="flex-1 overflow-y-auto px-3 py-2.5 space-y-2 no-scrollbar">
+      <div id="pc-choices" class="space-y-2"></div>
+    </div>
+
+    <div class="bg-emerald-950/90 border-t border-emerald-500/40 px-3 py-2 text-[10px] font-bold text-emerald-200 text-center shrink-0">
+      💡 条件・対象・出力形式がはっきりしたプロンプトほど高スコア！
+    </div>
+  </div>
+
   <div id="modal-feed" class="modal-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-xs z-50 items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-[330px] p-4 border-4 border-orange-300 shadow-2xl anim-pop">
       <div class="flex items-center justify-between mb-2.5">
@@ -1829,12 +1867,13 @@
       id: 'prompt-chameleon',
       title: 'プロンプトカメレオン',
       charId: 'chameruchi',
-      playable: false,
+      playable: true,
       bgGradient: 'from-emerald-300 via-teal-400 to-cyan-600',
       decoSvg: `
         <rect x="10" y="12" width="24" height="24" rx="5" fill="#fef08a" opacity="0.9"/>
         <rect x="38" y="18" width="22" height="22" rx="5" fill="#bae6fd" opacity="0.9"/>
-      `
+      `,
+      onLaunch: () => startPromptChameleonGame()
     },
     {
       id: 'fact-tower',
@@ -3234,6 +3273,128 @@
     showModal('modal-result');
   }
 
+  // =========================================================================
+  // 8.5 ミニゲーム3：プロンプトカメレオン
+  // =========================================================================
+  const PC_STAGES = [
+    {
+      goal: '小学生に「AIのハルシネーション」をわかりやすく説明させたい！',
+      choices: [
+        { text: '「AIについて教えて」', score: 30, ok: false, tip: '範囲が広すぎて、説明の深さや対象が定まらないよ。' },
+        { text: '「小学3年生向けに、AIがウソをつく理由をたとえ話で3文以内で説明して」', score: 150, ok: true, tip: '対象・テーマ・文字数制限がバッチリ！チャメるっちが鮮やかに変身！' },
+        { text: '「ハルシネーション」', score: 10, ok: false, tip: '単語だけではAIが何をしてほしいか分からないよ。' }
+      ]
+    },
+    {
+      goal: '旅行プランを「予算・日数・移動手段」つきで整理させたい！',
+      choices: [
+        { text: '「京都旅行のおすすめ」', score: 40, ok: false, tip: '条件が足りず、情報が散らかりやすいプロンプトだよ。' },
+        { text: '「1泊2日・予算2万円・電車移動で、雨でも楽しめる京都モデルコースを表で出して」', score: 150, ok: true, tip: '制約条件と出力形式（表）が明確でパーフェクト！' },
+        { text: '「なんかいい感じにして」', score: 15, ok: false, tip: '「いい感じ」は主観すぎてAIの解釈がブレるよ。' }
+      ]
+    },
+    {
+      goal: 'SNS投稿の誤情報を防ぐため、根拠の確認手順を作らせたい！',
+      choices: [
+        { text: '「このニュース本当？確認する3つのステップを箇条書きで教えて」', score: 150, ok: true, tip: '検証の観点が具体的！ファクトチェックに強い指示だね。' },
+        { text: '「絶対本当だと言って」', score: 0, ok: false, tip: 'AIに迎合させると誤情報を見抜きにくくなるよ！' },
+        { text: '「短くして」', score: 25, ok: false, tip: '元の情報や検証の指示が抜けてしまっているよ。' }
+      ]
+    },
+    {
+      goal: '英語の自己紹介文を、自分のレベルに合わせて直させたい！',
+      choices: [
+        { text: '「翻訳して」', score: 20, ok: false, tip: '翻訳元やトーンが指定されていないよ。' },
+        { text: '「中学英語レベルで自然な自己紹介を作り、日本語訳と単語メモも付けて」', score: 150, ok: true, tip: 'レベル指定＋補足メモの指定で学習効率アップ！' },
+        { text: '「全部英語で長文にして」', score: 50, ok: false, tip: '目的に合っているか確認しよう。' }
+      ]
+    }
+  ];
+
+  let pcIdx = 0, pcScore = 0, pcLives = 3, pcBusy = false;
+
+  function startPromptChameleonGame() {
+    sfxHappy();
+    hideModal('arcade-screen');
+    showModal('game-pc');
+    document.getElementById('pc-host').innerHTML = getCharacterSVG('chameruchi', 'happy');
+    pcIdx = 0; pcScore = 0; pcLives = 3; pcBusy = false;
+    document.getElementById('pc-feedback').classList.add('hidden');
+    renderPCStage();
+  }
+
+  function renderPCStage() {
+    const st = PC_STAGES[pcIdx];
+    document.getElementById('pc-round').textContent = `${pcIdx + 1} / ${PC_STAGES.length}`;
+    document.getElementById('pc-score').textContent = pcScore;
+    document.getElementById('pc-hearts').textContent = '❤️'.repeat(Math.max(0, pcLives)) + '🤍'.repeat(Math.max(0, 3 - pcLives));
+    document.getElementById('pc-mission').textContent = `お題 ${pcIdx + 1}`;
+    document.getElementById('pc-prompt-goal').textContent = st.goal;
+
+    document.getElementById('pc-choices').innerHTML = st.choices.map((ch, i) => `
+      <button type="button" onclick="selectChameleonPrompt(${i})" class="w-full text-left bg-white text-slate-900 hover:bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 shadow-md active:scale-[0.98] transition cursor-pointer">
+        <div class="text-[10px] font-black text-emerald-700 mb-0.5">案 ${i + 1}</div>
+        <div class="text-xs font-extrabold leading-snug">${ch.text}</div>
+      </button>
+    `).join('');
+  }
+
+  function selectChameleonPrompt(choiceIdx) {
+    if (pcBusy) return;
+    pcBusy = true;
+    const st = PC_STAGES[pcIdx];
+    const ch = st.choices[choiceIdx];
+    const fb = document.getElementById('pc-feedback');
+
+    pcScore += ch.score;
+    if (ch.ok) {
+      sfxHappy();
+      document.getElementById('pc-host').innerHTML = getCharacterSVG('chameruchi', 'happy');
+      fb.style.borderColor = '#10b981';
+      fb.textContent = `🦎 ナイスプロンプト！+${ch.score}pt — ${ch.tip}`;
+    } else {
+      sfxWrong();
+      pcLives = Math.max(1, pcLives - 1);
+      fb.style.borderColor = '#f59e0b';
+      fb.textContent = `🎨 もうひと工夫！+${ch.score}pt — ${ch.tip}`;
+    }
+    fb.classList.remove('hidden');
+    document.getElementById('pc-score').textContent = pcScore;
+
+    setTimeout(() => {
+      fb.classList.add('hidden');
+      pcIdx++;
+      pcBusy = false;
+      if (pcIdx >= PC_STAGES.length) {
+        finishPC();
+      } else {
+        renderPCStage();
+      }
+    }, 1500);
+  }
+
+  function finishPC() {
+    stopGames();
+    const gp = Math.max(70, Math.round(pcScore * 0.45));
+    const exp = Math.max(35, Math.round(pcScore * 0.18));
+    const logicUp = pcScore >= 450 ? 2 : 1;
+    const insightUp = pcScore >= 450 ? 2 : 1;
+    save.gp += gp;
+    save.stats.logic += logicUp;
+    save.stats.insight += insightUp;
+
+    document.getElementById('res-emoji').textContent = pcScore >= 450 ? '🦎' : '✨';
+    document.getElementById('res-title').textContent = 'プロンプトカメレオン完了！';
+    document.getElementById('res-sub').textContent = 'チャメるっち「伝え方を変えるだけで、AIの答えはここまで変わるんだね！」';
+    document.getElementById('res-score').textContent = `${pcScore} pts`;
+    document.getElementById('res-gp').textContent = `+${gp} GP`;
+    document.getElementById('res-exp').textContent = `+${exp} EXP`;
+    document.getElementById('res-stats').textContent = `🦉 かしこさ +${logicUp} / 🔍 みぬく力 +${insightUp}`;
+
+    addExp(exp);
+    showModal('modal-result');
+  }
+
   function stopGames() {
     clearInterval(hhTimer);
     clearInterval(hhSpawner);
@@ -3246,6 +3407,7 @@
     stopGames();
     hideModal('game-hh');
     hideModal('game-fd');
+    hideModal('game-pc');
     openArcade();
   }
 
@@ -3254,6 +3416,7 @@
     hideModal('modal-result');
     hideModal('game-hh');
     hideModal('game-fd');
+    hideModal('game-pc');
     hideModal('arcade-screen');
     updateHUD();
   }
