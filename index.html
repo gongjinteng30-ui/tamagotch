@@ -1070,23 +1070,36 @@
         'かしこさ・みぬく力・お世話のバランスで、Stage 2の4体のどれかに進化するんだって！'
       ]
     },
+    antennachi: {
+      id: 'antennachi',
+      name: 'アンテナっち',
+      stageLabel: 'Stage 2',
+      specialty: '📡 じょうほうキャッチ（進化途中）',
+      hint: 'リテラシないっちを育てると、まずはみんな「アンテナっち」に進化するよ！',
+      desc: 'ぴょこんと生えた光るアンテナで、いろんなAIの情報をキャッチできるようになった姿！これからの遊び方で、さまざまなAIたまごっちに進化するよ。',
+      lines: [
+        'ピピッ！ボクはアンテナっち！いろんなAIの電波をキャッチしてるよ！',
+        'かしこさ・みぬく力・バランスしだいで、いろんなAIの姿に進化するんだって！',
+        '右下の「AIゲーム」で遊んで、きみだけのStage 3へ進化させよう！'
+      ]
+    },
     metapuruchi: {
       id: 'metapuruchi',
       name: 'メタぷるっち',
-      stageLabel: 'Stage 2',
+      stageLabel: 'Stage 3',
       specialty: '∞ バランス育成',
-      hint: 'バランスよく育てると出会えるStage 2のAIたまごっち。',
+      hint: 'アンテナっちをバランスよく育てると進化するAIたまごっち。',
       desc: '水色〜紫のぷっくり頭巾と4つの浮遊アンテナ玉が特徴！お腹の青い「∞」マークでAIリテラシーをぐんぐん吸収するよ。',
       lines: [
-        '？ ぽわ〜ん…ぼくリテラシないっち！右下の「AIゲーム」で一緒に遊ぼうね！',
+        'ぷるるん！ボクはメタぷるっち！いろんな情報をバランスよく学んでるよ！',
         'なでてくれてありがとう！ごきげんがアップしたよ〜！',
-        '進化EXPを100%まで貯めると、マスター賢者クロウどっちへ進化できるよ！'
+        '図鑑の他のStage 3キャラも、タマゴから育て直して見つけてみてね！'
       ]
     },
     chameruchi: {
       id: 'chameruchi',
       name: 'チャメるっち',
-      stageLabel: 'Stage 2',
+      stageLabel: 'Stage 3',
       specialty: '🦎 万能対話・プロンプトカメレオン',
       hint: '「かしこさ」と「みぬく力」をバランスよく育てると進化する器用なカメレオン！',
       desc: '黒いマントと光る水色タブレットを使いこなすカメレオンのAIたまごっち！状況に合わせて色や言葉遣いを自在に変えられるよ！',
@@ -1099,7 +1112,7 @@
     geminichi: {
       id: 'geminichi',
       name: 'ジェミニっち',
-      stageLabel: 'Stage 2',
+      stageLabel: 'Stage 3',
       specialty: '✨ かしこさ・ハルシネーションハンター',
       hint: 'ハルシネーションハンターで「かしこさ」を特化して高めると進化するかも…？',
       desc: 'おでこの4色スターと虹色リング、青と赤のアンテナを持つAIロボ！ハルシネーションハンターで嘘ニュースを撃ち落とすよ！',
@@ -1112,7 +1125,7 @@
     spanyachi: {
       id: 'spanyachi',
       name: 'スパにゃっち',
-      stageLabel: 'Stage 2',
+      stageLabel: 'Stage 3',
       specialty: '🔍 みぬく力・フェイク探偵',
       hint: 'フェイク・ディテクティブで「みぬく力」を特化して高めると進化するかも…？',
       desc: 'キラキラ4点星の瞳と星型ブローチの黄色マント、虫眼鏡を持つ黒猫名探偵！ディープフェイクの違和感も逃さないにゃ！',
@@ -1125,7 +1138,7 @@
     kuroudouchi: {
       id: 'kuroudouchi',
       name: 'クロウどっち',
-      stageLabel: 'Stage 3 Master',
+      stageLabel: 'Stage 3',
       specialty: '🦉 マスター賢者（かしこさ×みぬく力）',
       hint: 'Stage 2のキャラクターをさらに育て上げると到達する究極の知恵の賢者！',
       desc: '黄色いタッセル付き角帽と丸メガネ、アスタリスク模様の本を持った物知りフクロウ。あらゆるAIの罠を見抜くマスター賢者！',
@@ -1226,6 +1239,49 @@
         <text x="169" y="96" fill="#fb7185" stroke="#1B1836" stroke-width="1.8" font-size="18" font-weight="900" transform="rotate(18 169 96)">?</text>
         <polygon points="28,144 31.5,152.5 40,156 31.5,159.5 28,168 24.5,159.5 16,156 24.5,152.5" fill="#fef08a" stroke="#1B1836" stroke-width="2.2" stroke-linejoin="round"/>
         <polygon points="170,136 172.5,142 178,144.5 172.5,147 170,153 167.5,147 162,144.5 167.5,142" fill="#fde68a" stroke="#1B1836" stroke-width="2" stroke-linejoin="round"/>
+      `;
+    }
+
+    // 0.5 アンテナっち（Stage 2：みんな通る中間形態）
+    else if (charId === 'antennachi') {
+      bodySvg = `
+        <defs>
+          <radialGradient id="anBody_${uid}" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="58%" stop-color="#7dd3fc"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </radialGradient>
+        </defs>
+        <line x1="100" y1="62" x2="100" y2="26" stroke="#1B1836" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="100" cy="22" r="12" fill="#facc15" stroke="#1B1836" stroke-width="5"/>
+        <circle cx="96" cy="18" r="3" fill="#ffffff" opacity="0.9"/>
+        <path d="M80 18 Q72 28 80 38" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M120 18 Q128 28 120 38" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="78" cy="168" rx="13" ry="8" fill="#0284c7" stroke="#1B1836" stroke-width="5"/>
+        <ellipse cx="122" cy="168" rx="13" ry="8" fill="#0284c7" stroke="#1B1836" stroke-width="5"/>
+        <path d="M48 118 C32 118, 32 138, 50 136" fill="#7dd3fc" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+        <path d="M152 118 C168 118, 168 138, 150 136" fill="#7dd3fc" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="116" rx="58" ry="54" fill="url(#anBody_${uid})" stroke="#1B1836" stroke-width="6"/>
+        <ellipse cx="100" cy="122" rx="44" ry="38" fill="#f0f9ff"/>
+        ${isSleeping ? `
+          <path d="M68 114 Q77 122 86 114" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M114 114 Q123 122 132 114" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="100" cy="130" r="4.5" fill="#fb7185" stroke="#1B1836" stroke-width="2.5"/>
+        ` : isHappy ? `
+          <path d="M68 114 Q77 102 86 114" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M114 114 Q123 102 132 114" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="62" cy="124" rx="8" ry="4.5" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="138" cy="124" rx="8" ry="4.5" fill="#fda4af" opacity="0.85"/>
+          <path d="M88 124 Q100 138 112 124 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.5" stroke-linejoin="round"/>
+        ` : `
+          <ellipse cx="77" cy="112" rx="7.5" ry="9.5" fill="#1B1836"/>
+          <circle cx="74.5" cy="108.5" r="2.6" fill="#ffffff"/>
+          <ellipse cx="123" cy="112" rx="7.5" ry="9.5" fill="#1B1836"/>
+          <circle cx="120.5" cy="108.5" r="2.6" fill="#ffffff"/>
+          <ellipse cx="62" cy="124" rx="8" ry="4.5" fill="#fda4af" opacity="0.72"/>
+          <ellipse cx="138" cy="124" rx="8" ry="4.5" fill="#fda4af" opacity="0.72"/>
+          <path d="M90 124 Q100 135 110 124" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round"/>
+        `}
       `;
     }
 
@@ -1651,7 +1707,7 @@
   const STUDY_CARDS = [
     { title: 'ハルシネーション（AIの幻覚）', tag: '超重要', text: 'AIが事実と違う情報や架空の法律・人物を「もっともらしい文章」で生成する現象。必ず検索や公的情報で確かめよう！' },
     { title: 'ディープフェイクの見分け方', tag: '画像・音声', text: 'AI画像は「指の本数・関節」「背景の歪み」「看板の文字崩れ」に違和感が現れやすく、AI音声は「息継ぎのなさ」がヒントになるよ。' },
-    { title: '5キャラ分岐進化のヒミツ', tag: '育成ルール', text: 'リテラシないっちは進化EXP100%でStage 2へ進化！「かしこさ」特化でジェミニっち、「みぬく力」特化でスパにゃっち、バランスよく育てるとチャメるっち、さらに育てるとマスター賢者クロウどっちへ進化するよ！' }
+    { title: '3段階しんかのヒミツ', tag: '育成ルール', text: 'Stage 1「リテラシないっち」→ Stage 2「アンテナっち」→ Stage 3は遊び方で分岐！「かしこさ」特化でジェミニっち、「みぬく力」特化でスパにゃっち、バランスよく育てるとメタぷるっち・チャメるっち・クロウどっちなどに進化するよ！' }
   ];
 
   const defaultSave = {
@@ -1684,7 +1740,7 @@
   }
 
   function canStillEvolve() {
-    return save.currentChar !== 'kuroudouchi';
+    return save.currentChar === 'literashinaichi' || save.currentChar === 'antennachi';
   }
 
   function updateHUD() {
@@ -1810,18 +1866,20 @@
     let nextChar = 'chameruchi';
 
     if (save.currentChar === 'literashinaichi') {
+      nextChar = 'antennachi';
+    } else if (save.currentChar === 'antennachi') {
       const diff = logic - insight;
       if (diff >= 3) {
         nextChar = 'geminichi';
       } else if (diff <= -3) {
         nextChar = 'spanyachi';
-      } else if (Math.abs(diff) <= 1 && (logic + insight) >= 6) {
+      } else if (logic >= 4 && insight >= 4) {
+        nextChar = 'kuroudouchi';
+      } else if (Math.abs(diff) <= 1 && (logic + insight) >= 5) {
         nextChar = 'chameruchi';
       } else {
         nextChar = 'metapuruchi';
       }
-    } else {
-      nextChar = 'kuroudouchi';
     }
 
     save.currentChar = nextChar;
@@ -2112,16 +2170,16 @@
     const curCh = CHARACTERS[save.currentChar] || CHARACTERS.metapuruchi;
     const evoPct = Math.min(100, Math.round(save.evoExp));
     let evoHintText = '次の進化先を探そう！';
-    if (save.currentChar === 'metapuruchi') {
+    if (save.currentChar === 'literashinaichi') {
       evoHintText = save.canEvolve
-        ? '✨ 進化可能！おへやの「✨ しんか！」ボタンを押そう！'
-        : 'かしこさ特化でジェミニっち / みぬく力特化でスパにゃっち / バランス育成でチャメるっちへ進化！';
-    } else if (save.currentChar !== 'kuroudouchi') {
+        ? '✨ 進化可能！おへやの「✨ しんか！」ボタンでアンテナっちへ進化しよう！'
+        : 'お世話やAIゲームで進化EXPを100%にすると、Stage 2「アンテナっち」に進化するよ！';
+    } else if (save.currentChar === 'antennachi') {
       evoHintText = save.canEvolve
-        ? '✨ マスター賢者へ進化可能！おへやの「✨ しんか！」ボタンを押そう！'
-        : '進化EXPを100%まで貯めると、マスター賢者「クロウどっち」へ進化できるよ！';
+        ? '✨ Stage 3へ進化可能！おへやの「✨ しんか！」ボタンを押そう！'
+        : 'かしこさ特化でジェミニっち / みぬく力特化でスパにゃっち / バランス育成でメタぷるっち・チャメるっち・クロウどっちへ進化！';
     } else {
-      evoHintText = '👑 最高ランクのマスター賢者に到達済み！';
+      evoHintText = '👑 Stage 3に到達済み！別の進化先もタマゴから育ててみよう！';
     }
 
     document.getElementById('dex-partner-status').innerHTML = `
