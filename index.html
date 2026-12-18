@@ -1700,34 +1700,76 @@
     // 5.2 パプっち（Perplexity：探偵ペンギン）
     else if (charId === 'papuchi') {
       bodySvg = `
-        <ellipse cx="78" cy="170" rx="14" ry="8" fill="#facc15" stroke="#1B1836" stroke-width="5"/>
-        <ellipse cx="122" cy="170" rx="14" ry="8" fill="#facc15" stroke="#1B1836" stroke-width="5"/>
-        <path d="M46 116 C28 118, 28 142, 50 144" fill="#334155" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M154 116 C172 118, 172 142, 150 144" fill="#334155" stroke="#1B1836" stroke-width="5.5" stroke-linecap="round"/>
-        <ellipse cx="100" cy="116" rx="56" ry="56" fill="#334155" stroke="#1B1836" stroke-width="6"/>
-        <ellipse cx="100" cy="124" rx="42" ry="42" fill="#ffffff"/>
-        <g transform="translate(100, 144)" stroke="#14b8a6" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="0" y1="-12" x2="0" y2="12"/>
-          <polygon points="-10,-6 0,-12 10,-6 10,6 0,12 -10,6"/>
-          <line x1="-10" y1="0" x2="10" y2="0"/>
+        <defs>
+          <linearGradient id="ppBody_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="55%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="ppBelly_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e2e8f0"/>
+          </linearGradient>
+          <linearGradient id="ppBeak_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fcd34d"/>
+            <stop offset="100%" stop-color="#f97316"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="100" cy="182" rx="46" ry="8" fill="rgba(15,23,42,0.18)"/>
+        <!-- ペンギンのみずかき足 -->
+        <path d="M62 170 C54 176, 56 183, 66 181 C72 183, 78 183, 84 180 C90 181, 93 174, 86 168 Z"
+              fill="#f59e0b" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M138 170 C146 176, 144 183, 134 181 C128 183, 122 183, 116 180 C110 181, 107 174, 114 168 Z"
+              fill="#f59e0b" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- 後ろしっぽ（小さなペンギン尾羽） -->
+        <path d="M132 152 L152 162 L138 168 Z" fill="#1e293b" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <!-- 左翼・右翼（シャープなフリッパー） -->
+        <path d="M52 104 C28 118, 22 146, 38 158 C48 160, 56 146, 62 128 Z"
+              fill="url(#ppBody_${uid})" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M148 104 C172 118, 178 146, 162 158 C152 160, 144 146, 138 128 Z"
+              fill="url(#ppBody_${uid})" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+        <!-- 胴体（ペンギンらしい洋梨フォルム） -->
+        <path d="M100 44 C64 44, 48 76, 48 116 C48 152, 66 174, 100 174 C134 174, 152 152, 152 116 C152 76, 136 44, 100 44 Z"
+              fill="url(#ppBody_${uid})" stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- ペンギン特有の白い顔〜お腹パッチ（ハート型） -->
+        <path d="M100 84 C88 64, 60 66, 58 96 C56 112, 64 118, 62 132 C60 156, 76 170, 100 170 C124 170, 140 156, 138 132 C136 118, 144 112, 142 96 C140 66, 112 64, 100 84 Z"
+              fill="url(#ppBelly_${uid})"/>
+        <!-- 頭頂ハイライト -->
+        <ellipse cx="82" cy="56" rx="14" ry="5.5" transform="rotate(-14 82 56)" fill="rgba(255,255,255,0.28)"/>
+        <!-- 探偵鹿撃ち帽（ディアストーカー） -->
+        <path d="M60 62 C64 32, 136 32, 140 62 Z" fill="#b48155" stroke="#1B1836" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M76 38 Q100 54 124 38" fill="none" stroke="#7c4d25" stroke-width="3.5"/>
+        <ellipse cx="100" cy="62" rx="44" ry="8" fill="#9a6b42" stroke="#1B1836" stroke-width="4.5"/>
+        <!-- ほっぺ（ふんわりピンク） -->
+        <ellipse cx="68" cy="106" rx="8" ry="4.5" fill="#fda4af" opacity="0.72"/>
+        <ellipse cx="132" cy="106" rx="8" ry="4.5" fill="#fda4af" opacity="0.72"/>
+        <!-- お腹の結晶マーク -->
+        <g transform="translate(100, 144)" stroke="#14b8a6" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="0" y1="-13" x2="0" y2="13"/>
+          <polygon points="-11,-6.5 0,-13 11,-6.5 11,6.5 0,13 -11,6.5"/>
+          <line x1="-11" y1="0" x2="11" y2="0"/>
         </g>
-        <path d="M62 66 C66 36, 134 36, 138 66 Z" fill="#b48155" stroke="#1B1836" stroke-width="5.2" stroke-linejoin="round"/>
-        <ellipse cx="100" cy="66" rx="42" ry="8" fill="#9a6b42" stroke="#1B1836" stroke-width="4.5"/>
+        <!-- 目 -->
         ${isSleeping ? `
-          <path d="M70 100 Q78 107 86 100" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M114 100 Q122 107 130 100" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M70 96 Q78 104 86 96" fill="none" stroke="#1e293b" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M114 96 Q122 104 130 96" fill="none" stroke="#1e293b" stroke-width="4.8" stroke-linecap="round"/>
         ` : `
-          <ellipse cx="78" cy="100" rx="7.2" ry="9" fill="#1B1836"/>
-          <circle cx="75.5" cy="96.5" r="2.5" fill="#ffffff"/>
-          <ellipse cx="122" cy="100" rx="7.2" ry="9" fill="#1B1836"/>
-          <circle cx="119.5" cy="96.5" r="2.5" fill="#ffffff"/>
+          <circle cx="78" cy="95" r="9.5" fill="#1e293b"/>
+          <circle cx="75" cy="91.5" r="3.4" fill="#ffffff"/>
+          <circle cx="81" cy="98.5" r="1.6" fill="#ffffff"/>
+          <circle cx="122" cy="95" r="9.5" fill="#1e293b"/>
+          <circle cx="119" cy="91.5" r="3.4" fill="#ffffff"/>
+          <circle cx="125" cy="98.5" r="1.6" fill="#ffffff"/>
         `}
-        <ellipse cx="100" cy="106" rx="8.5" ry="6" fill="#facc15" stroke="#1B1836" stroke-width="3.8"/>
-        <g transform="translate(46, 108)">
-          <line x1="8" y1="14" x2="18" y2="34" stroke="#1B1836" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="0" cy="0" r="20" fill="#cbd5e1" stroke="#1B1836" stroke-width="5"/>
-          <circle cx="0" cy="0" r="14" fill="#bae6fd" stroke="#1B1836" stroke-width="3"/>
-          <ellipse cx="-5" cy="-5" rx="4" ry="2.2" transform="rotate(-30 -5 -5)" fill="#ffffff" opacity="0.9"/>
+        <!-- ペンギンの立体くちばし -->
+        <path d="M89 101 Q100 94 111 101 L100 116 Z" fill="url(#ppBeak_${uid})" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M92 103 Q100 108 108 103" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 虫眼鏡（左手に持つ） -->
+        <g transform="translate(46, 114)">
+          <line x1="8" y1="14" x2="20" y2="34" stroke="#1B1836" stroke-width="8.5" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="21" fill="#cbd5e1" stroke="#1B1836" stroke-width="5"/>
+          <circle cx="0" cy="0" r="15" fill="#bae6fd" stroke="#1B1836" stroke-width="3"/>
+          <ellipse cx="-5" cy="-5" rx="4.5" ry="2.5" transform="rotate(-30 -5 -5)" fill="#ffffff" opacity="0.9"/>
         </g>
       `;
     }
@@ -1735,81 +1777,185 @@
     // 5.3 グロっち（Grok：アライグマ）
     else if (charId === 'gurochi') {
       bodySvg = `
-        <path d="M138 156 C172 158, 184 128, 166 116 C152 106, 138 128, 132 140 Z" fill="#64748b" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <path d="M148 148 L156 122 M162 142 L168 120" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
-        <polygon points="56,74 52,32 88,58" fill="#64748b" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <polygon points="144,74 148,32 112,58" fill="#64748b" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <ellipse cx="78" cy="170" rx="13" ry="8" fill="#334155" stroke="#1B1836" stroke-width="5"/>
-        <ellipse cx="122" cy="170" rx="13" ry="8" fill="#334155" stroke="#1B1836" stroke-width="5"/>
-        <path d="M46 114 C30 110, 30 132, 50 134" fill="#475569" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
-        <path d="M154 114 C170 110, 170 132, 150 134" fill="#475569" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="100" cy="116" rx="58" ry="52" fill="#64748b" stroke="#1B1836" stroke-width="6"/>
-        <ellipse cx="100" cy="144" rx="34" ry="24" fill="#f1f5f9"/>
-        <path d="M62 88 C62 72, 138 72, 138 88 C144 108, 128 118, 100 106 C72 118, 56 108, 62 88 Z" fill="#1e293b"/>
-        <text x="100" y="152" text-anchor="middle" fill="#1B1836" font-size="22" font-weight="900">X</text>
+        <defs>
+          <linearGradient id="grFur_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="55%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="100" cy="182" rx="46" ry="8" fill="rgba(15,23,42,0.18)"/>
+        <!-- アライグマのしましまフサフサしっぽ -->
+        <path d="M134 150 C176 158, 192 122, 174 102 C158 86, 140 112, 130 132 Z"
+              fill="url(#grFur_${uid})" stroke="#1e293b" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M144 148 L158 112 M156 144 L170 108 M168 134 L178 106"
+              stroke="#1e293b" stroke-width="6.5" stroke-linecap="round"/>
+        <!-- アライグマの丸耳（外・内） -->
+        <circle cx="60" cy="58" r="21" fill="url(#grFur_${uid})" stroke="#1e293b" stroke-width="5.5"/>
+        <circle cx="60" cy="58" r="12" fill="#f1f5f9"/>
+        <circle cx="60" cy="58" r="6" fill="#fda4af" opacity="0.7"/>
+        <circle cx="140" cy="58" r="21" fill="url(#grFur_${uid})" stroke="#1e293b" stroke-width="5.5"/>
+        <circle cx="140" cy="58" r="12" fill="#f1f5f9"/>
+        <circle cx="140" cy="58" r="6" fill="#fda4af" opacity="0.7"/>
+        <!-- 足 -->
+        <ellipse cx="78" cy="172" rx="14" ry="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="4.5"/>
+        <ellipse cx="122" cy="172" rx="14" ry="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="4.5"/>
+        <!-- 手（黒いグローブ風アライグマの前足） -->
+        <path d="M46 116 C28 112, 26 134, 48 136" fill="#1e293b" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M154 116 C172 112, 174 134, 152 136" fill="#1e293b" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+        <!-- 胴体＆顔（ふっくら輪郭） -->
+        <ellipse cx="100" cy="116" rx="58" ry="54" fill="url(#grFur_${uid})" stroke="#1e293b" stroke-width="6"/>
+        <!-- 頭頂のダークグレー模様 -->
+        <path d="M88 64 L100 84 L112 64 Z" fill="#1e293b"/>
+        <!-- 白いほっぺ＆口元 -->
+        <ellipse cx="64" cy="112" rx="18" ry="14" fill="#f8fafc"/>
+        <ellipse cx="136" cy="112" rx="18" ry="14" fill="#f8fafc"/>
+        <ellipse cx="100" cy="144" rx="34" ry="26" fill="#f8fafc"/>
+        <!-- アライグマ特有のアイマスク（目の周り） -->
+        <path d="M54 90 C54 70, 92 72, 100 94 C108 72, 146 70, 146 90 C148 112, 118 116, 100 104 C82 116, 52 112, 54 90 Z"
+              fill="#1e293b"/>
+        <!-- お腹のXマーク -->
+        <text x="100" y="156" text-anchor="middle" fill="#1e293b" font-size="24" font-weight="900">X</text>
+        <!-- 目 -->
         ${isSleeping ? `
-          <path d="M70 96 Q78 103 86 96" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-          <path d="M114 96 Q122 103 130 96" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M68 94 Q77 101 86 94" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M114 94 Q123 101 132 94" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
         ` : `
-          <path d="M70 90 L82 96 L70 102" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M130 90 L118 96 L130 102" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 88 L82 94 L68 100" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M132 88 L118 94 L132 100" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
         `}
-        <path d="M92 108 Q100 120 108 108 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.2" stroke-linejoin="round"/>
-        <polygon points="164,58 174,46 178,52 168,62" fill="#facc15" stroke="#1B1836" stroke-width="2.5"/>
-        <polygon points="172,72 184,66 186,73 174,77" fill="#facc15" stroke="#1B1836" stroke-width="2.5"/>
+        <!-- マズル＆黒い鼻＋口 -->
+        <ellipse cx="100" cy="109" rx="16" ry="10" fill="#ffffff"/>
+        <ellipse cx="100" cy="105" rx="6.5" ry="4.5" fill="#0f172a"/>
+        <circle cx="98" cy="103.5" r="1.5" fill="#ffffff"/>
+        <path d="M93 113 Q100 119 107 113" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <!-- ヒゲ -->
+        <path d="M52 108 L40 104 M52 115 L39 116" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M148 108 L160 104 M148 115 L161 116" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- 元気スパーク -->
+        <polygon points="164,56 174,44 178,50 168,60" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="172,70 184,64 186,71 174,75" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
       `;
     }
 
     // 5.4 シークっち（DeepSeek：青いドラゴン）
     else if (charId === 'seekuchi') {
       bodySvg = `
-        <path d="M136 154 C166 168, 184 148, 182 126 L168 122 C168 140, 154 148, 132 140 Z" fill="#60a5fa" stroke="#1B1836" stroke-width="5.2" stroke-linejoin="round"/>
-        <path d="M78 52 C70 28, 86 24, 90 48" fill="#bfdbfe" stroke="#1B1836" stroke-width="4.8" stroke-linecap="round"/>
-        <path d="M122 52 C130 28, 114 24, 110 48" fill="#bfdbfe" stroke="#1B1836" stroke-width="4.8" stroke-linecap="round"/>
-        <path d="M46 88 C26 78, 28 104, 48 108" fill="#93c5fd" stroke="#1B1836" stroke-width="4.8" stroke-linejoin="round"/>
-        <path d="M154 88 C174 78, 172 104, 152 108" fill="#93c5fd" stroke="#1B1836" stroke-width="4.8" stroke-linejoin="round"/>
-        <ellipse cx="78" cy="170" rx="13" ry="8" fill="#dbeafe" stroke="#1B1836" stroke-width="5"/>
-        <ellipse cx="122" cy="170" rx="13" ry="8" fill="#dbeafe" stroke="#1B1836" stroke-width="5"/>
-        <ellipse cx="100" cy="116" rx="56" ry="54" fill="#60a5fa" stroke="#1B1836" stroke-width="6"/>
-        <ellipse cx="100" cy="126" rx="40" ry="38" fill="#ffffff"/>
-        <path d="M88 146 C88 136, 108 136, 112 146 C116 140, 120 142, 118 148 C112 156, 88 156, 88 146 Z" fill="#2563eb"/>
+        <defs>
+          <linearGradient id="skBody_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#93c5fd"/>
+            <stop offset="50%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+          <linearGradient id="skWing_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="100" cy="182" rx="46" ry="8" fill="rgba(29,78,216,0.18)"/>
+        <!-- ドラゴンの長い尾＋先端のひれ -->
+        <path d="M132 152 C170 168, 190 144, 184 118 L170 118 C170 138, 154 148, 130 138 Z"
+              fill="url(#skBody_${uid})" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M180 118 L194 108 L186 124 Z" fill="#93c5fd" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- ドラゴンの背びれ翼（左右） -->
+        <path d="M52 104 C22 86, 18 118, 38 134 C44 128, 48 124, 54 126 Z"
+              fill="url(#skWing_${uid})" stroke="#1e293b" stroke-width="4.8" stroke-linejoin="round"/>
+        <path d="M148 104 C178 86, 182 118, 162 134 C156 128, 152 124, 146 126 Z"
+              fill="url(#skWing_${uid})" stroke="#1e293b" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- ドラゴンの角（2本・曲線） -->
+        <path d="M78 54 C64 26, 78 16, 86 24 C84 32, 86 42, 92 50 Z"
+              fill="#fde68a" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M122 54 C136 26, 122 16, 114 24 C116 32, 114 42, 108 50 Z"
+              fill="#fde68a" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- 背中のトサカひれ -->
+        <path d="M92 46 L100 32 L108 46 Z" fill="#bfdbfe" stroke="#1e293b" stroke-width="3.8" stroke-linejoin="round"/>
+        <!-- 足（小さなツメ付き） -->
+        <ellipse cx="78" cy="172" rx="14" ry="8.5" fill="#dbeafe" stroke="#1e293b" stroke-width="4.8"/>
+        <ellipse cx="122" cy="172" rx="14" ry="8.5" fill="#dbeafe" stroke="#1e293b" stroke-width="4.8"/>
+        <!-- 胴体 -->
+        <ellipse cx="100" cy="116" rx="56" ry="54" fill="url(#skBody_${uid})" stroke="#1e293b" stroke-width="6"/>
+        <ellipse cx="80" cy="64" rx="14" ry="6" transform="rotate(-18 80 64)" fill="rgba(255,255,255,0.35)"/>
+        <!-- 白いお腹＋ウロコの横ライン -->
+        <ellipse cx="100" cy="128" rx="38" ry="38" fill="#f0f9ff"/>
+        <path d="M72 132 Q100 138 128 132 M70 144 Q100 150 130 144" fill="none" stroke="#bfdbfe" stroke-width="2.5"/>
+        <!-- クジラマーク（お腹） -->
+        <path d="M88 150 C88 140, 108 140, 112 150 C116 144, 120 146, 118 152 C112 160, 88 160, 88 150 Z" fill="#1d4ed8"/>
+        <!-- ほっぺ -->
+        <ellipse cx="66" cy="108" rx="8" ry="4.5" fill="#93c5fd" opacity="0.8"/>
+        <ellipse cx="134" cy="108" rx="8" ry="4.5" fill="#93c5fd" opacity="0.8"/>
+        <!-- 目 -->
         ${isSleeping ? `
-          <path d="M70 100 Q78 107 86 100" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M114 100 Q122 107 130 100" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M69 96 Q78 104 87 96" fill="none" stroke="#1e293b" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M113 96 Q122 104 131 96" fill="none" stroke="#1e293b" stroke-width="4.8" stroke-linecap="round"/>
         ` : `
-          <ellipse cx="78" cy="100" rx="7.2" ry="9.2" fill="#1B1836"/>
-          <circle cx="75.5" cy="96.5" r="2.5" fill="#ffffff"/>
-          <ellipse cx="122" cy="100" rx="7.2" ry="9.2" fill="#1B1836"/>
-          <circle cx="119.5" cy="96.5" r="2.5" fill="#ffffff"/>
+          <circle cx="78" cy="95" r="9.5" fill="#1e293b"/>
+          <circle cx="75" cy="91.5" r="3.4" fill="#ffffff"/>
+          <circle cx="81" cy="98.5" r="1.6" fill="#ffffff"/>
+          <circle cx="122" cy="95" r="9.5" fill="#1e293b"/>
+          <circle cx="119" cy="91.5" r="3.4" fill="#ffffff"/>
+          <circle cx="125" cy="98.5" r="1.6" fill="#ffffff"/>
         `}
-        <path d="M92 108 Q100 119 108 108 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- 鼻の穴＆口 -->
+        <circle cx="95" cy="104" r="1.6" fill="#1e293b"/>
+        <circle cx="105" cy="104" r="1.6" fill="#1e293b"/>
+        <path d="M90 112 Q100 122 110 112 Z" fill="#fb7185" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
       `;
     }
 
     // 5.5 クエンっち（Qwen：オレンジのキツネ）
     else if (charId === 'kuenchi') {
       bodySvg = `
-        <path d="M132 154 C166 154, 184 128, 174 104 C156 108, 140 124, 130 140 Z" fill="#fb923c" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <path d="M174 104 C168 112, 160 116, 152 118 C158 124, 164 128, 170 124 C176 118, 178 110, 174 104 Z" fill="#fef3c7"/>
-        <polygon points="56,74 52,28 88,58" fill="#fb923c" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <polygon points="144,74 148,28 112,58" fill="#fb923c" stroke="#1B1836" stroke-width="5.5" stroke-linejoin="round"/>
-        <ellipse cx="78" cy="170" rx="13" ry="8" fill="#ea580c" stroke="#1B1836" stroke-width="5"/>
-        <ellipse cx="122" cy="170" rx="13" ry="8" fill="#ea580c" stroke="#1B1836" stroke-width="5"/>
-        <ellipse cx="100" cy="116" rx="56" ry="52" fill="#fb923c" stroke="#1B1836" stroke-width="6"/>
-        <ellipse cx="100" cy="126" rx="40" ry="38" fill="#fef3c7"/>
-        <polygon points="100,136 111,142 111,154 100,160 89,154 89,142" fill="#a855f7" stroke="#581c87" stroke-width="2.5"/>
-        <circle cx="100" cy="148" r="3.5" fill="#ffffff"/>
+        <defs>
+          <linearGradient id="knFur_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fdba74"/>
+            <stop offset="52%" stop-color="#fb923c"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="100" cy="182" rx="46" ry="8" fill="rgba(234,88,12,0.18)"/>
+        <!-- キツネの大きなフサフサしっぽ（白い先端） -->
+        <path d="M132 152 C172 158, 192 126, 178 96 C158 102, 138 122, 128 140 Z"
+              fill="url(#knFur_${uid})" stroke="#1e293b" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M178 96 C172 108, 162 112, 152 114 C158 122, 166 126, 174 120 C180 112, 182 104, 178 96 Z"
+              fill="#fff7ed"/>
+        <!-- 大きな三角のキツネ耳（濃い色の縁＋内耳） -->
+        <polygon points="54,78 44,24 90,56" fill="url(#knFur_${uid})" stroke="#1e293b" stroke-width="5.5" stroke-linejoin="round"/>
+        <polygon points="56,66 50,36 78,56" fill="#fff7ed"/>
+        <polygon points="44,24 58,36 47,42" fill="#1e293b"/>
+        <polygon points="146,78 156,24 110,56" fill="url(#knFur_${uid})" stroke="#1e293b" stroke-width="5.5" stroke-linejoin="round"/>
+        <polygon points="144,66 150,36 122,56" fill="#fff7ed"/>
+        <polygon points="156,24 142,36 153,42" fill="#1e293b"/>
+        <!-- 足（濃い茶色のキツネ足先） -->
+        <ellipse cx="78" cy="172" rx="14" ry="8.5" fill="#7c2d12" stroke="#1e293b" stroke-width="4.5"/>
+        <ellipse cx="122" cy="172" rx="14" ry="8.5" fill="#7c2d12" stroke="#1e293b" stroke-width="4.5"/>
+        <!-- 胴体 -->
+        <ellipse cx="100" cy="116" rx="56" ry="52" fill="url(#knFur_${uid})" stroke="#1e293b" stroke-width="6"/>
+        <!-- 白いほっぺのふわふわ毛＋お腹 -->
+        <path d="M46 112 C42 128, 56 140, 74 134 C80 156, 90 166, 100 166 C110 166, 120 156, 126 134 C144 140, 158 128, 154 112 C142 104, 128 112, 118 106 C108 100, 92 100, 82 106 C72 112, 58 104, 46 112 Z"
+              fill="#fff7ed"/>
+        <!-- ほっぺピンク -->
+        <ellipse cx="64" cy="114" rx="8" ry="4.5" fill="#fda4af" opacity="0.72"/>
+        <ellipse cx="136" cy="114" rx="8" ry="4.5" fill="#fda4af" opacity="0.72"/>
+        <!-- 六角マーク（胸元） -->
+        <polygon points="100,136 112,143 112,155 100,162 88,155 88,143" fill="#a855f7" stroke="#581c87" stroke-width="2.5"/>
+        <circle cx="100" cy="149" r="3.8" fill="#ffffff"/>
+        <!-- 目 -->
         ${isSleeping ? `
-          <path d="M70 100 Q78 107 86 100" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M114 100 Q122 107 130 100" fill="none" stroke="#1B1836" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M69 96 Q78 104 87 96" fill="none" stroke="#1e293b" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M113 96 Q122 104 131 96" fill="none" stroke="#1e293b" stroke-width="4.8" stroke-linecap="round"/>
         ` : `
-          <ellipse cx="78" cy="100" rx="7.2" ry="9.2" fill="#1B1836"/>
-          <circle cx="75.5" cy="96.5" r="2.5" fill="#ffffff"/>
-          <ellipse cx="122" cy="100" rx="7.2" ry="9.2" fill="#1B1836"/>
-          <circle cx="119.5" cy="96.5" r="2.5" fill="#ffffff"/>
+          <circle cx="78" cy="95" r="9.5" fill="#1e293b"/>
+          <circle cx="75" cy="91.5" r="3.4" fill="#ffffff"/>
+          <circle cx="81" cy="98.5" r="1.6" fill="#ffffff"/>
+          <circle cx="122" cy="95" r="9.5" fill="#1e293b"/>
+          <circle cx="119" cy="91.5" r="3.4" fill="#ffffff"/>
+          <circle cx="125" cy="98.5" r="1.6" fill="#ffffff"/>
         `}
-        <path d="M92 108 Q100 119 108 108 Z" fill="#fb7185" stroke="#1B1836" stroke-width="3.2" stroke-linejoin="round"/>
-        <polygon points="170,68 173,76 181,79 173,82 170,90 167,82 159,79 167,76" fill="#facc15" stroke="#1B1836" stroke-width="2.5"/>
+        <!-- 小さな黒い鼻＋きつねスマイル -->
+        <ellipse cx="100" cy="106" rx="5" ry="3.5" fill="#1e293b"/>
+        <path d="M92 112 Q100 120 108 112" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        <!-- キラッと星 -->
+        <polygon points="170,66 173,74 181,77 173,80 170,88 167,80 159,77 167,74" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
       `;
     }
 
